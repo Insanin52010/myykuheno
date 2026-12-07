@@ -464,169 +464,303 @@
   }
 
   // ---------- Interactive Liquid Glass Bubble (Hover + Tekan-Tahan-Geser di Menu) ----------
-  function pasangGlassBubble() {
-    var selector = '.btn, .nav a, .mode-btn, .pill, .chip, .socials a, .back, .next-case, .case-nav a, .tag';
-    function updateBubble(el, clientX, clientY) {
-      var r = el.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      var x = clientX - r.left;
-      var y = clientY - r.top;
-      var px = (x / r.width) * 100;
-      var py = (y / r.height) * 100;
-      var dx = (x / r.width - 0.5) * 10;
-      var dy = (y / r.height - 0.5) * 8;
-      el.style.setProperty('--bx', px.toFixed(1) + '%');
-      el.style.setProperty('--by', py.toFixed(1) + '%');
-      el.style.setProperty('--tx', dx.toFixed(2) + 'px');
-      el.style.setProperty('--ty', dy.toFixed(2) + 'px');
-      el.classList.add('bubble-active');
-    }
-    function resetBubble(el) {
-      el.classList.remove('bubble-active');
-      el.style.setProperty('--tx', '0px');
-      el.style.setProperty('--ty', '0px');
-    }
-    document.addEventListener('pointermove', function (e) {
-      var el = e.target && e.target.closest ? e.target.closest(selector) : null;
-      if (el) updateBubble(el, e.clientX, e.clientY);
-    }, { passive: true });
-    document.addEventListener('pointerout', function (e) {
-      var el = e.target && e.target.closest ? e.target.closest(selector) : null;
-      if (el && (!e.relatedTarget || !el.contains(e.relatedTarget))) {
-        resetBubble(el);
-      }
-    }, { passive: true });
+  
+// ---------- Interactive Liquid Glass Bubble ----------
+function pasangGlassBubble() {
+  var selector = '.btn, .nav a, .nav button, .mode-btn, .pill, .chip, .socials a, .back, .next-case, .case-nav a, .tag';
 
-    var nav = $('.nav');
-    if (nav) {
-      nav.style.touchAction = 'pan-y';
-      var navBubble = document.createElement('span');
-      navBubble.className = 'nav-sliding-bubble';
-      navBubble.setAttribute('aria-hidden', 'true');
-      navBubble.style.pointerEvents = 'none';
-      navBubble.style.willChange = 'transform, width, height, opacity';
-      nav.insertBefore(navBubble, nav.firstChild);
+  var nav = $('.nav');
+  var drag = false;
+  var moved = false;
+  var startX = 0;
+  var startY = 0;
+  var activeTarget = null;
+  var suppressClick = false;
+  var clickTimer = null;
 
-      var items = $$('a, button', nav);
-      var sedangTahan = false;
-      var sudahDigeser = false;
-      var startX = 0;
-      var activeTarget = null;
+  // Efek pantulan cahaya
+  function updateBubble(el, x, y) {
+    if (!el) return;
 
-      function cariItemTerdekat(clientX) {
-        if (!items.length) return null;
-        var terbaik = items[0];
-        var jarakMin = Infinity;
-        items.forEach(function (it) {
-          var r = it.getBoundingClientRect();
-          var tengah = r.left + r.width / 2;
-          var d = Math.abs(clientX - tengah);
-          if (d < jarakMin) {
-            jarakMin = d;
-            terbaik = it;
-          }
-        });
-        return terbaik;
-      }
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
 
-      function posisikanBubbleKeItem(target, scaleVal) {
-        if (!target) {
-          navBubble.style.opacity = '0';
-          return;
-        }
-        var nr = nav.getBoundingClientRect();
-        var tr = target.getBoundingClientRect();
-        var s = scaleVal || 1;
-        navBubble.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
-        navBubble.style.width = tr.width + 'px';
-        navBubble.style.height = tr.height + 'px';
-        navBubble.style.transform = 'translate(' + (tr.left - nr.left) + 'px, ' + (tr.top - nr.top) + 'px) scale(' + s + ')';
-        navBubble.style.opacity = '1';
-      }
+    var px = ((x - r.left) / r.width) * 100;
+    var py = ((y - r.top) / r.height) * 100;
 
-      function ikutiJariLangsung(clientX, target) {
-        var nr = nav.getBoundingClientRect();
-        var tr = target.getBoundingClientRect();
-        var w = tr.width;
-        var h = tr.height;
-        var minX = 4;
-        var maxX = Math.max(minX, nr.width - w - 4);
-        var posX = Math.max(minX, Math.min(maxX, clientX - nr.left - w / 2));
-        var posY = tr.top - nr.top;
-        navBubble.style.transition = 'width 0.14s ease, height 0.14s ease, opacity 0.15s ease';
-        navBubble.style.width = w + 'px';
-        navBubble.style.height = h + 'px';
-        navBubble.style.transform = 'translate(' + posX.toFixed(1) + 'px, ' + posY.toFixed(1) + 'px) scale(1.07)';
-        navBubble.style.opacity = '1';
-      }
+    el.style.setProperty('--bx', px + '%');
+    el.style.setProperty('--by', py + '%');
+    el.style.setProperty('--tx', ((px / 100 - .5) * 6) + 'px');
+    el.style.setProperty('--ty', ((py / 100 - .5) * 5) + 'px');
 
-      nav.addEventListener('pointerdown', function (e) {
-        var item = e.target.closest('a, button');
-        if (!item || !nav.contains(item)) return;
-        sedangTahan = true;
-        sudahDigeser = false;
-        startX = e.clientX;
-        activeTarget = item;
-        posisikanBubbleKeItem(item, 1.06);
-        try { nav.setPointerCapture(e.pointerId); } catch (err) {}
+    el.classList.add('bubble-active');
+  }
+
+  function resetBubble(el) {
+    if (!el) return;
+    el.classList.remove('bubble-active');
+    el.style.setProperty('--tx', '0px');
+    el.style.setProperty('--ty', '0px');
+  }
+
+  // Buat bubble navigasi
+  if (!nav) return;
+
+  nav.style.position = 'relative';
+  nav.style.touchAction = 'pan-y';
+
+  var navBubble = nav.querySelector('.nav-sliding-bubble');
+
+  if (!navBubble) {
+    navBubble = document.createElement('span');
+    navBubble.className = 'nav-sliding-bubble';
+    navBubble.setAttribute('aria-hidden', 'true');
+    nav.insertBefore(navBubble, nav.firstChild);
+  }
+
+  Object.assign(navBubble.style, {
+    position: 'absolute',
+    top: '0',
+    left: '0',
+    pointerEvents: 'none',
+    zIndex: '1',
+    opacity: '0',
+    willChange: 'transform, width, height'
+  });
+
+  var items = function () {
+    return Array.from(nav.querySelectorAll('a, button'))
+      .filter(function (el) {
+        return !el.disabled && el.getClientRects().length > 0;
       });
+  };
 
-      nav.addEventListener('pointermove', function (e) {
-        if (sedangTahan) {
-          if (Math.abs(e.clientX - startX) > 6) {
-            sudahDigeser = true;
-          }
-          var terdekat = cariItemTerdekat(e.clientX);
-          if (terdekat) {
-            activeTarget = terdekat;
-            ikutiJariLangsung(e.clientX, terdekat);
-          }
-          return;
-        }
-        var item = e.target.closest('a, button');
-        if (item && nav.contains(item)) {
-          posisikanBubbleKeItem(item, 1);
-        }
-      }, { passive: true });
+  // Posisi bubble mengikuti item
+  function moveToItem(target, scale) {
+    if (!target) return;
 
-      function akhiriGeser(e) {
-        if (!sedangTahan) return;
-        sedangTahan = false;
-        try {
-          if (e && e.pointerId != null && nav.hasPointerCapture(e.pointerId)) {
-            nav.releasePointerCapture(e.pointerId);
-          }
-        } catch (err) {}
+    var nr = nav.getBoundingClientRect();
+    var tr = target.getBoundingClientRect();
 
-        var tujuan = activeTarget;
-        if (tujuan) {
-          posisikanBubbleKeItem(tujuan, 1);
-          if (sudahDigeser) {
-            setTimeout(function () {
-              tujuan.click();
-            }, 90);
-          }
-        }
+    navBubble.style.transition =
+      'transform .32s cubic-bezier(.22,1,.36,1), ' +
+      'width .32s cubic-bezier(.22,1,.36,1), ' +
+      'height .32s cubic-bezier(.22,1,.36,1), ' +
+      'opacity .2s ease';
+
+    navBubble.style.width = tr.width + 'px';
+    navBubble.style.height = tr.height + 'px';
+
+    navBubble.style.transform =
+      'translate3d(' +
+      (tr.left - nr.left) + 'px,' +
+      (tr.top - nr.top) + 'px,0) scale(' +
+      (scale || 1) + ')';
+
+    navBubble.style.opacity = '1';
+  }
+
+  // Mencari menu berdasarkan posisi jari
+  function nearestItem(x) {
+    var list = items();
+    if (!list.length) return null;
+
+    var closest = null;
+    var minDistance = Infinity;
+
+    list.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2;
+
+      var distance = Math.sqrt(
+        Math.pow(x - cx, 2) +
+        Math.pow(cy - (startY), 2)
+      );
+
+      if (distance < minDistance) {
+        minDistance = distance;
+        closest = el;
       }
+    });
 
-      nav.addEventListener('pointerup', akhiriGeser);
-      nav.addEventListener('pointercancel', akhiriGeser);
+    return closest;
+  }
 
-      nav.addEventListener('click', function (e) {
-        if (sudahDigeser && e.isTrusted) {
-          e.preventDefault();
-          e.stopPropagation();
-          sudahDigeser = false;
-        }
-      }, true);
+  // Bubble mengikuti jari secara langsung
+  function followPointer(x, target) {
+    if (!target) return;
 
-      nav.addEventListener('pointerleave', function () {
-        if (!sedangTahan) {
-          navBubble.style.opacity = '0';
-        }
-      }, { passive: true });
+    var nr = nav.getBoundingClientRect();
+    var tr = target.getBoundingClientRect();
+
+    var w = tr.width;
+    var h = tr.height;
+
+    var minX = 3;
+    var maxX = Math.max(minX, nr.width - w - 3);
+
+    var posX = Math.max(
+      minX,
+      Math.min(maxX, x - nr.left - w / 2)
+    );
+
+    var posY = tr.top - nr.top;
+
+    navBubble.style.transition =
+      'width .12s ease, height .12s ease, opacity .12s ease';
+
+    navBubble.style.width = w + 'px';
+    navBubble.style.height = h + 'px';
+
+    navBubble.style.transform =
+      'translate3d(' +
+      posX + 'px,' +
+      posY + 'px,0) scale(1.06)';
+
+    navBubble.style.opacity = '1';
+  }
+
+  // Hover biasa
+  document.addEventListener('pointermove', function (e) {
+    if (drag) return;
+
+    var el = e.target.closest(selector);
+    if (el) {
+      updateBubble(el, e.clientX, e.clientY);
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerout', function (e) {
+    var el = e.target.closest(selector);
+
+    if (el && (!e.relatedTarget || !el.contains(e.relatedTarget))) {
+      resetBubble(el);
+    }
+  }, { passive: true });
+
+  // Hover navbar
+  nav.addEventListener('pointerover', function (e) {
+    if (drag) return;
+
+    var target = e.target.closest('a, button');
+    if (target && nav.contains(target)) {
+      moveToItem(target, 1);
+    }
+  });
+
+  nav.addEventListener('pointerleave', function () {
+    if (!drag) {
+      navBubble.style.opacity = '0';
+    }
+  });
+
+  // MULAI DRAG
+  nav.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+
+    var target = e.target.closest('a, button');
+
+    if (!target || !nav.contains(target)) return;
+
+    drag = true;
+    moved = false;
+
+    startX = e.clientX;
+    startY = e.clientY;
+
+    activeTarget = target;
+
+    clearTimeout(clickTimer);
+
+    e.preventDefault();
+
+    target.focus({ preventScroll: true });
+
+    moveToItem(target, 1.06);
+  });
+
+  // GERAKKAN BUBBLE
+  document.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+
+    if (Math.abs(e.clientX - startX) > 7 ||
+        Math.abs(e.clientY - startY) > 7) {
+      moved = true;
+    }
+
+    var target = nearestItem(e.clientX);
+
+    if (target) {
+      activeTarget = target;
+
+      followPointer(e.clientX, target);
+    }
+
+    e.preventDefault();
+  }, { passive: false });
+
+  // CEGAH KLIK ASLI BROWSER SETELAH DRAG
+  document.addEventListener('click', function (e) {
+    if (!suppressClick || !e.isTrusted) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+
+    suppressClick = false;
+    clearTimeout(clickTimer);
+  }, true);
+
+  // LEPAS JARI / MOUSE
+  function endDrag(e) {
+    if (!drag) return;
+
+    drag = false;
+
+    var target = activeTarget;
+    var wasMoved = moved;
+
+    activeTarget = null;
+
+    if (!target) {
+      navBubble.style.opacity = '0';
+      return;
+    }
+
+    moveToItem(target, 1);
+
+    // Aktifkan target yang benar
+    suppressClick = true;
+
+    clearTimeout(clickTimer);
+
+    clickTimer = setTimeout(function () {
+      suppressClick = false;
+    }, 700);
+
+    // Klik manual untuk mencegah klik pada menu awal
+    target.click();
+
+    if (wasMoved) {
+      navBubble.style.opacity = '1';
     }
   }
+
+  document.addEventListener('pointerup', endDrag);
+  document.addEventListener('pointercancel', endDrag);
+
+  // Bersihkan saat jendela kehilangan fokus
+  window.addEventListener('blur', function () {
+    drag = false;
+    moved = false;
+    activeTarget = null;
+    navBubble.style.opacity = '0';
+    suppressClick = false;
+    clearTimeout(clickTimer);
+  });
+}
 
   // ---------- Gerak ----------
   function gerak() {
@@ -789,3 +923,6 @@
   isiNama(); hitungTeksBagian(); pasangMode(); pasangGlassBubble(); gerak();
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
 })();
+
+pasangGlassBubble();
+gerak();
