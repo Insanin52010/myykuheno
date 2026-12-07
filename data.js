@@ -7,7 +7,7 @@ window.DATA = {
   // ---------- Identitas ----------
   nama: "Insanin Kamilia An Nisaa",
   namaPanggilan: "Insanin",
-  namaRaksasa: "Kamilia",
+  namaRaksasa: "Portofolio",
   kota: "Singosari — Malang, Jawa Timur",
   logo: "img/sekolah/logo-smk.jpg",
   foto: "img/foto-profil.jpg",
@@ -17,10 +17,10 @@ window.DATA = {
   // ---------- Hero ----------
   sapaan: "Halo, saya Insanin",
   peran: "Siswi PPLG / RPL & {kreator proyek AI}",
-  lencana: { objek: "img/objek/medal.webp", teks: "Kelas 11 PPLG/RPL · SMKN 5 Malang · Aktif di PMR" },
-  pil: ["Siswi Kelas 11 PPLG / RPL — SMKN 5 Malang", "Aktif Organisasi / Ekskul PMR"],
+  lencana: { objek: "img/objek/medal.webp", teks: "20 Besar Kota Malang Olimpiade PMR VI · Kelas 11 PPLG/RPL" },
+  pil: ["Siswi Kelas 11 PPLG / RPL — SMKN 5 Malang", "20 Besar Kota Malang · Olimpiade PMR VI 2026"],
   latar: "Menempuh pendidikan kejuruan jurusan {PPLG / RPL} di {SMKN 5 Malang} dengan fokus pengembangan web (localhost & Vercel), basis data phpMyAdmin, dan eksplorasi {Mapil AI}.",
-  lead: "Saya mempelajari pemrograman web dan database secara praktik dari kelas 10 hingga kelas 11, aktif di PMR, serta membangun karya web maupun proyek kreatif berbasis AI.",
+  lead: "Saya mempelajari pemrograman web dan database secara praktik dari kelas 10 hingga kelas 11, aktif berprestasi di PMR, serta membangun karya web maupun proyek kreatif berbasis AI.",
   email: "insaninkamiliaannisaa@gmail.com",
   sosial: [
     { nama: "Email", url: "mailto:insaninkamiliaannisaa@gmail.com", ikon: "email" },
@@ -56,7 +56,25 @@ window.DATA = {
     ]
   },
 
-  // ---------- Riwayat Pendidikan (dengan foto, logo & Google Maps) ----------
+  // ---------- Prestasi & Sertifikat ----------
+  judulPrestasi: "Prestasi & {sertifikat kompetisi}",
+  ketPrestasi: "Pencapaian non-akademik dan sertifikasi resmi yang pernah saya raih selama menempuh pendidikan di SMKN 5 Malang.",
+  prestasi: [
+    {
+      peringkat: "20 Besar Tingkat Kota Malang",
+      judul: "Olimpiade PMR Online VI se-Indonesia Tahun 2026",
+      kategori: "Jenjang PMR Wira · Palang Merah Remaja",
+      penyelenggara: "PT Talenta Prestasi Indonesia (TAPRESNESIA) & PMI Provinsi Jawa Timur",
+      tanggal: "7 Februari 2026",
+      nomor: "No. Sertifikat: 2330/TAPRESNESIA.OPON6/11/2026",
+      foto: "img/sertifikat-pmr.jpg",
+      objek: "img/objek/medal.webp",
+      verifikasiUrl: "https://serdig.id/opon6/?filter_13=SMKN+5+MALANG&gv_search=&mode=any#gv-view-5993-1",
+      catatan: "Meraih peringkat 20 Besar Tingkat Kota Malang mewakili SMKN 5 Malang dalam ajang Olimpiade PMR Online VI se-Indonesia Tahun 2026 jenjang PMR Wira."
+    }
+  ],
+
+  // ---------- Riwayat Pendidikan ----------
   judulSekolah: "Jejak {pendidikan & lokasi sekolah}",
   ketSekolah: "Klik tombol Google Maps pada tiap kartu untuk melihat alamat dan rute langsung ke sekolah saya.",
   sekolah: [
@@ -295,6 +313,7 @@ window.DATA = {
     "Perjalanan pendidikan saya dimulai dari SDN Langlang Singosari Malang, berlanjut ke MTs Almaarif 02 Singosari, hingga sekarang di SMKN 5 Malang. Di sekolah, saya terbiasa berlatih di localhost menggunakan HTML, CSS, JavaScript, PHP, CRUD, phpMyAdmin (MySQL), Python, Node.js, GitHub, hingga men-deploy website ke Vercel dan berkarya di Mapil AI."
   ],
   pengalaman: [
+    { peran: "20 Besar Tingkat Kota Malang — Olimpiade PMR VI", tempat: "TAPRESNESIA & PMI Provinsi Jawa Timur", mulai: "Feb", selesai: "2026" },
     { peran: "Siswi Kelas 11 — Jurusan PPLG / RPL", tempat: "SMK Negeri 5 Malang", mulai: "Kelas 10", selesai: "Sekarang (Kelas 11)" },
     { peran: "Anggota Aktif Organisasi / Ekskul", tempat: "Palang Merah Remaja (PMR) SMKN 5 Malang", mulai: "Aktif", selesai: "Sekarang" },
     { peran: "Peserta Mata Pelajaran Pilihan (Mapil)", tempat: "Mapil AI (Gemini AI, Google Flow, Suno AI, Komik)", mulai: "Kelas 11", selesai: "Sekarang" },

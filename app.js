@@ -26,9 +26,12 @@
     grafik: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
     dokumen: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
     panah: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    panahAtas: '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
     laptop: '<rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" x2="22" y1="20" y2="20"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
     globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    medal: '<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/>',
+    komentar: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'
   };
   function ikon(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IK[n] || IK.bintang) + '</svg>'; }
@@ -39,7 +42,7 @@
   var unggulan = karya.filter(function (k) { return k.unggulan; });
   var emailTujuan = D.email || 'insaninkamiliaannisaa@gmail.com';
 
-  // ---------- Beranda ----------
+  // ---------- Beranda (Urutan Baru: 1. Tentang Saya -> 2. Latar Belakang Pendidikan -> 3. Bahasa Pemrograman -> 4. Karya & Proyek + Prestasi -> 5. Cara Saya Belajar -> Media Sosial & Komentar) ----------
   function beranda() {
     var sos = D.sosial || [];
     var klien = (D.klien || []).map(function (c) { return '<img src="' + esc(c.logo) + '" alt="" height="48"><span class="nama-klien">' + esc(c.nama) + '</span>' + ikon('bintang'); });
@@ -47,12 +50,14 @@
     var chip = function (c) { return '<li class="chip" data-bagian="panel"><i>' + ikon(c.ikon) + '</i>' + esc(c.teks) + '</li>'; };
     var langkah = D.cara || [];
     var angka = D.angka || [];
+    var prestasi = D.prestasi || [];
     var sekolah = D.sekolah || [];
     var skill = D.skill || [];
     var bulan = function (x) { return x.selesai ? esc(x.mulai) + ikon('panah') + esc(x.selesai) : esc(x.mulai); };
 
     $('#main').innerHTML =
-      '<section class="hero" aria-labelledby="hero-h"><div class="wrap">' +
+      // Hero
+      '<section class="hero" id="top" aria-labelledby="hero-h"><div class="wrap">' +
         (D.lencana ? '<p class="badge rise">' + obj(D.lencana.objek, '', '42px').replace('loading="lazy"', 'loading="eager"') + esc(D.lencana.teks) + '</p>' : '') +
         '<h1 id="hero-h" data-bagian="teks"><span class="h-sans rise" style="--d:.05s">' + esc(D.sapaan) + '</span><span class="h-serif serif rise" style="--d:.12s">' + esc(polos(D.peran)) + '</span></h1>' +
         '<div class="stage"><div class="stage-side">' +
@@ -61,7 +66,7 @@
           '<div class="portrait-wrap">' + obj((karya[0] || {}).objek, 'float o-flask', '144px') + '<figure class="portrait rise" style="--d:.2s"><img src="' + esc(D.foto) + '" alt="' + esc(D.fotoAlt || D.nama) + '" width="512" height="640" fetchpriority="high"></figure></div>' +
           '<div class="stage-side right"><p class="lead rise" style="--d:.4s">' + esc(D.lead) + '</p><div class="hero-cta rise" style="--d:.5s">' +
           '<a class="btn glass-bubble" href="https://ekskul-khaki.vercel.app/" target="_blank" rel="noopener" data-bagian="utama">' + ikon('globe') + 'Website Ekskul</a>' +
-          '<a class="btn ghost glass-bubble" href="#pendidikan">' + ikon('pin') + 'Lokasi Sekolah</a>' +
+          '<a class="btn ghost glass-bubble" href="#tentang">' + ikon('panah') + 'Tentang Saya</a>' +
           '</div></div>' +
         '</div></div>' +
         (klien.length ? '<div class="marquee" aria-labelledby="mq-h"><p class="marquee-title" id="mq-h">' + esc(D.judulKlien) + '</p><ul class="marquee-track">' +
@@ -93,6 +98,7 @@
             '</div>';
         }).join('') + '</div></div></section>' +
 
+      // 2. LATAR BELAKANG PENDIDIKAN (Berada tepat di bawah Tentang Saya)
       (sekolah.length ? '<section class="section" id="pendidikan" aria-labelledby="edu-h"><div class="wrap"><p class="label">/ Latar Belakang Pendidikan</p><h2 id="edu-h" class="h2">' + miring(D.judulSekolah) + '</h2><p class="section-sub">' + esc(D.ketSekolah) + '</p><div class="school-grid">' +
         sekolah.map(function (s) {
           return '<article class="school-card" data-bagian="panel">' +
@@ -110,7 +116,8 @@
           '</article>';
         }).join('') + '</div></div></section>' : '') +
 
-      (skill.length ? '<section class="section tight-top" id="skill" aria-labelledby="skill-h"><div class="wrap"><p class="label">/ Bahasa Pemrograman & Tools</p><h2 id="skill-h" class="h2">' + miring(D.judulSkill) + '</h2><p class="section-sub">' + esc(D.ketSkill) + '</p><div class="skill-grid">' +
+      // 3. BAHASA PEMROGRAMAN
+      (skill.length ? '<section class="section tight-top" id="skill" aria-labelledby="skill-h"><div class="wrap"><p class="label">/ Bahasa Pemrograman</p><h2 id="skill-h" class="h2">' + miring(D.judulSkill) + '</h2><p class="section-sub">' + esc(D.ketSkill) + '</p><div class="skill-grid">' +
         skill.map(function (sk) {
           var nilaiPersen = typeof sk.persen === 'number' ? Math.max(0, Math.min(100, sk.persen)) : 0;
           var barSkill = typeof sk.persen === 'number'
@@ -134,25 +141,59 @@
           '</article>';
         }).join('') + '</div></div></section>' : '') +
 
-      (angka.length ? '<section class="section" aria-labelledby="num-h"><div class="wrap numbers"><div class="numbers-head"><h2 id="num-h" class="h2 left">' + miring(D.judulAngka) + '</h2><p>' + esc(D.ketAngka) + '</p></div><div class="numbers-list">' +
-        angka.map(function (a) { return '<figure class="num"><p class="val">' + esc(a.nilai) + ' <span class="serif">' + esc(a.satuan) + '</span></p><p>' + esc(a.ket) + '</p><figcaption class="src"><i data-bagian="aksen">' + ikon('dokumen') + '</i><span><b>' + esc(a.sumber) + '</b><span>' + esc(a.sumberKet) + '</span></span></figcaption></figure>'; }).join('') +
-        '</div></div></section>' : '') +
+      // 4. KARYA & PROYEK (+ Prestasi & Rak Karya)
+      '<section class="section" id="karya" aria-labelledby="work-h"><div class="wrap"><p class="label">/ Karya & Proyek</p><h2 id="work-h" class="h2">' + miring((D.judulKarya || '').replace('{n}', unggulan.length)) + '</h2><div class="works">' +
+        unggulan.map(function (k) {
+          var tombolAksi = '';
+          if (k.youtubeUrl) {
+            tombolAksi = '<div class="work-live-row" style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap">' +
+              '<a class="btn glass-bubble btn-sm" href="' + esc(k.youtubeUrl) + '" target="_blank" rel="noopener">' + ikon('youtube') + 'Tonton Sekarang</a>' +
+              '<a class="btn ghost glass-bubble btn-sm" href="' + urlKarya(k) + '">Penjelasan' + ikon('panah') + '</a>' +
+            '</div>';
+          } else if (k.linkLive) {
+            tombolAksi = '<div class="work-live-row" style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap">' +
+              '<a class="btn glass-bubble btn-sm" href="' + esc(k.linkLive) + '" target="_blank" rel="noopener">' + ikon('globe') + esc(k.linkLabel || 'Buka Proyek') + '</a>' +
+              '<a class="btn ghost glass-bubble btn-sm" href="' + urlKarya(k) + '">Detail Karya' + ikon('panah') + '</a>' +
+            '</div>';
+          }
+          return '<div class="work-item"><a class="work in" href="' + urlKarya(k) + '"><div class="work-media" data-bagian="panel">' + sampul(k) + obj(k.objek, 'float', '210px') + '</div>' +
+            '<div class="work-meta"><h3>' + esc(polos(k.judul)) + '</h3><p>' + esc(k.klien) + ' · ' + esc(k.tahun) + '</p><div class="tags">' + (k.tag || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div></div></a>' +
+            tombolAksi +
+            '</div>';
+        }).join('') + '</div></div></section>' +
 
-      (langkah.length ? '<section class="section process tight-top" aria-labelledby="how-h"><div class="wrap"><p class="label">/ Cara saya belajar</p><h2 id="how-h" class="h2">' + miring(D.judulCara) + '</h2><div class="steps">' +
-        '<svg class="squiggle s1" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="60" r="5"/><path d="M10 55C20 20 60 8 110 10"/><circle cx="118" cy="10" r="5"/></svg>' +
-        '<svg class="squiggle s2" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="30" r="5"/><path d="M13 30c30 0 40-10 60-14 18-4 22 14 10 18-14 4-8-24 4-20 10 4 16 26 24 40"/><circle cx="114" cy="58" r="5"/></svg>' +
-        langkah.map(function (s, i) { return '<article class="step" data-bagian="panel"><div class="step-top"><p class="n">0' + (i + 1) + '</p>' + obj(s.objek, 'float', '120px') + '</div><div><h3>' + esc(s.judul) + '</h3><p>' + esc(s.ket) + '</p></div></article>'; }).join('') +
-        '</div></div></section>' : '') +
+      (prestasi.length ? '<section class="section tight-top" id="prestasi" aria-labelledby="ach-h"><div class="wrap"><p class="label">/ Prestasi & Sertifikat</p><h2 id="ach-h" class="h2">' + miring(D.judulPrestasi) + '</h2><p class="section-sub">' + esc(D.ketPrestasi) + '</p><div class="school-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">' +
+        prestasi.map(function (pr) {
+          return '<article class="school-card" data-bagian="panel">' +
+            '<div class="school-media" style="aspect-ratio:4/3;background:#f4f1ea">' +
+              '<img src="' + esc(pr.foto) + '" alt="Sertifikat ' + esc(pr.judul) + '" style="object-fit:contain;width:100%;height:100%;padding:.5rem" loading="lazy">' +
+              (pr.objek ? '<div class="school-logo-badge" style="padding:4px">' + obj(pr.objek, '', '48px') + '</div>' : '') +
+            '</div>' +
+            '<div class="school-body">' +
+              '<span class="school-level">' + esc(pr.peringkat) + '</span>' +
+              '<h3>' + esc(pr.judul) + '</h3>' +
+              '<p class="school-major">' + esc(pr.kategori) + ' · <span>' + esc(pr.tanggal) + '</span></p>' +
+              '<p class="school-desc">' + esc(pr.catatan) + '</p>' +
+              '<div class="school-address">' + ikon('dokumen') + '<span>' + esc(pr.penyelenggara) + (pr.nomor ? ' (' + esc(pr.nomor) + ')' : '') + '</span></div>' +
+              (pr.verifikasiUrl ? '<a class="btn glass-bubble school-map-btn" href="' + esc(pr.verifikasiUrl) + '" target="_blank" rel="noopener" aria-label="Cek Daftar Prestasi ' + esc(pr.judul) + '">' + ikon('medal') + 'Lihat Data Resmi SerDig.id' + ikon('panah') + '</a>' : '') +
+            '</div>' +
+          '</article>';
+        }).join('') + '</div></div></section>' : '') +
 
       '<section class="section tight-top" aria-labelledby="shelf-h"><div class="wrap"><div class="shelf di-utama" data-bagian="utama"><div class="shelf-head"><h2 id="shelf-h">' + esc(polos((D.judulRak || '').replace('{n}', karya.length))) + '</h2><p>' + esc(D.ketRak) + '</p></div><ul class="shelf-grid">' +
         karya.map(function (k) { return '<li style="display:contents"><a class="thing" href="' + urlKarya(k) + '" aria-label="' + esc(k.label + ': ' + polos(k.judul)) + '">' + obj(k.objek, '', '152px').replace('class="obj "', 'class="obj"') + '<span class="thing-label" aria-hidden="true">' + esc(k.label) + '</span></a></li>'; }).join('') +
         '</ul></div></div></section>' +
 
-      '<section class="section roomy-top" id="tentang" aria-labelledby="who-h"><div class="wrap about-grid"><div><figure class="about-photo"><img src="' + esc(D.foto) + '" alt="Foto ' + esc(D.nama) + '" width="512" height="640" loading="lazy"></figure>' +
-        '<div class="about-foot"><div class="socials">' + sos.map(function (s) { return '<a class="glass-bubble" href="' + esc(s.url) + '" aria-label="' + esc(s.nama) + '"' + (/^http/.test(s.url) ? ' target="_blank" rel="me noopener"' : '') + '>' + ikon(s.ikon) + '</a>'; }).join('') + '</div><p class="who">' + esc(D.nama) + '<span>' + esc(D.kota) + '</span></p></div></div>' +
-        '<div><p class="label left">/ Tentang saya</p><h2 id="who-h" class="h2 left">' + miring(D.judulTentang) + '</h2>' +
-        (D.tentang || []).map(function (t, i) { return '<p class="about-text"' + (i ? '' : ' style="margin-top:1.5rem"') + '>' + esc(t) + '</p>'; }).join('') +
-        '<ul class="xp">' + (D.pengalaman || []).map(function (x) { return '<li><span class="role">' + esc(x.peran) + '</span><span class="org">' + esc(x.tempat) + '</span><span class="yrs">' + bulan(x) + '</span></li>'; }).join('') + '</ul></div></div></section>';
+      // 5. CARA SAYA BELAJAR & RINGKASAN
+      (angka.length ? '<section class="section" aria-labelledby="num-h"><div class="wrap numbers"><div class="numbers-head"><h2 id="num-h" class="h2 left">' + miring(D.judulAngka) + '</h2><p>' + esc(D.ketAngka) + '</p></div><div class="numbers-list">' +
+        angka.map(function (a) { return '<figure class="num"><p class="val">' + esc(a.nilai) + ' <span class="serif">' + esc(a.satuan) + '</span></p><p>' + esc(a.ket) + '</p><figcaption class="src"><i data-bagian="aksen">' + ikon('dokumen') + '</i><span><b>' + esc(a.sumber) + '</b><span>' + esc(a.sumberKet) + '</span></span></figcaption></figure>'; }).join('') +
+        '</div></div></section>' : '') +
+
+      (langkah.length ? '<section class="section process tight-top" id="belajar" aria-labelledby="how-h"><div class="wrap"><p class="label">/ Cara saya belajar</p><h2 id="how-h" class="h2">' + miring(D.judulCara) + '</h2><div class="steps">' +
+        '<svg class="squiggle s1" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="60" r="5"/><path d="M10 55C20 20 60 8 110 10"/><circle cx="118" cy="10" r="5"/></svg>' +
+        '<svg class="squiggle s2" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="30" r="5"/><path d="M13 30c30 0 40-10 60-14 18-4 22 14 10 18-14 4-8-24 4-20 10 4 16 26 24 40"/><circle cx="114" cy="58" r="5"/></svg>' +
+        langkah.map(function (s, i) { return '<article class="step" data-bagian="panel"><div class="step-top"><p class="n">0' + (i + 1) + '</p>' + obj(s.objek, 'float', '120px') + '</div><div><h3>' + esc(s.judul) + '</h3><p>' + esc(s.ket) + '</p></div></article>'; }).join('') +
+        '</div></div></section>' : '');
   }
 
   // ---------- Detail karya ----------
@@ -182,7 +223,7 @@
     }
 
     $('#main').innerHTML =
-      '<section class="case-hero"><div class="wrap"><a class="back rise" href="index.html#karya">' + ikon('panah') + '<span>Semua karya</span></a>' +
+      '<section class="case-hero" id="top"><div class="wrap"><a class="back rise" href="index.html#karya">' + ikon('panah') + '<span>Semua karya</span></a>' +
         '<h1 class="rise" style="--d:.05s" data-bagian="teks">' + miring(k.judul) + '</h1>' +
         '<ul class="case-meta rise" style="--d:.12s" aria-label="Fakta proyek">' + fakta.map(function (f) { return '<li class="pill" data-bagian="panel">' + esc(f) + '</li>'; }).join('') + '</ul>' +
         '<p class="case-summary rise" style="--d:.18s">' + esc(k.ringkas) + '</p>' +
@@ -218,53 +259,88 @@
           '</div>' +
         '</div>' +
 
-        '<div class="contact-box" data-bagian="panel">' +
+        '<div class="contact-box" id="komentar" data-bagian="panel">' +
           '<div class="contact-head">' +
-            '<h3>KIRIM PESAN</h3>' +
-            '<span class="contact-star" aria-hidden="true">' + ikon('bintang') + '</span>' +
+            '<h3>KOMENTAR</h3>' +
+            '<span class="contact-star" aria-hidden="true">' + ikon('komentar') + '</span>' +
           '</div>' +
           '<p style="margin:0 0 1.25rem;font-size:.9rem;opacity:.85;display:flex;align-items:center;gap:.45rem">' +
-            '<span style="display:inline-flex;width:16px;height:16px">' + ikon('email') + '</span>' +
-            '<span>Email tujuan: <strong>' + esc(emailTujuan) + '</strong></span>' +
+            '<span style="display:inline-flex;width:16px;height:16px">' + ikon('komentar') + '</span>' +
+            '<span>Tulis komentar kamu dan akan langsung tampil otomatis di bawah.</span>' +
           '</p>' +
-          '<form id="formKirimPesan" class="contact-form" action="https://formsubmit.co/' + encodeURIComponent(emailTujuan) + '" method="POST">' +
-            '<input type="hidden" name="_subject" value="Pesan Baru dari Website Portofolio">' +
-            '<input type="hidden" name="_next" value="' + esc(urlTerimaKasih) + '">' +
-            '<input type="hidden" name="_template" value="table">' +
+          '<form id="formKomentar" class="contact-form">' +
             '<div class="field-group">' +
-              '<label for="kp-nama">NAMA KAMU</label>' +
-              '<input type="text" id="kp-nama" name="name" placeholder="Masukkan nama kamu" required>' +
+              '<label for="km-nama">NAMA KAMU</label>' +
+              '<input type="text" id="km-nama" name="name" placeholder="Masukkan nama kamu" required>' +
             '</div>' +
             '<div class="field-group">' +
-              '<label for="kp-email">EMAIL KAMU</label>' +
-              '<input type="email" id="kp-email" name="email" placeholder="Masukkan email kamu" required>' +
+              '<label for="km-isi">KOMENTAR</label>' +
+              '<textarea id="km-isi" name="comment" rows="3" placeholder="Tuliskan komentar, masukan, atau saran kamu..." required></textarea>' +
             '</div>' +
-            '<div class="field-group">' +
-              '<label for="kp-pesan">PESAN</label>' +
-              '<textarea id="kp-pesan" name="message" rows="4" placeholder="Tuliskan pesan, masukan, atau saran kamu..." required></textarea>' +
-            '</div>' +
-            '<button type="submit" id="kp-btn" class="btn-kirim-pesan" data-bagian="utama">' +
-              '<span id="kp-btn-text">KIRIM PESAN</span>' +
+            '<button type="submit" id="km-btn" class="btn-kirim-pesan" data-bagian="utama">' +
+              '<span id="km-btn-text">KIRIM KOMENTAR</span>' +
               '<span aria-hidden="true">↗</span>' +
             '</button>' +
-            '<p class="contact-note" id="kp-status">Pesan Anda akan langsung masuk ke email saya (' + esc(emailTujuan) + ').</p>' +
+            '<p class="contact-note" id="km-status">Komentar yang dikirim akan otomatis muncul di daftar komentar di bawah.</p>' +
           '</form>' +
+
+          '<div style="margin-top:1.75rem;padding-top:1.4rem;border-top:1px solid rgba(128,128,128,.2)">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
+              '<strong style="font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8">Komentar Masuk</strong>' +
+              '<span id="jumlah-komentar" style="font-size:.82rem;opacity:.7"></span>' +
+            '</div>' +
+            '<div id="daftar-komentar" style="display:flex;flex-direction:column;gap:.85rem"></div>' +
+          '</div>' +
         '</div>' +
       '</div></section>' +
-      '<footer class="foot" data-bagian="nav"><div class="wrap"><div class="foot-row"><ul><li><a href="index.html">Beranda</a></li><li><a href="index.html#karya">Karya</a></li><li><a href="index.html#pendidikan">Pendidikan</a></li><li><a href="index.html#skill">Skill</a></li><li><a href="index.html#tentang">Tentang</a></li>' +
-        '<li><a href="mailto:' + esc(emailTujuan) + '">' + esc(emailTujuan) + '</a></li>' +
+      '<footer class="foot" data-bagian="nav"><div class="wrap"><div class="foot-row"><ul>' +
+        '<li><a href="index.html#tentang">Tentang</a></li>' +
+        '<li><a href="index.html#pendidikan">Pendidikan</a></li>' +
+        '<li><a href="index.html#skill">Skill</a></li>' +
+        '<li><a href="index.html#karya">Karya</a></li>' +
+        '<li><a href="index.html#belajar">Cara Belajar</a></li>' +
+        '<li><a href="index.html#komentar">Komentar</a></li>' +
         sos.filter(function (s) { return /^http/.test(s.url); }).map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.nama) + '</a></li>'; }).join('') +
-        '</ul><small>© ' + new Date().getFullYear() + ' <span data-tema-nama>' + esc(NAMA) + '</span></small></div>' +
+        '</ul>' +
+        '<div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">' +
+          '<button type="button" id="btnBackToTop" class="btn ghost glass-bubble btn-sm" style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer" aria-label="Kembali ke atas">' + ikon('panahAtas') + '<span>Kembali ke Atas</span></button>' +
+          '<small>© ' + new Date().getFullYear() + ' <span data-tema-nama>' + esc(NAMA) + '</span></small>' +
+        '</div></div>' +
         '<p class="kredit">Template oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener">@malikisaputra</a> · Maliki Saputra</p></div>' +
-        '<p class="giant" aria-hidden="true">' + esc(D.namaRaksasa || '') + '</p></footer>';
+        '<p class="giant" aria-hidden="true">' + esc(D.namaRaksasa || 'Portofolio') + '</p></footer>';
 
-    var form = $('#formKirimPesan');
-    if (form) {
-      form.addEventListener('submit', function () {
-        var btnText = $('#kp-btn-text');
-        var st = $('#kp-status');
-        if (btnText) btnText.textContent = 'MENGIRIM...';
-        if (st) st.textContent = 'Sedang meneruskan pesan Anda ke ' + emailTujuan + '...';
+    renderDaftarKomentar();
+    var jmlEl = $('#jumlah-komentar');
+    if (jmlEl) jmlEl.textContent = ambilKomentar().length + ' komentar';
+
+    var formKomentar = $('#formKomentar');
+    if (formKomentar) {
+      formKomentar.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inputNama = $('#km-nama');
+        var inputIsi = $('#km-isi');
+        var st = $('#km-status');
+        var namaVal = (inputNama.value || '').trim();
+        var isiVal = (inputIsi.value || '').trim();
+        if (!namaVal || !isiVal) return;
+
+        simpanKomentarBaru({
+          nama: namaVal,
+          waktu: formatWaktuSekarang(),
+          isi: isiVal
+        });
+
+        inputIsi.value = '';
+        renderDaftarKomentar();
+        if (jmlEl) jmlEl.textContent = ambilKomentar().length + ' komentar';
+        if (st) st.textContent = 'Terima kasih, ' + namaVal + '! Komentar kamu sudah berhasil masuk di bawah.';
+      });
+    }
+
+    var btnTop = $('#btnBackToTop');
+    if (btnTop) {
+      btnTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
   }
@@ -303,7 +379,6 @@
       }
     }, { passive: true });
 
-    // Sliding bubble indicator inside floating navbar (.nav)
     var nav = $('.nav');
     if (nav) {
       var navBubble = document.createElement('span');
