@@ -52,7 +52,7 @@ window.DATA = {
     kanan: [
       { ikon: "bintang", teks: "Deploy Website di Vercel" },
       { ikon: "megafon", teks: "Mapil AI (Gemini, Flow, Suno)" },
-      { ikon: "tim", teks: "Organisasi / Ekskul PMR" }
+      { ikon: "tim", teks: "20 Besar Olimpiade PMR VI" }
     ]
   },
 
@@ -320,9 +320,16 @@ window.DATA = {
     { peran: "Alumni Pendidikan Menengah & Dasar", tempat: "MTs Almaarif 02 Singosari & SDN Langlang", mulai: "SD", selesai: "MTs" }
   ],
 
-  // ---------- Ajakan ----------
-  judulAjak: "Lihat karya web & {terhubung dengan saya}",
-  ketAjak: "Kunjungi Website Ekskul, ikuti media sosial saya di bawah ini, atau kirim pesan langsung ke email saya.",
+  // ---------- Ajakan & Komentar ----------
+  judulAjak: "Media sosial & {tinggalkan komentar}",
+  ketAjak: "Ikuti media sosial saya di bawah ini atau tulis komentar, masukan, maupun apresiasi kamu langsung pada kolom komentar.",
   tombolAjak: "Buka Website Ekskul",
-  urlAjak: "https://ekskul-khaki.vercel.app/"
+  urlAjak: "https://ekskul-khaki.vercel.app/",
+  komentarAwal: [
+    {
+      nama: "Pengunjung Portofolio",
+      waktu: "Baru saja",
+      isi: "Keren sekali karya website dan proyek AI-nya, semangat terus belajarnya di SMKN 5 Malang!"
+    }
+  ]
 };
