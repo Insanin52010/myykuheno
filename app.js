@@ -27,6 +27,7 @@
     dokumen: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
     panah: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     panahAtas: '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+    unduh: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
     laptop: '<rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" x2="22" y1="20" y2="20"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
     globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
@@ -42,6 +43,136 @@
   function urlKarya(k) { return 'karya.html?id=' + encodeURIComponent(k.id); }
   var karya = D.karya || [];
   var unggulan = karya.filter(function (k) { return k.unggulan; });
+
+  // ---------- Fitur Unduh CV (Semua Data Portofolio kecuali Komentar) ----------
+  function unduhCV() {
+    var fotoAbs = '';
+    try { fotoAbs = new URL(D.foto || 'img/foto-profil.jpg', location.href).href; } catch (e) { fotoAbs = D.foto || ''; }
+
+    var dataPribadiHtml = (D.dataPribadi || []).map(function (item) {
+      return '<tr><td style="padding:3px 12px 3px 0;color:#555;width:175px">' + esc(item.label) + '</td><td style="padding:3px 0;font-weight:600">: ' + esc(item.nilai) + '</td></tr>';
+    }).join('');
+
+    var pendidikanHtml = (D.sekolah || []).map(function (s) {
+      return '<div style="margin-bottom:10px">' +
+        '<div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px"><span>' + esc(s.nama) + '</span><span style="color:#8b4513">' + esc(s.tahun) + '</span></div>' +
+        '<div style="font-size:12px;color:#333;font-weight:600">' + esc(s.jurusan) + '</div>' +
+        '<div style="font-size:11.5px;color:#555;margin-top:2px">' + esc(s.catatan) + '</div>' +
+      '</div>';
+    }).join('');
+
+    var prestasiHtml = (D.prestasi || []).map(function (pr) {
+      return '<li style="margin-bottom:6px">' +
+        '<strong>' + esc(pr.judul) + '</strong> — <span style="color:#8b4513;font-weight:600">' + esc(pr.peringkat) + '</span> (' + esc(pr.tanggal) + ')' +
+        '<div style="font-size:11.5px;color:#555">' + esc(pr.penyelenggara) + ' · ' + esc(pr.catatan) + '</div>' +
+      '</li>';
+    }).join('');
+
+    var skillHtml = (D.skill || []).map(function (sk) {
+      return '<div style="margin-bottom:7px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600"><span>' + esc(sk.nama) + ' <span style="font-weight:400;color:#666">(' + esc(sk.kategori) + ')</span></span><span>' + esc(sk.persen) + '%</span></div>' +
+        '<div style="width:100%;height:5px;background:#e6e2d8;border-radius:4px;overflow:hidden;margin-top:2px"><div style="width:' + esc(sk.persen) + '%;height:100%;background:#b85c38"></div></div>' +
+      '</div>';
+    }).join('');
+
+    var bahasaHtml = (D.bahasa || []).map(function (bh) {
+      return '<div style="margin-bottom:6px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600"><span>' + esc(bh.nama) + (bh.ket ? ' <span style="font-weight:400;color:#666">(' + esc(bh.ket) + ')</span>' : '') + '</span><span>' + esc(bh.persen) + '%</span></div>' +
+        '<div style="width:100%;height:5px;background:#e6e2d8;border-radius:4px;overflow:hidden;margin-top:2px"><div style="width:' + esc(bh.persen) + '%;height:100%;background:#2f5d62"></div></div>' +
+      '</div>';
+    }).join('');
+
+    var hobiHtml = (D.hobi || []).map(function (hb) {
+      return '<span style="display:inline-block;padding:3px 9px;margin:2px 4px 2px 0;background:#f4efe6;border:1px solid #dfd7c8;border-radius:999px;font-size:11.5px;font-weight:500">' + esc(hb.nama) + '</span>';
+    }).join('');
+
+    var karyaHtml = (D.karya || []).map(function (k) {
+      return '<li style="margin-bottom:6px">' +
+        '<strong>' + esc(polos(k.judul)) + '</strong> <span style="color:#666;font-size:11.5px">(' + esc(k.tahun) + ' · ' + (k.tag || []).join(', ') + ')</span>' +
+        '<div style="font-size:11.5px;color:#444">' + esc(k.ringkas) + '</div>' +
+      '</li>';
+    }).join('');
+
+    var win = window.open('', '_blank', 'width=900,height=1050');
+    if (!win) {
+      alert('Izinkan pop-up pada browser untuk mengunduh / mencetak CV.');
+      return;
+    }
+
+    var cvDoc =
+      '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">' +
+      '<title>Curriculum Vitae — ' + esc(D.nama) + '</title>' +
+      '<style>' +
+        '@page { size: A4; margin: 14mm 16mm; }' +
+        '* { box-sizing: border-box; }' +
+        'body { font-family: "Plus Jakarta Sans", Arial, sans-serif; color: #1b1d19; margin: 0; padding: 24px; background: #f2efe9; line-height: 1.48; }' +
+        '.toolbar { max-width: 800px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; background: #1f221c; color: #fff; padding: 10px 16px; border-radius: 10px; }' +
+        '.toolbar button { background: #b85c38; color: #fff; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 13px; }' +
+        '.sheet { max-width: 800px; margin: 0 auto; background: #fff; padding: 32px 36px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }' +
+        '.header { display: flex; gap: 20px; align-items: center; border-bottom: 2px solid #b85c38; padding-bottom: 16px; margin-bottom: 18px; }' +
+        '.avatar { width: 92px; height: 112px; object-fit: cover; border-radius: 10px; border: 2px solid #e6dfd3; flex-shrink: 0; }' +
+        'h1 { margin: 0; font-size: 22px; color: #141712; }' +
+        '.sub { margin: 3px 0 8px; font-size: 13px; font-weight: 600; color: #b85c38; }' +
+        '.kontak-bar { font-size: 11.5px; color: #444; display: flex; flex-wrap: wrap; gap: 8px 14px; }' +
+        '.grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; }' +
+        'h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: #b85c38; border-bottom: 1px solid #ece6da; padding-bottom: 4px; margin: 14px 0 9px; }' +
+        'ul { margin: 0; padding-left: 16px; font-size: 12px; }' +
+        'p { margin: 0 0 8px; font-size: 12px; color: #333; }' +
+        '@media print { body { background: #fff; padding: 0; } .toolbar { display: none !important; } .sheet { box-shadow: none; padding: 0; max-width: 100%; } }' +
+      '</style></head><body>' +
+      '<div class="toolbar"><span>Pratinjau Curriculum Vitae (CV) — ' + esc(D.nama) + '</span><button onclick="window.print()">Simpan PDF / Cetak CV</button></div>' +
+      '<div class="sheet">' +
+        '<div class="header">' +
+          '<img class="avatar" src="' + esc(fotoAbs) + '" alt="Foto ' + esc(D.nama) + '">' +
+          '<div>' +
+            '<h1>' + esc(D.nama) + '</h1>' +
+            '<div class="sub">Siswi Kelas 11 PPLG / RPL — SMK Negeri 5 Malang · Gemini Certified Student</div>' +
+            '<div class="kontak-bar">' +
+              '<span>Domisili: ' + esc(D.kota) + '</span>' +
+              '<span>Email: ' + esc(D.email) + '</span>' +
+              '<span>Instagram: @myykuheno</span>' +
+              '<span>GitHub: github.com/Insanin52010</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<h2>Profil Singkat</h2>' +
+        '<p>' + esc((D.tentang || []).join(' ')) + '</p>' +
+
+        '<div class="grid">' +
+          '<div>' +
+            '<h2>Detail Data Pribadi</h2>' +
+            '<table style="font-size:12px;border-collapse:collapse;margin-bottom:8px">' + dataPribadiHtml + '</table>' +
+
+            '<h2>Riwayat Pendidikan</h2>' +
+            pendidikanHtml +
+
+            '<h2>Prestasi & Sertifikasi Resmi</h2>' +
+            '<ul>' + prestasiHtml + '</ul>' +
+
+            '<h2>Karya & Proyek Unggulan</h2>' +
+            '<ul>' + karyaHtml + '</ul>' +
+          '</div>' +
+
+          '<div>' +
+            '<h2>Keahlian Pemrograman & Tools</h2>' +
+            skillHtml +
+
+            '<h2>Kemampuan Bahasa</h2>' +
+            bahasaHtml +
+
+            '<h2>Hobi & Minat</h2>' +
+            '<div>' + hobiHtml + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<script>window.onload = function(){ setTimeout(function(){ window.print(); }, 450); };<\/script>' +
+      '</body></html>';
+
+    win.document.open();
+    win.document.write(cvDoc);
+    win.document.close();
+  }
 
   // ---------- Modal Preview Sertifikat ----------
   function pasangModalSertifikat() {
@@ -123,6 +254,9 @@
     var prestasi = D.prestasi || [];
     var sekolah = D.sekolah || [];
     var skill = D.skill || [];
+    var dataPribadi = D.dataPribadi || [];
+    var bahasa = D.bahasa || [];
+    var hobi = D.hobi || [];
     var bulan = function (x) { return x.selesai ? esc(x.mulai) + ikon('panah') + esc(x.selesai) : esc(x.mulai); };
 
     var mainEl = $('#main');
@@ -138,7 +272,7 @@
           '<div class="portrait-wrap">' + obj((karya[0] || {}).objek, 'float o-flask', '144px') + '<figure class="portrait rise" style="--d:.2s"><img src="' + esc(D.foto) + '" alt="' + esc(D.fotoAlt || D.nama) + '" width="512" height="640" fetchpriority="high"></figure></div>' +
           '<div class="stage-side right"><p class="lead rise" style="--d:.4s">' + esc(D.lead) + '</p><div class="hero-cta rise" style="--d:.5s">' +
           '<a class="btn glass-bubble" href="https://ekskul-khaki.vercel.app/" target="_blank" rel="noopener" data-bagian="utama">' + ikon('globe') + 'Website Ekskul</a>' +
-          '<a class="btn ghost glass-bubble" href="#tentang">' + ikon('panah') + 'Tentang Saya</a>' +
+          '<button type="button" class="btn ghost glass-bubble" data-unduh-cv style="cursor:pointer">' + ikon('unduh') + 'Unduh CV</button>' +
           '</div></div>' +
         '</div></div>' +
         (klien.length ? '<div class="marquee" aria-labelledby="mq-h"><p class="marquee-title" id="mq-h">' + esc(D.judulKlien) + '</p><ul class="marquee-track">' +
@@ -150,11 +284,34 @@
         '<h2 id="focus-h" class="big" data-words data-bagian="teks">' + esc(p.teks) + '</h2>' +
         '<ul class="chips r">' + (p.kanan || []).map(chip).join('') + '</ul></div></div></section>' +
 
-      // 1. TENTANG SAYA
+      // 1. TENTANG SAYA + DETAIL DATA PRIBADI + HOBI + TOMBOL UNDUH CV
       '<section class="section tight-top" id="tentang" aria-labelledby="who-h"><div class="wrap about-grid"><div><figure class="about-photo"><img src="' + esc(D.foto) + '" alt="Foto ' + esc(D.nama) + '" width="512" height="640" loading="lazy"></figure>' +
-        '<div class="about-foot"><div class="socials">' + sos.map(function (s) { return '<a class="glass-bubble" href="' + esc(s.url) + '" aria-label="' + esc(s.nama) + '"' + (/^http/.test(s.url) ? ' target="_blank" rel="me noopener"' : '') + '>' + ikon(s.ikon) + '</a>'; }).join('') + '</div><p class="who">' + esc(D.nama) + '<span>' + esc(D.kota) + '</span></p></div></div>' +
+        '<div class="about-foot"><div class="socials">' + sos.map(function (s) { return '<a class="glass-bubble" href="' + esc(s.url) + '" aria-label="' + esc(s.nama) + '"' + (/^http/.test(s.url) ? ' target="_blank" rel="me noopener"' : '') + '>' + ikon(s.ikon) + '</a>'; }).join('') + '</div><p class="who">' + esc(D.nama) + '<span>' + esc(D.kota) + '</span></p></div>' +
+        '<div style="margin-top:1rem"><button type="button" class="btn glass-bubble" data-unduh-cv style="width:100%;justify-content:center;cursor:pointer" data-bagian="utama">' + ikon('unduh') + 'Unduh CV (PDF / Cetak)</button></div>' +
+        '</div>' +
         '<div><p class="label left">/ Tentang saya</p><h2 id="who-h" class="h2 left">' + miring(D.judulTentang) + '</h2>' +
         (D.tentang || []).map(function (t, i) { return '<p class="about-text"' + (i ? '' : ' style="margin-top:1.5rem"') + '>' + esc(t) + '</p>'; }).join('') +
+
+        // Detail Data Pribadi
+        (dataPribadi.length ? '<div style="margin-top:1.5rem;padding:1.15rem 1.25rem;border-radius:18px;background:var(--tema-panel, rgba(255,255,255,.55));border:1px solid rgba(128,128,128,.18)" data-bagian="panel">' +
+          '<p class="label left" style="margin-bottom:.75rem">/ Detail Data Pribadi</p>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem 1.25rem">' +
+            dataPribadi.map(function (dp) {
+              return '<div><span style="display:block;font-size:.76rem;opacity:.68;text-transform:uppercase;letter-spacing:.04em">' + esc(dp.label) + '</span><strong style="font-size:.96rem">' + esc(dp.nilai) + '</strong></div>';
+            }).join('') +
+          '</div>' +
+        '</div>' : '') +
+
+        // Hobi & Minat Pribadi
+        (hobi.length ? '<div style="margin-top:1.25rem">' +
+          '<p class="label left" style="margin-bottom:.65rem">/ Hobi & Minat</p>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:.5rem">' +
+            hobi.map(function (hb) {
+              return '<span class="pill" data-bagian="panel" style="margin:0;display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem"><i style="display:inline-flex;width:15px;height:15px;color:var(--tema-aksen, #b85c38)">' + ikon(hb.ikon) + '</i>' + esc(hb.nama) + '</span>';
+            }).join('') +
+          '</div>' +
+        '</div>' : '') +
+
         '<ul class="xp">' + (D.pengalaman || []).map(function (x) { return '<li><span class="role">' + esc(x.peran) + '</span><span class="org">' + esc(x.tempat) + '</span><span class="yrs">' + bulan(x) + '</span></li>'; }).join('') + '</ul></div></div></section>' +
 
       // 2. LATAR BELAKANG PENDIDIKAN
@@ -175,7 +332,7 @@
           '</article>';
         }).join('') + '</div></div></section>' : '') +
 
-      // 3. BAHASA PEMROGRAMAN
+      // 3. BAHASA PEMROGRAMAN & KEMAMPUAN BAHASA
       (skill.length ? '<section class="section tight-top" id="skill" aria-labelledby="skill-h"><div class="wrap"><p class="label">/ Bahasa Pemrograman</p><h2 id="skill-h" class="h2">' + miring(D.judulSkill) + '</h2><p class="section-sub">' + esc(D.ketSkill) + '</p><div class="skill-grid">' +
         skill.map(function (sk) {
           var nilaiPersen = typeof sk.persen === 'number' ? Math.max(0, Math.min(100, sk.persen)) : 0;
@@ -199,6 +356,24 @@
             barSkill +
           '</article>';
         }).join('') + '</div></div></section>' : '') +
+
+      // Kemampuan Bahasa (Indonesia, Inggris, Filipina)
+      (bahasa.length ? '<section class="section tight-top" id="bahasa" aria-labelledby="lang-h"><div class="wrap"><p class="label">/ Kemampuan Bahasa</p><h2 id="lang-h" class="h2">' + miring(D.judulBahasa) + '</h2><p class="section-sub">' + esc(D.ketBahasa) + '</p>' +
+        '<div style="max-width:760px;margin:1.75rem auto 0;padding:1.5rem;border-radius:22px;background:var(--tema-panel, rgba(255,255,255,.55));border:1px solid rgba(128,128,128,.18);display:flex;flex-direction:column;gap:1.1rem" data-bagian="panel">' +
+          bahasa.map(function (bh) {
+            var pVal = Math.max(0, Math.min(100, Number(bh.persen) || 0));
+            return '<div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;margin-bottom:.42rem">' +
+                '<span style="font-weight:700;font-size:.98rem">' + esc(bh.nama) + (bh.ket ? ' <span style="font-weight:400;font-size:.84rem;opacity:.72">(' + esc(bh.ket) + ')</span>' : '') + '</span>' +
+                '<span style="font-weight:700;font-size:.92rem;color:var(--tema-aksen, #b85c38)">' + pVal + '%</span>' +
+              '</div>' +
+              '<div role="progressbar" aria-valuenow="' + pVal + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(bh.nama) + ' ' + pVal + ' persen" style="width:100%;height:8px;border-radius:999px;background:rgba(128,128,128,.2);overflow:hidden">' +
+                '<div style="width:' + pVal + '%;height:100%;border-radius:999px;background:var(--tema-aksen, #b85c38)"></div>' +
+              '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div></section>' : '') +
 
       // 4. KARYA & PROYEK + PRESTASI & SERTIFIKAT
       '<section class="section" id="karya" aria-labelledby="work-h"><div class="wrap"><p class="label">/ Karya & Proyek</p><h2 id="work-h" class="h2">' + miring((D.judulKarya || '').replace('{n}', unggulan.length)) + '</h2><div class="works">' +
@@ -300,12 +475,13 @@
       (lanjut && lanjut !== k ? '<div class="wrap" style="padding-bottom:var(--sp-tight)"><a class="next-case glass-bubble" href="' + urlKarya(lanjut) + '"><small>Karya berikutnya</small><span>' + esc(polos(lanjut.judul)) + ikon('panah') + '</span></a></div>' : '');
   }
 
-  // ---------- Media Sosial + Komentar Otomatis + Footer + Kembali ke Atas ----------
+  // ---------- Komentar + Kontak di Bawah Komentar + Footer ----------
   function akhir() {
     var akhirEl = $('#akhir');
     if (!akhirEl) return;
 
     var sos = D.sosial || [];
+    var kontakBawah = D.kontakBawah || [];
     var STORAGE_KEY = 'portofolio_insanin_komentar_v1';
 
     function ambilKomentar() {
@@ -359,10 +535,11 @@
       }).join('');
     }
 
-    var barSosmed = sos.map(function (s) {
-      var ext = /^http/.test(s.url) ? ' target="_blank" rel="noopener"' : '';
-      return '<a class="btn ghost glass-bubble" href="' + esc(s.url) + '"' + ext + ' aria-label="' + esc(s.nama) + '" style="display:inline-flex;align-items:center;gap:.5rem">' +
-        ikon(s.ikon) + '<span>' + esc(s.nama) + '</span>' +
+    var kartuKontakBawah = kontakBawah.map(function (kt) {
+      var ext = /^http/.test(kt.url) ? ' target="_blank" rel="noopener"' : '';
+      return '<a href="' + esc(kt.url) + '"' + ext + ' class="glass-bubble" style="display:flex;align-items:center;gap:.85rem;padding:.95rem 1.25rem;border-radius:18px;background:var(--tema-panel, rgba(255,255,255,.65));border:1px solid rgba(128,128,128,.2);text-decoration:none;color:inherit;text-align:left">' +
+        '<span style="width:42px;height:42px;border-radius:12px;background:var(--tema-aksen, #b85c38);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">' + ikon(kt.ikon) + '</span>' +
+        '<span><small style="display:block;font-size:.75rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em">' + esc(kt.label) + '</small><strong style="font-size:.95rem;word-break:break-all">' + esc(kt.nilai) + '</strong></span>' +
       '</a>';
     }).join('');
 
@@ -370,16 +547,9 @@
       '<section class="cta" id="kontak" aria-labelledby="cta-h"><div class="wrap cta-inner">' + obj('img/objek/envelope.webp', 'float o-envelope', '136px') + obj('img/objek/paperplane.webp', 'float o-plane', '168px') +
         '<h2 id="cta-h" data-bagian="teks">' + miring(D.judulAjak) + '</h2><p>' + esc(D.ketAjak) + '</p>' +
 
-        '<div style="margin-top:1.75rem">' +
-          '<p class="label" style="margin-bottom:.85rem">/ Media Sosial & Komentar</p>' +
-          '<div class="hero-cta" style="justify-content:center;flex-wrap:wrap;gap:.75rem">' +
-            barSosmed +
-          '</div>' +
-        '</div>' +
-
         '<div class="contact-box" id="komentar" data-bagian="panel">' +
           '<div class="contact-head">' +
-            '<h3>KOMENTAR</h3>' +
+            '<h3>KOMENTAR PENGUNJUNG</h3>' +
             '<span class="contact-star" aria-hidden="true">' + ikon('komentar') + '</span>' +
           '</div>' +
           '<p style="margin:0 0 1.25rem;font-size:.9rem;opacity:.85;display:flex;align-items:center;gap:.45rem">' +
@@ -410,6 +580,15 @@
             '<div id="daftar-komentar" style="display:flex;flex-direction:column;gap:.85rem"></div>' +
           '</div>' +
         '</div>' +
+
+        // Bagian Kontak di bawah Komentar Pengunjung
+        (kartuKontakBawah ? '<div style="max-width:720px;margin:2.25rem auto 0" data-bagian="panel">' +
+          '<p class="label" style="margin-bottom:.95rem">/ Kontak Saya</p>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem">' +
+            kartuKontakBawah +
+          '</div>' +
+        '</div>' : '') +
+
       '</div></section>' +
       '<footer class="foot" data-bagian="nav"><div class="wrap"><div class="foot-row"><ul>' +
         '<li><a href="index.html#tentang">Tentang</a></li>' +
@@ -421,6 +600,7 @@
         sos.filter(function (s) { return /^http/.test(s.url); }).map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.nama) + '</a></li>'; }).join('') +
         '</ul>' +
         '<div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">' +
+          '<button type="button" class="btn ghost glass-bubble btn-sm" data-unduh-cv style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer" aria-label="Unduh CV">' + ikon('unduh') + '<span>Unduh CV</span></button>' +
           '<button type="button" id="btnBackToTop" class="btn ghost glass-bubble btn-sm" style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer" aria-label="Kembali ke atas">' + ikon('panahAtas') + '<span>Kembali ke Atas</span></button>' +
           '<small>© ' + new Date().getFullYear() + ' <span data-tema-nama>' + esc(NAMA) + '</span></small>' +
         '</div></div>' +
@@ -464,303 +644,169 @@
   }
 
   // ---------- Interactive Liquid Glass Bubble (Hover + Tekan-Tahan-Geser di Menu) ----------
-  
-// ---------- Interactive Liquid Glass Bubble ----------
-function pasangGlassBubble() {
-  var selector = '.btn, .nav a, .nav button, .mode-btn, .pill, .chip, .socials a, .back, .next-case, .case-nav a, .tag';
-
-  var nav = $('.nav');
-  var drag = false;
-  var moved = false;
-  var startX = 0;
-  var startY = 0;
-  var activeTarget = null;
-  var suppressClick = false;
-  var clickTimer = null;
-
-  // Efek pantulan cahaya
-  function updateBubble(el, x, y) {
-    if (!el) return;
-
-    var r = el.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-
-    var px = ((x - r.left) / r.width) * 100;
-    var py = ((y - r.top) / r.height) * 100;
-
-    el.style.setProperty('--bx', px + '%');
-    el.style.setProperty('--by', py + '%');
-    el.style.setProperty('--tx', ((px / 100 - .5) * 6) + 'px');
-    el.style.setProperty('--ty', ((py / 100 - .5) * 5) + 'px');
-
-    el.classList.add('bubble-active');
-  }
-
-  function resetBubble(el) {
-    if (!el) return;
-    el.classList.remove('bubble-active');
-    el.style.setProperty('--tx', '0px');
-    el.style.setProperty('--ty', '0px');
-  }
-
-  // Buat bubble navigasi
-  if (!nav) return;
-
-  nav.style.position = 'relative';
-  nav.style.touchAction = 'pan-y';
-
-  var navBubble = nav.querySelector('.nav-sliding-bubble');
-
-  if (!navBubble) {
-    navBubble = document.createElement('span');
-    navBubble.className = 'nav-sliding-bubble';
-    navBubble.setAttribute('aria-hidden', 'true');
-    nav.insertBefore(navBubble, nav.firstChild);
-  }
-
-  Object.assign(navBubble.style, {
-    position: 'absolute',
-    top: '0',
-    left: '0',
-    pointerEvents: 'none',
-    zIndex: '1',
-    opacity: '0',
-    willChange: 'transform, width, height'
-  });
-
-  var items = function () {
-    return Array.from(nav.querySelectorAll('a, button'))
-      .filter(function (el) {
-        return !el.disabled && el.getClientRects().length > 0;
-      });
-  };
-
-  // Posisi bubble mengikuti item
-  function moveToItem(target, scale) {
-    if (!target) return;
-
-    var nr = nav.getBoundingClientRect();
-    var tr = target.getBoundingClientRect();
-
-    navBubble.style.transition =
-      'transform .32s cubic-bezier(.22,1,.36,1), ' +
-      'width .32s cubic-bezier(.22,1,.36,1), ' +
-      'height .32s cubic-bezier(.22,1,.36,1), ' +
-      'opacity .2s ease';
-
-    navBubble.style.width = tr.width + 'px';
-    navBubble.style.height = tr.height + 'px';
-
-    navBubble.style.transform =
-      'translate3d(' +
-      (tr.left - nr.left) + 'px,' +
-      (tr.top - nr.top) + 'px,0) scale(' +
-      (scale || 1) + ')';
-
-    navBubble.style.opacity = '1';
-  }
-
-  // Mencari menu berdasarkan posisi jari
-  function nearestItem(x) {
-    var list = items();
-    if (!list.length) return null;
-
-    var closest = null;
-    var minDistance = Infinity;
-
-    list.forEach(function (el) {
+  function pasangGlassBubble() {
+    var selector = '.btn, .nav a, .mode-btn, .pill, .chip, .socials a, .back, .next-case, .case-nav a, .tag';
+    function updateBubble(el, clientX, clientY) {
       var r = el.getBoundingClientRect();
-
-      var cx = r.left + r.width / 2;
-      var cy = r.top + r.height / 2;
-
-      var distance = Math.sqrt(
-        Math.pow(x - cx, 2) +
-        Math.pow(cy - (startY), 2)
-      );
-
-      if (distance < minDistance) {
-        minDistance = distance;
-        closest = el;
+      if (!r.width || !r.height) return;
+      var x = clientX - r.left;
+      var y = clientY - r.top;
+      var px = (x / r.width) * 100;
+      var py = (y / r.height) * 100;
+      var dx = (x / r.width - 0.5) * 10;
+      var dy = (y / r.height - 0.5) * 8;
+      el.style.setProperty('--bx', px.toFixed(1) + '%');
+      el.style.setProperty('--by', py.toFixed(1) + '%');
+      el.style.setProperty('--tx', dx.toFixed(2) + 'px');
+      el.style.setProperty('--ty', dy.toFixed(2) + 'px');
+      el.classList.add('bubble-active');
+    }
+    function resetBubble(el) {
+      el.classList.remove('bubble-active');
+      el.style.setProperty('--tx', '0px');
+      el.style.setProperty('--ty', '0px');
+    }
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest(selector) : null;
+      if (el) updateBubble(el, e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest(selector) : null;
+      if (el && (!e.relatedTarget || !el.contains(e.relatedTarget))) {
+        resetBubble(el);
       }
-    });
+    }, { passive: true });
 
-    return closest;
-  }
+    var nav = $('.nav');
+    if (nav) {
+      nav.style.touchAction = 'pan-y';
+      var navBubble = document.createElement('span');
+      navBubble.className = 'nav-sliding-bubble';
+      navBubble.setAttribute('aria-hidden', 'true');
+      navBubble.style.pointerEvents = 'none';
+      navBubble.style.willChange = 'transform, width, height, opacity';
+      nav.insertBefore(navBubble, nav.firstChild);
 
-  // Bubble mengikuti jari secara langsung
-  function followPointer(x, target) {
-    if (!target) return;
+      var items = $$('a, button', nav);
+      var sedangTahan = false;
+      var sudahDigeser = false;
+      var startX = 0;
+      var activeTarget = null;
 
-    var nr = nav.getBoundingClientRect();
-    var tr = target.getBoundingClientRect();
+      function cariItemTerdekat(clientX) {
+        if (!items.length) return null;
+        var terbaik = items[0];
+        var jarakMin = Infinity;
+        items.forEach(function (it) {
+          var r = it.getBoundingClientRect();
+          var tengah = r.left + r.width / 2;
+          var d = Math.abs(clientX - tengah);
+          if (d < jarakMin) {
+            jarakMin = d;
+            terbaik = it;
+          }
+        });
+        return terbaik;
+      }
 
-    var w = tr.width;
-    var h = tr.height;
+      function posisikanBubbleKeItem(target, scaleVal) {
+        if (!target) {
+          navBubble.style.opacity = '0';
+          return;
+        }
+        var nr = nav.getBoundingClientRect();
+        var tr = target.getBoundingClientRect();
+        var s = scaleVal || 1;
+        navBubble.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+        navBubble.style.width = tr.width + 'px';
+        navBubble.style.height = tr.height + 'px';
+        navBubble.style.transform = 'translate(' + (tr.left - nr.left) + 'px, ' + (tr.top - nr.top) + 'px) scale(' + s + ')';
+        navBubble.style.opacity = '1';
+      }
 
-    var minX = 3;
-    var maxX = Math.max(minX, nr.width - w - 3);
+      function ikutiJariLangsung(clientX, target) {
+        var nr = nav.getBoundingClientRect();
+        var tr = target.getBoundingClientRect();
+        var w = tr.width;
+        var h = tr.height;
+        var minX = 4;
+        var maxX = Math.max(minX, nr.width - w - 4);
+        var posX = Math.max(minX, Math.min(maxX, clientX - nr.left - w / 2));
+        var posY = tr.top - nr.top;
+        navBubble.style.transition = 'width 0.14s ease, height 0.14s ease, opacity 0.15s ease';
+        navBubble.style.width = w + 'px';
+        navBubble.style.height = h + 'px';
+        navBubble.style.transform = 'translate(' + posX.toFixed(1) + 'px, ' + posY.toFixed(1) + 'px) scale(1.07)';
+        navBubble.style.opacity = '1';
+      }
 
-    var posX = Math.max(
-      minX,
-      Math.min(maxX, x - nr.left - w / 2)
-    );
+      nav.addEventListener('pointerdown', function (e) {
+        var item = e.target.closest('a, button');
+        if (!item || !nav.contains(item)) return;
+        sedangTahan = true;
+        sudahDigeser = false;
+        startX = e.clientX;
+        activeTarget = item;
+        posisikanBubbleKeItem(item, 1.06);
+        try { nav.setPointerCapture(e.pointerId); } catch (err) {}
+      });
 
-    var posY = tr.top - nr.top;
+      nav.addEventListener('pointermove', function (e) {
+        if (sedangTahan) {
+          if (Math.abs(e.clientX - startX) > 6) {
+            sudahDigeser = true;
+          }
+          var terdekat = cariItemTerdekat(e.clientX);
+          if (terdekat) {
+            activeTarget = terdekat;
+            ikutiJariLangsung(e.clientX, terdekat);
+          }
+          return;
+        }
+        var item = e.target.closest('a, button');
+        if (item && nav.contains(item)) {
+          posisikanBubbleKeItem(item, 1);
+        }
+      }, { passive: true });
 
-    navBubble.style.transition =
-      'width .12s ease, height .12s ease, opacity .12s ease';
+      function akhiriGeser(e) {
+        if (!sedangTahan) return;
+        sedangTahan = false;
+        try {
+          if (e && e.pointerId != null && nav.hasPointerCapture(e.pointerId)) {
+            nav.releasePointerCapture(e.pointerId);
+          }
+        } catch (err) {}
 
-    navBubble.style.width = w + 'px';
-    navBubble.style.height = h + 'px';
+        var tujuan = activeTarget;
+        if (tujuan) {
+          posisikanBubbleKeItem(tujuan, 1);
+          if (sudahDigeser) {
+            setTimeout(function () {
+              tujuan.click();
+            }, 90);
+          }
+        }
+      }
 
-    navBubble.style.transform =
-      'translate3d(' +
-      posX + 'px,' +
-      posY + 'px,0) scale(1.06)';
+      nav.addEventListener('pointerup', akhiriGeser);
+      nav.addEventListener('pointercancel', akhiriGeser);
 
-    navBubble.style.opacity = '1';
-  }
+      nav.addEventListener('click', function (e) {
+        if (sudahDigeser && e.isTrusted) {
+          e.preventDefault();
+          e.stopPropagation();
+          sudahDigeser = false;
+        }
+      }, true);
 
-  // Hover biasa
-  document.addEventListener('pointermove', function (e) {
-    if (drag) return;
-
-    var el = e.target.closest(selector);
-    if (el) {
-      updateBubble(el, e.clientX, e.clientY);
-    }
-  }, { passive: true });
-
-  document.addEventListener('pointerout', function (e) {
-    var el = e.target.closest(selector);
-
-    if (el && (!e.relatedTarget || !el.contains(e.relatedTarget))) {
-      resetBubble(el);
-    }
-  }, { passive: true });
-
-  // Hover navbar
-  nav.addEventListener('pointerover', function (e) {
-    if (drag) return;
-
-    var target = e.target.closest('a, button');
-    if (target && nav.contains(target)) {
-      moveToItem(target, 1);
-    }
-  });
-
-  nav.addEventListener('pointerleave', function () {
-    if (!drag) {
-      navBubble.style.opacity = '0';
-    }
-  });
-
-  // MULAI DRAG
-  nav.addEventListener('pointerdown', function (e) {
-    if (e.button !== undefined && e.button !== 0) return;
-
-    var target = e.target.closest('a, button');
-
-    if (!target || !nav.contains(target)) return;
-
-    drag = true;
-    moved = false;
-
-    startX = e.clientX;
-    startY = e.clientY;
-
-    activeTarget = target;
-
-    clearTimeout(clickTimer);
-
-    e.preventDefault();
-
-    target.focus({ preventScroll: true });
-
-    moveToItem(target, 1.06);
-  });
-
-  // GERAKKAN BUBBLE
-  document.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-
-    if (Math.abs(e.clientX - startX) > 7 ||
-        Math.abs(e.clientY - startY) > 7) {
-      moved = true;
-    }
-
-    var target = nearestItem(e.clientX);
-
-    if (target) {
-      activeTarget = target;
-
-      followPointer(e.clientX, target);
-    }
-
-    e.preventDefault();
-  }, { passive: false });
-
-  // CEGAH KLIK ASLI BROWSER SETELAH DRAG
-  document.addEventListener('click', function (e) {
-    if (!suppressClick || !e.isTrusted) return;
-
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-
-    suppressClick = false;
-    clearTimeout(clickTimer);
-  }, true);
-
-  // LEPAS JARI / MOUSE
-  function endDrag(e) {
-    if (!drag) return;
-
-    drag = false;
-
-    var target = activeTarget;
-    var wasMoved = moved;
-
-    activeTarget = null;
-
-    if (!target) {
-      navBubble.style.opacity = '0';
-      return;
-    }
-
-    moveToItem(target, 1);
-
-    // Aktifkan target yang benar
-    suppressClick = true;
-
-    clearTimeout(clickTimer);
-
-    clickTimer = setTimeout(function () {
-      suppressClick = false;
-    }, 700);
-
-    // Klik manual untuk mencegah klik pada menu awal
-    target.click();
-
-    if (wasMoved) {
-      navBubble.style.opacity = '1';
+      nav.addEventListener('pointerleave', function () {
+        if (!sedangTahan) {
+          navBubble.style.opacity = '0';
+        }
+      }, { passive: true });
     }
   }
-
-  document.addEventListener('pointerup', endDrag);
-  document.addEventListener('pointercancel', endDrag);
-
-  // Bersihkan saat jendela kehilangan fokus
-  window.addEventListener('blur', function () {
-    drag = false;
-    moved = false;
-    activeTarget = null;
-    navBubble.style.opacity = '0';
-    suppressClick = false;
-    clearTimeout(clickTimer);
-  });
-}
 
   // ---------- Gerak ----------
   function gerak() {
@@ -920,9 +966,12 @@ function pasangGlassBubble() {
   if (/karya\.html/.test(location.pathname)) detail(); else beranda();
   akhir();
   pasangModalSertifikat();
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-unduh-cv]')) {
+      e.preventDefault();
+      unduhCV();
+    }
+  });
   isiNama(); hitungTeksBagian(); pasangMode(); pasangGlassBubble(); gerak();
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
 })();
-
-pasangGlassBubble();
-gerak();

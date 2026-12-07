@@ -14,6 +14,35 @@ window.DATA = {
   fotoAlt: "Potret Insanin Kamilia An Nisaa",
   og: "img/foto-profil.jpg",
 
+  // ---------- Detail Data Pribadi ----------
+  dataPribadi: [
+    { label: "Tempat / Tanggal Lahir", nilai: "Malang, 20 Mei 2010" },
+    { label: "Jenis Kelamin", nilai: "Perempuan" },
+    { label: "Status", nilai: "Belum menikah" },
+    { label: "Kewarganegaraan", nilai: "Indonesia" }
+  ],
+
+  // ---------- Kemampuan Bahasa ----------
+  judulBahasa: "Kemampuan {bahasa}",
+  ketBahasa: "Bahasa yang saya kuasai sehari-hari maupun yang sedang aktif saya pelajari.",
+  bahasa: [
+    { nama: "Bahasa Indonesia", persen: 95, ket: "Bahasa ibu" },
+    { nama: "Bahasa Inggris", persen: 63, ket: "Menengah" },
+    { nama: "Filipina (Tagalog)", persen: 15, ket: "Masih belajar" },
+    { nama: "Filipina (Iloilo / Hiligaynon)", persen: 7, ket: "Dasar / Pengenalan" },
+    { nama: "Filipina (Cebu)", persen: 2, ket: "Dasar / Pengenalan" }
+  ],
+
+  // ---------- Hobi ----------
+  judulHobi: "Hobi & {minat pribadi}",
+  hobi: [
+    { nama: "Bermain Basket", ikon: "bintang" },
+    { nama: "Mendengarkan Musik", ikon: "megafon" },
+    { nama: "Menonton Film", ikon: "laptop" },
+    { nama: "Belajar AI", ikon: "labu" },
+    { nama: "Belajar Bahasa Filipina", ikon: "globe" }
+  ],
+
   // ---------- Hero ----------
   sapaan: "Halo, saya Insanin",
   peran: "Siswi PPLG / RPL & {kreator proyek AI}",
@@ -27,6 +56,22 @@ window.DATA = {
     { nama: "GitHub", url: "https://github.com/Insanin52010", ikon: "github" },
     { nama: "Instagram", url: "https://www.instagram.com/myykuheno?bqrl=MTlqbTh5cXltZmo2bg==", ikon: "instagram" },
     { nama: "YouTube", url: "https://www.youtube.com/@xyzdhja", ikon: "youtube" }
+  ],
+
+  // ---------- Kontak Bawah (Di bawah Komentar Pengunjung) ----------
+  kontakBawah: [
+    {
+      label: "Email",
+      nilai: "insaninkamiliaannisaa@gmail.com",
+      url: "mailto:insaninkamiliaannisaa@gmail.com",
+      ikon: "email"
+    },
+    {
+      label: "Instagram",
+      nilai: "@myykuheno",
+      url: "https://www.instagram.com/myykuheno?bqrl=MTlqbTh5cXltZmo2bg==",
+      ikon: "instagram"
+    }
   ],
 
   // ---------- Marquee "Perjalanan Sekolah & Teknologi" ----------
