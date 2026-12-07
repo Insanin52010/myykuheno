@@ -463,7 +463,7 @@
     }
   }
 
-  // ---------- Interactive Liquid Glass Bubble ----------
+  // ---------- Interactive Liquid Glass Bubble (Hover + Tekan-Tahan-Geser di Menu) ----------
   function pasangGlassBubble() {
     var selector = '.btn, .nav a, .mode-btn, .pill, .chip, .socials a, .back, .next-case, .case-nav a, .tag';
     function updateBubble(el, clientX, clientY) {
@@ -499,33 +499,131 @@
 
     var nav = $('.nav');
     if (nav) {
+      nav.style.touchAction = 'pan-y';
       var navBubble = document.createElement('span');
       navBubble.className = 'nav-sliding-bubble';
       navBubble.setAttribute('aria-hidden', 'true');
+      navBubble.style.pointerEvents = 'none';
+      navBubble.style.willChange = 'transform, width, height, opacity';
       nav.insertBefore(navBubble, nav.firstChild);
 
-      function moveNavBubble(target) {
+      var items = $$('a, button', nav);
+      var sedangTahan = false;
+      var sudahDigeser = false;
+      var startX = 0;
+      var activeTarget = null;
+
+      function cariItemTerdekat(clientX) {
+        if (!items.length) return null;
+        var terbaik = items[0];
+        var jarakMin = Infinity;
+        items.forEach(function (it) {
+          var r = it.getBoundingClientRect();
+          var tengah = r.left + r.width / 2;
+          var d = Math.abs(clientX - tengah);
+          if (d < jarakMin) {
+            jarakMin = d;
+            terbaik = it;
+          }
+        });
+        return terbaik;
+      }
+
+      function posisikanBubbleKeItem(target, scaleVal) {
         if (!target) {
           navBubble.style.opacity = '0';
           return;
         }
         var nr = nav.getBoundingClientRect();
         var tr = target.getBoundingClientRect();
+        var s = scaleVal || 1;
+        navBubble.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
         navBubble.style.width = tr.width + 'px';
         navBubble.style.height = tr.height + 'px';
-        navBubble.style.transform = 'translate(' + (tr.left - nr.left) + 'px, ' + (tr.top - nr.top) + 'px)';
+        navBubble.style.transform = 'translate(' + (tr.left - nr.left) + 'px, ' + (tr.top - nr.top) + 'px) scale(' + s + ')';
         navBubble.style.opacity = '1';
       }
 
+      function ikutiJariLangsung(clientX, target) {
+        var nr = nav.getBoundingClientRect();
+        var tr = target.getBoundingClientRect();
+        var w = tr.width;
+        var h = tr.height;
+        var minX = 4;
+        var maxX = Math.max(minX, nr.width - w - 4);
+        var posX = Math.max(minX, Math.min(maxX, clientX - nr.left - w / 2));
+        var posY = tr.top - nr.top;
+        navBubble.style.transition = 'width 0.14s ease, height 0.14s ease, opacity 0.15s ease';
+        navBubble.style.width = w + 'px';
+        navBubble.style.height = h + 'px';
+        navBubble.style.transform = 'translate(' + posX.toFixed(1) + 'px, ' + posY.toFixed(1) + 'px) scale(1.07)';
+        navBubble.style.opacity = '1';
+      }
+
+      nav.addEventListener('pointerdown', function (e) {
+        var item = e.target.closest('a, button');
+        if (!item || !nav.contains(item)) return;
+        sedangTahan = true;
+        sudahDigeser = false;
+        startX = e.clientX;
+        activeTarget = item;
+        posisikanBubbleKeItem(item, 1.06);
+        try { nav.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
       nav.addEventListener('pointermove', function (e) {
+        if (sedangTahan) {
+          if (Math.abs(e.clientX - startX) > 6) {
+            sudahDigeser = true;
+          }
+          var terdekat = cariItemTerdekat(e.clientX);
+          if (terdekat) {
+            activeTarget = terdekat;
+            ikutiJariLangsung(e.clientX, terdekat);
+          }
+          return;
+        }
         var item = e.target.closest('a, button');
         if (item && nav.contains(item)) {
-          moveNavBubble(item);
+          posisikanBubbleKeItem(item, 1);
         }
       }, { passive: true });
 
+      function akhiriGeser(e) {
+        if (!sedangTahan) return;
+        sedangTahan = false;
+        try {
+          if (e && e.pointerId != null && nav.hasPointerCapture(e.pointerId)) {
+            nav.releasePointerCapture(e.pointerId);
+          }
+        } catch (err) {}
+
+        var tujuan = activeTarget;
+        if (tujuan) {
+          posisikanBubbleKeItem(tujuan, 1);
+          if (sudahDigeser) {
+            setTimeout(function () {
+              tujuan.click();
+            }, 90);
+          }
+        }
+      }
+
+      nav.addEventListener('pointerup', akhiriGeser);
+      nav.addEventListener('pointercancel', akhiriGeser);
+
+      nav.addEventListener('click', function (e) {
+        if (sudahDigeser && e.isTrusted) {
+          e.preventDefault();
+          e.stopPropagation();
+          sudahDigeser = false;
+        }
+      }, true);
+
       nav.addEventListener('pointerleave', function () {
-        navBubble.style.opacity = '0';
+        if (!sedangTahan) {
+          navBubble.style.opacity = '0';
+        }
       }, { passive: true });
     }
   }
