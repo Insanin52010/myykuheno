@@ -31,6 +31,8 @@
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
     globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
     medal: '<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/>',
+    mata: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+    tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     komentar: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'
   };
@@ -40,6 +42,75 @@
   function urlKarya(k) { return 'karya.html?id=' + encodeURIComponent(k.id); }
   var karya = D.karya || [];
   var unggulan = karya.filter(function (k) { return k.unggulan; });
+
+  // ---------- Modal Preview Sertifikat ----------
+  function pasangModalSertifikat() {
+    if ($('#modalSertifikat')) return;
+    var modal = document.createElement('div');
+    modal.id = 'modalSertifikat';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'modalSertJudul');
+    modal.style.cssText = 'position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:1.25rem;background:rgba(15,17,21,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .25s ease';
+    modal.innerHTML =
+      '<div style="position:relative;width:100%;max-width:860px;max-height:92vh;overflow:auto;border-radius:22px;background:var(--tema-panel, #ffffff);color:var(--tema-teks, #141712);padding:1.35rem;box-shadow:0 24px 60px rgba(0,0,0,.38);border:1px solid rgba(128,128,128,.2)">' +
+        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem">' +
+          '<div>' +
+            '<span id="modalSertBadge" style="display:inline-block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tema-aksen, #b85c38);margin-bottom:.2rem"></span>' +
+            '<h3 id="modalSertJudul" style="margin:0;font-size:1.25rem;line-height:1.3"></h3>' +
+            '<p id="modalSertSub" style="margin:.25rem 0 0;font-size:.86rem;opacity:.75"></p>' +
+          '</div>' +
+          '<button type="button" id="tutupModalSert" aria-label="Tutup preview sertifikat" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">' + ikon('tutup') + '</button>' +
+        '</div>' +
+        '<div style="border-radius:14px;overflow:hidden;background:#f4f1ea;border:1px solid rgba(128,128,128,.16);display:flex;align-items:center;justify-content:center">' +
+          '<img id="modalSertImg" src="" alt="Preview Sertifikat" style="width:100%;max-height:60vh;object-fit:contain;display:block">' +
+        '</div>' +
+        '<p id="modalSertKet" style="margin:1rem 0 0;font-size:.93rem;line-height:1.6;opacity:.9"></p>' +
+        '<div style="margin-top:1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap">' +
+          '<a id="modalSertFullTab" href="#" target="_blank" rel="noopener" class="btn ghost glass-bubble btn-sm">' + ikon('globe') + 'Buka Ukuran Asli di Tab Baru</a>' +
+          '<button type="button" id="tutupModalSertBawah" class="btn glass-bubble btn-sm" style="cursor:pointer">Tutup Preview</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    function tutup() {
+      modal.style.opacity = '0';
+      setTimeout(function () {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }, 220);
+    }
+
+    $('#tutupModalSert').addEventListener('click', tutup);
+    $('#tutupModalSertBawah').addEventListener('click', tutup);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) tutup();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.style.display === 'flex') tutup();
+    });
+
+    document.addEventListener('click', function (e) {
+      var trg = e.target && e.target.closest ? e.target.closest('[data-preview-sert]') : null;
+      if (!trg) return;
+      e.preventDefault();
+      var idx = Number(trg.getAttribute('data-preview-sert'));
+      var pr = (D.prestasi || [])[idx];
+      if (!pr) return;
+      $('#modalSertBadge').textContent = pr.peringkat || '';
+      $('#modalSertJudul').textContent = pr.judul || '';
+      $('#modalSertSub').textContent = (pr.penyelenggara || '') + (pr.tanggal ? ' · ' + pr.tanggal : '');
+      $('#modalSertImg').src = pr.foto || '';
+      $('#modalSertImg').alt = 'Preview Sertifikat ' + (pr.judul || '');
+      $('#modalSertKet').textContent = pr.catatan || '';
+      $('#modalSertFullTab').href = pr.foto || '#';
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function () {
+        modal.style.opacity = '1';
+      });
+    });
+  }
 
   // ---------- Beranda ----------
   function beranda() {
@@ -129,7 +200,7 @@
           '</article>';
         }).join('') + '</div></div></section>' : '') +
 
-      // 4. KARYA & PROYEK + PRESTASI
+      // 4. KARYA & PROYEK + PRESTASI & SERTIFIKAT
       '<section class="section" id="karya" aria-labelledby="work-h"><div class="wrap"><p class="label">/ Karya & Proyek</p><h2 id="work-h" class="h2">' + miring((D.judulKarya || '').replace('{n}', unggulan.length)) + '</h2><div class="works">' +
         unggulan.map(function (k) {
           var tombolAksi = '';
@@ -150,10 +221,10 @@
             '</div>';
         }).join('') + '</div></div></section>' +
 
-      (prestasi.length ? '<section class="section tight-top" id="prestasi" aria-labelledby="ach-h"><div class="wrap"><p class="label">/ Prestasi & Sertifikat</p><h2 id="ach-h" class="h2">' + miring(D.judulPrestasi) + '</h2><p class="section-sub">' + esc(D.ketPrestasi) + '</p><div class="school-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">' +
-        prestasi.map(function (pr) {
+      (prestasi.length ? '<section class="section tight-top" id="prestasi" aria-labelledby="ach-h"><div class="wrap"><p class="label">/ Prestasi & Sertifikat</p><h2 id="ach-h" class="h2">' + miring(D.judulPrestasi) + '</h2><p class="section-sub">' + esc(D.ketPrestasi) + '</p><div class="school-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">' +
+        prestasi.map(function (pr, idx) {
           return '<article class="school-card" data-bagian="panel">' +
-            '<div class="school-media" style="aspect-ratio:4/3;background:#f4f1ea">' +
+            '<div class="school-media" data-preview-sert="' + idx + '" title="Klik untuk preview sertifikat" style="aspect-ratio:4/3;background:#f4f1ea;cursor:zoom-in;position:relative">' +
               '<img src="' + esc(pr.foto) + '" alt="Sertifikat ' + esc(pr.judul) + '" style="object-fit:contain;width:100%;height:100%;padding:.5rem" loading="lazy">' +
               (pr.objek ? '<div class="school-logo-badge" style="padding:4px">' + obj(pr.objek, '', '48px') + '</div>' : '') +
             '</div>' +
@@ -163,7 +234,10 @@
               '<p class="school-major">' + esc(pr.kategori) + ' · <span>' + esc(pr.tanggal) + '</span></p>' +
               '<p class="school-desc">' + esc(pr.catatan) + '</p>' +
               '<div class="school-address">' + ikon('dokumen') + '<span>' + esc(pr.penyelenggara) + (pr.nomor ? ' (' + esc(pr.nomor) + ')' : '') + '</span></div>' +
-              (pr.verifikasiUrl ? '<a class="btn glass-bubble school-map-btn" href="' + esc(pr.verifikasiUrl) + '" target="_blank" rel="noopener" aria-label="Cek Daftar Prestasi ' + esc(pr.judul) + '">' + ikon('medal') + 'Lihat Data Resmi SerDig.id' + ikon('panah') + '</a>' : '') +
+              '<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.85rem">' +
+                '<button type="button" class="btn glass-bubble school-map-btn" data-preview-sert="' + idx + '" style="cursor:pointer;margin-top:0" aria-label="Preview Sertifikat ' + esc(pr.judul) + '">' + ikon('mata') + 'Preview Sertifikat</button>' +
+                (pr.verifikasiUrl ? '<a class="btn ghost glass-bubble school-map-btn" href="' + esc(pr.verifikasiUrl) + '" target="_blank" rel="noopener" style="margin-top:0" aria-label="Cek Daftar Prestasi ' + esc(pr.judul) + '">' + ikon('medal') + 'Data Resmi SerDig.id' + ikon('panah') + '</a>' : '') +
+              '</div>' +
             '</div>' +
           '</article>';
         }).join('') + '</div></div></section>' : '') +
@@ -613,6 +687,7 @@
   if (D.og) { var og = document.createElement('meta'); og.setAttribute('property', 'og:image'); og.content = D.og; document.head.appendChild(og); }
   if (/karya\.html/.test(location.pathname)) detail(); else beranda();
   akhir();
+  pasangModalSertifikat();
   isiNama(); hitungTeksBagian(); pasangMode(); pasangGlassBubble(); gerak();
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
 })();
