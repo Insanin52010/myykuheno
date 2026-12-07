@@ -35,6 +35,7 @@ window.DATA = {
     { nama: "SMKN 5 Malang (PPLG / RPL)", logo: "img/sekolah/logo-smk.jpg" },
     { nama: "Google for Education · Gemini Certified", logo: "img/sertifikat-gemini.jpeg" },
     { nama: "20 Besar Kota Malang · Olimpiade PMR VI", logo: "img/sertifikat-opon.jpeg" },
+    { nama: "Sertifikat Kegiatan & Kepalangmerahan PMR", logo: "img/sertifikat-pmr.png" },
     { nama: "MTs Almaarif 02 Singosari", logo: "img/sekolah/logo-mts.jpg" },
     { nama: "SDN Langlang Singosari Malang", logo: "img/sekolah/logo-sd.jpg" },
     { nama: "HTML · CSS · JavaScript · PHP", logo: "img/objek/laptop.webp" },
@@ -60,7 +61,7 @@ window.DATA = {
 
   // ---------- Prestasi & Sertifikat ----------
   judulPrestasi: "Prestasi & {sertifikat resmi}",
-  ketPrestasi: "Sertifikasi kompetensi AI dan pencapaian kompetisi yang saya raih selama menempuh pendidikan di SMKN 5 Malang. Klik gambar atau tombol Preview untuk memperbesar sertifikat.",
+  ketPrestasi: "Sertifikasi kompetensi AI, prestasi olimpiade, dan sertifikat kepalangmerahan PMR yang saya raih selama bersekolah di SMKN 5 Malang. Klik gambar atau tombol Preview untuk memperbesar.",
   prestasi: [
     {
       peringkat: "Sertifikasi Resmi Google for Education",
@@ -86,6 +87,18 @@ window.DATA = {
       bisaPreview: true,
       verifikasiUrl: "https://serdig.id/opon6/?filter_13=SMKN+5+MALANG&gv_search=&mode=any#gv-view-5993-1",
       catatan: "Meraih peringkat 20 Besar Tingkat Kota Malang mewakili SMKN 5 Malang dalam ajang Olimpiade PMR Online VI se-Indonesia Tahun 2026 (OPON VI) jenjang PMR Wira."
+    },
+    {
+      peringkat: "Sertifikat Palang Merah Remaja (PMR)",
+      judul: "Sertifikat Kegiatan & Kompetensi PMR Wira",
+      kategori: "Ekstrakurikuler PMR · SMK Negeri 5 Malang",
+      penyelenggara: "Palang Merah Remaja (PMR) Wira SMKN 5 Malang",
+      tanggal: "2026",
+      nomor: "Jenjang PMR Wira",
+      foto: "img/sertifikat-pmr.png",
+      objek: "img/objek/medal.webp",
+      bisaPreview: true,
+      catatan: "Sertifikat penghargaan dan partisipasi aktif dalam kegiatan kepalangmerahan, pertolongan pertama, serta pembinaan karakter kemanusiaan di Palang Merah Remaja (PMR) Wira SMKN 5 Malang."
     }
   ],
 
@@ -330,8 +343,8 @@ window.DATA = {
   pengalaman: [
     { peran: "Gemini Certified Student (K12)", tempat: "Google for Education (Google AI in Education)", mulai: "Sertifikat", selesai: "2026" },
     { peran: "20 Besar Tingkat Kota Malang — Olimpiade PMR VI (OPON VI)", tempat: "TAPRESNESIA & PMI Provinsi Jawa Timur", mulai: "Feb", selesai: "2026" },
+    { peran: "Sertifikat Kegiatan & Kepalangmerahan PMR Wira", tempat: "Palang Merah Remaja (PMR) SMKN 5 Malang", mulai: "Sertifikat", selesai: "2026" },
     { peran: "Siswi Kelas 11 — Jurusan PPLG / RPL", tempat: "SMK Negeri 5 Malang", mulai: "Kelas 10", selesai: "Sekarang (Kelas 11)" },
-    { peran: "Anggota Aktif Organisasi / Ekskul", tempat: "Palang Merah Remaja (PMR) SMKN 5 Malang", mulai: "Aktif", selesai: "Sekarang" },
     { peran: "Peserta Mata Pelajaran Pilihan (Mapil)", tempat: "Mapil AI (Gemini AI, Google Flow, Suno AI, Komik)", mulai: "Kelas 11", selesai: "Sekarang" },
     { peran: "Alumni Pendidikan Menengah & Dasar", tempat: "MTs Almaarif 02 Singosari & SDN Langlang", mulai: "SD", selesai: "MTs" }
   ],
