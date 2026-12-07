@@ -34,6 +34,7 @@ window.DATA = {
   klien: [
     { nama: "SMKN 5 Malang (PPLG / RPL)", logo: "img/sekolah/logo-smk.jpg" },
     { nama: "Google for Education · Gemini Certified", logo: "img/sertifikat-gemini.jpeg" },
+    { nama: "20 Besar Kota Malang · Olimpiade PMR VI", logo: "img/sertifikat-opon.jpeg" },
     { nama: "MTs Almaarif 02 Singosari", logo: "img/sekolah/logo-mts.jpg" },
     { nama: "SDN Langlang Singosari Malang", logo: "img/sekolah/logo-sd.jpg" },
     { nama: "HTML · CSS · JavaScript · PHP", logo: "img/objek/laptop.webp" },
@@ -59,7 +60,7 @@ window.DATA = {
 
   // ---------- Prestasi & Sertifikat ----------
   judulPrestasi: "Prestasi & {sertifikat resmi}",
-  ketPrestasi: "Sertifikasi kompetensi AI dan pencapaian kompetisi yang saya raih selama menempuh pendidikan di SMKN 5 Malang.",
+  ketPrestasi: "Sertifikasi kompetensi AI dan pencapaian kompetisi yang saya raih selama menempuh pendidikan di SMKN 5 Malang. Klik gambar atau tombol Preview untuk memperbesar sertifikat.",
   prestasi: [
     {
       peringkat: "Sertifikasi Resmi Google for Education",
@@ -75,16 +76,16 @@ window.DATA = {
     },
     {
       peringkat: "20 Besar Tingkat Kota Malang",
-      judul: "Olimpiade PMR Online VI se-Indonesia Tahun 2026",
+      judul: "Olimpiade PMR Online VI se-Indonesia Tahun 2026 (OPON VI)",
       kategori: "Jenjang PMR Wira · Palang Merah Remaja",
       penyelenggara: "PT Talenta Prestasi Indonesia (TAPRESNESIA) & PMI Provinsi Jawa Timur",
       tanggal: "7 Februari 2026",
       nomor: "No. Sertifikat: 2330/TAPRESNESIA.OPON6/11/2026",
-      foto: "img/sertifikat-pmr.jpg",
+      foto: "img/sertifikat-opon.jpeg",
       objek: "img/objek/medal.webp",
       bisaPreview: true,
       verifikasiUrl: "https://serdig.id/opon6/?filter_13=SMKN+5+MALANG&gv_search=&mode=any#gv-view-5993-1",
-      catatan: "Meraih peringkat 20 Besar Tingkat Kota Malang mewakili SMKN 5 Malang dalam ajang Olimpiade PMR Online VI se-Indonesia Tahun 2026 jenjang PMR Wira."
+      catatan: "Meraih peringkat 20 Besar Tingkat Kota Malang mewakili SMKN 5 Malang dalam ajang Olimpiade PMR Online VI se-Indonesia Tahun 2026 (OPON VI) jenjang PMR Wira."
     }
   ],
 
@@ -328,7 +329,7 @@ window.DATA = {
   ],
   pengalaman: [
     { peran: "Gemini Certified Student (K12)", tempat: "Google for Education (Google AI in Education)", mulai: "Sertifikat", selesai: "2026" },
-    { peran: "20 Besar Tingkat Kota Malang — Olimpiade PMR VI", tempat: "TAPRESNESIA & PMI Provinsi Jawa Timur", mulai: "Feb", selesai: "2026" },
+    { peran: "20 Besar Tingkat Kota Malang — Olimpiade PMR VI (OPON VI)", tempat: "TAPRESNESIA & PMI Provinsi Jawa Timur", mulai: "Feb", selesai: "2026" },
     { peran: "Siswi Kelas 11 — Jurusan PPLG / RPL", tempat: "SMK Negeri 5 Malang", mulai: "Kelas 10", selesai: "Sekarang (Kelas 11)" },
     { peran: "Anggota Aktif Organisasi / Ekskul", tempat: "Palang Merah Remaja (PMR) SMKN 5 Malang", mulai: "Aktif", selesai: "Sekarang" },
     { peran: "Peserta Mata Pelajaran Pilihan (Mapil)", tempat: "Mapil AI (Gemini AI, Google Flow, Suno AI, Komik)", mulai: "Kelas 11", selesai: "Sekarang" },
