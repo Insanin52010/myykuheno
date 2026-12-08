@@ -52,7 +52,7 @@
         }
         return '<div class="karya-slide" style="flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative">' +
           '<img src="' + esc(item.src) + '" alt="' + esc(item.alt || polos(k.judul)) + '" width="900" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' +
-          '<span style="position:absolute;top:10px;left:10px;background:rgba(20,23,18,.78);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px)">🖼 Slide ' + (idx + 1) + ': Foto Form</span>' +
+          '<span style="position:absolute;top:10px;left:10px;background:rgba(20,23,18,.78);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px)">🖼 Slide ' + (idx + 1) + ': Foto</span>' +
         '</div>';
       }).join('');
 
@@ -146,7 +146,7 @@
       var linksHtml = '';
       if (nav) {
         $$('a', nav).forEach(function (a) {
-          var isCta = a.classList.contains('btn') || a.classList.contains('active') || /komentar/i.test(a.textContent) && a === $$('a', nav).slice(-1)[0];
+          var isCta = a.classList.contains('btn') || a.classList.contains('active') || (/komentar/i.test(a.textContent) && a === $$('a', nav).slice(-1)[0]);
           if (!isCta) {
             linksHtml += '<a href="' + esc(a.getAttribute('href') || '#') + '">' + esc(a.textContent.trim()) + '</a>';
           }
@@ -159,6 +159,7 @@
           '<a href="index.html#skill">Skill</a>' +
           '<a href="index.html#karya">Karya</a>' +
           '<a href="index.html#belajar">Belajar</a>' +
+          '<a href="index.html#organisasi">Organisasi</a>' +
           '<a href="index.html#prestasi">Prestasi</a>';
       }
 
@@ -230,6 +231,13 @@
       '</div>';
     }).join('');
 
+    var organisasiHtml = (D.jabatanOrganisasi || []).map(function (jb) {
+      return '<li style="margin-bottom:6px">' +
+        '<strong>' + esc(jb.jabatan) + '</strong> (' + esc(jb.status) + ')' +
+        '<div style="font-size:11.5px;color:#555">' + esc(jb.tugas) + '</div>' +
+      '</li>';
+    }).join('');
+
     var prestasiHtml = (D.prestasi || []).map(function (pr) {
       return '<li style="margin-bottom:6px">' +
         '<strong>' + esc(pr.judul) + '</strong> — <span style="color:#8b4513;font-weight:600">' + esc(pr.peringkat) + '</span> (' + esc(pr.tanggal) + ')' +
@@ -295,7 +303,7 @@
           '<img class="avatar" src="' + esc(fotoAbs) + '" alt="Foto ' + esc(D.nama) + '">' +
           '<div>' +
             '<h1>' + esc(D.nama) + '</h1>' +
-            '<div class="sub">Siswi Kelas 11 PPLG / RPL — SMK Negeri 5 Malang · Gemini Certified Student</div>' +
+            '<div class="sub">Siswi Kelas 11 PPLG / RPL — SMK Negeri 5 Malang · Sekretaris 1 PMR Wira</div>' +
             '<div class="kontak-bar">' +
               '<span>Domisili: ' + esc(D.kota) + '</span>' +
               '<span>Email: ' + esc(D.email) + '</span>' +
@@ -315,6 +323,9 @@
 
             '<h2>Riwayat Pendidikan</h2>' +
             pendidikanHtml +
+
+            '<h2>Pengalaman Berorganisasi</h2>' +
+            '<ul>' + organisasiHtml + '</ul>' +
 
             '<h2>Prestasi & Sertifikasi Resmi</h2>' +
             '<ul>' + prestasiHtml + '</ul>' +
@@ -343,7 +354,7 @@
     win.document.close();
   }
 
-  // ---------- Modal Preview Sertifikat ----------
+  // ---------- Modal Preview Sertifikat & Foto Organisasi ----------
   function pasangModalSertifikat() {
     if ($('#modalSertifikat')) return;
     var modal = document.createElement('div');
@@ -360,10 +371,10 @@
             '<h3 id="modalSertJudul" style="margin:0;font-size:1.25rem;line-height:1.3"></h3>' +
             '<p id="modalSertSub" style="margin:.25rem 0 0;font-size:.86rem;opacity:.75"></p>' +
           '</div>' +
-          '<button type="button" id="tutupModalSert" aria-label="Tutup preview sertifikat" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">' + ikon('tutup') + '</button>' +
+          '<button type="button" id="tutupModalSert" aria-label="Tutup preview" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">' + ikon('tutup') + '</button>' +
         '</div>' +
         '<div style="border-radius:14px;overflow:hidden;background:#f4f1ea;border:1px solid rgba(128,128,128,.16);display:flex;align-items:center;justify-content:center">' +
-          '<img id="modalSertImg" src="" alt="Preview Sertifikat" style="width:100%;max-height:60vh;object-fit:contain;display:block">' +
+          '<img id="modalSertImg" src="" alt="Preview Foto" style="width:100%;max-height:60vh;object-fit:contain;display:block">' +
         '</div>' +
         '<p id="modalSertKet" style="margin:1rem 0 0;font-size:.93rem;line-height:1.6;opacity:.9"></p>' +
         '<div style="margin-top:1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap">' +
@@ -392,23 +403,40 @@
 
     document.addEventListener('click', function (e) {
       var trg = e.target && e.target.closest ? e.target.closest('[data-preview-sert]') : null;
-      if (!trg) return;
-      e.preventDefault();
-      var idx = Number(trg.getAttribute('data-preview-sert'));
-      var pr = (D.prestasi || [])[idx];
-      if (!pr) return;
-      $('#modalSertBadge').textContent = pr.peringkat || '';
-      $('#modalSertJudul').textContent = pr.judul || '';
-      $('#modalSertSub').textContent = (pr.penyelenggara || '') + (pr.tanggal ? ' · ' + pr.tanggal : '');
-      $('#modalSertImg').src = pr.foto || '';
-      $('#modalSertImg').alt = 'Preview Sertifikat ' + (pr.judul || '');
-      $('#modalSertKet').textContent = pr.catatan || '';
-      $('#modalSertFullTab').href = pr.foto || '#';
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(function () {
-        modal.style.opacity = '1';
-      });
+      if (trg) {
+        e.preventDefault();
+        var idx = Number(trg.getAttribute('data-preview-sert'));
+        var pr = (D.prestasi || [])[idx];
+        if (!pr) return;
+        $('#modalSertBadge').textContent = pr.peringkat || '';
+        $('#modalSertJudul').textContent = pr.judul || '';
+        $('#modalSertSub').textContent = (pr.penyelenggara || '') + (pr.tanggal ? ' · ' + pr.tanggal : '');
+        $('#modalSertImg').src = pr.foto || '';
+        $('#modalSertImg').alt = 'Preview Sertifikat ' + (pr.judul || '');
+        $('#modalSertKet').textContent = pr.catatan || '';
+        $('#modalSertFullTab').href = pr.foto || '#';
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () { modal.style.opacity = '1'; });
+        return;
+      }
+
+      var trgOrg = e.target && e.target.closest ? e.target.closest('[data-preview-org]') : null;
+      if (trgOrg) {
+        e.preventDefault();
+        var src = trgOrg.getAttribute('data-preview-src') || '';
+        if (!src) return;
+        $('#modalSertBadge').textContent = trgOrg.getAttribute('data-preview-badge') || 'Dokumentasi Organisasi';
+        $('#modalSertJudul').textContent = trgOrg.getAttribute('data-preview-title') || '';
+        $('#modalSertSub').textContent = trgOrg.getAttribute('data-preview-sub') || '';
+        $('#modalSertImg').src = src;
+        $('#modalSertImg').alt = trgOrg.getAttribute('data-preview-title') || 'Dokumentasi';
+        $('#modalSertKet').textContent = trgOrg.getAttribute('data-preview-ket') || '';
+        $('#modalSertFullTab').href = src;
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () { modal.style.opacity = '1'; });
+      }
     });
   }
 
@@ -420,6 +448,8 @@
     var chip = function (c) { return '<li class="chip" data-bagian="panel"><i>' + ikon(c.ikon) + '</i>' + esc(c.teks) + '</li>'; };
     var langkah = D.cara || [];
     var angka = D.angka || [];
+    var jabatanOrg = D.jabatanOrganisasi || [];
+    var organisasi = D.organisasi || [];
     var prestasi = D.prestasi || [];
     var sekolah = D.sekolah || [];
     var skill = D.skill || [];
@@ -575,6 +605,85 @@
         langkah.map(function (s, i) { return '<article class="step" data-bagian="panel"><div class="step-top"><p class="n">0' + (i + 1) + '</p>' + obj(s.objek, 'float', '120px') + '</div><div><h3>' + esc(s.judul) + '</h3><p>' + esc(s.ket) + '</p></div></article>'; }).join('') +
         '</div></div></section>' : '') +
 
+      // ---------- PENGALAMAN BERORGANISASI (Di atas Prestasi & Sertifikat) ----------
+      ((jabatanOrg.length || organisasi.length) ? '<section class="section tight-top" id="organisasi" aria-labelledby="org-h"><div class="wrap"><p class="label">/ Pengalaman Berorganisasi</p><h2 id="org-h" class="h2">' + miring(D.judulOrganisasi) + '</h2><p class="section-sub">' + esc(D.ketOrganisasi) + '</p>' +
+        (jabatanOrg.length ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.1rem;margin-bottom:2rem">' +
+          jabatanOrg.map(function (jb) {
+            return '<article data-bagian="panel" style="padding:1.35rem 1.45rem;border-radius:20px;background:var(--tema-panel, rgba(255,255,255,.65));border:1px solid rgba(128,128,128,.2);display:flex;flex-direction:column;gap:.45rem">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">' +
+                '<span style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tema-aksen, #b85c38)">' + esc(jb.status) + '</span>' +
+                '<span style="display:inline-flex;width:18px;height:18px;color:var(--tema-aksen, #b85c38)">' + ikon('tim') + '</span>' +
+              '</div>' +
+              '<h3 style="margin:0;font-size:1.12rem;line-height:1.35">' + esc(jb.jabatan) + '</h3>' +
+              '<p style="margin:0;font-size:.86rem;font-weight:600;opacity:.75">' + esc(jb.tempat) + '</p>' +
+              '<p style="margin:.35rem 0 0;font-size:.92rem;line-height:1.58;opacity:.9">' + esc(jb.tugas) + '</p>' +
+            '</article>';
+          }).join('') +
+        '</div>' : '') +
+
+        '<div class="school-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">' +
+          organisasi.map(function (org, idx) {
+            var mediaHtml = '';
+            var slideCaptionBox = '';
+
+            if (Array.isArray(org.galeri) && org.galeri.length > 0) {
+              var slidesHtml = org.galeri.map(function (sl, sIdx) {
+                return '<div class="org-slide" data-slide-idx="' + sIdx + '" data-slide-title="' + esc(sl.judulSlide || '') + '" data-slide-ket="' + esc(sl.ketSlide || '') + '" data-slide-src="' + esc(sl.src) + '" style="flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative;cursor:zoom-in" data-preview-org="1" data-preview-badge="' + esc(org.waktu) + '" data-preview-title="' + esc(sl.judulSlide || org.judul) + '" data-preview-sub="' + esc(org.tempat) + '" data-preview-ket="' + esc(sl.ketSlide || org.deskripsi) + '" data-preview-src="' + esc(sl.src) + '">' +
+                  '<img src="' + esc(sl.src) + '" alt="' + esc(sl.judulSlide || org.judul) + '" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">' +
+                '</div>';
+              }).join('');
+
+              mediaHtml =
+                '<div class="school-media org-slider-wrap" data-org-idx="' + idx + '" style="aspect-ratio:16/10;position:relative;background:#1c1e1a">' +
+                  '<div class="org-slider-track" style="display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch">' +
+                    slidesHtml +
+                  '</div>' +
+                  '<span class="org-slide-badge" style="position:absolute;top:10px;left:10px;z-index:4;background:rgba(20,23,18,.78);color:#fff;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)">1 / ' + org.galeri.length + ' · Geser Foto</span>' +
+                  '<button type="button" class="org-slider-btn prev" aria-label="Foto sebelumnya" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,23,18,.72);color:#fff;cursor:pointer;display:grid;place-items:center;font-weight:700;font-size:16px">‹</button>' +
+                  '<button type="button" class="org-slider-btn next" aria-label="Foto berikutnya" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,23,18,.72);color:#fff;cursor:pointer;display:grid;place-items:center;font-weight:700;font-size:16px">›</button>' +
+                '</div>';
+
+              var firstSlide = org.galeri[0];
+              slideCaptionBox =
+                '<div class="org-slide-caption" style="margin-top:.75rem;padding:.75rem .9rem;border-radius:12px;background:rgba(128,128,128,.09);border:1px solid rgba(128,128,128,.16)">' +
+                  '<strong class="org-cap-title" style="display:block;font-size:.82rem;color:var(--tema-aksen, #b85c38);margin-bottom:.2rem">' + esc(firstSlide.judulSlide || '') + '</strong>' +
+                  '<p class="org-cap-text" style="margin:0;font-size:.85rem;line-height:1.5;opacity:.9">' + esc(firstSlide.ketSlide || '') + '</p>' +
+                '</div>';
+            } else if (org.foto) {
+              mediaHtml =
+                '<div class="school-media" data-preview-org="1" data-preview-badge="' + esc(org.waktu) + '" data-preview-title="' + esc(org.judul) + '" data-preview-sub="' + esc(org.tempat) + '" data-preview-ket="' + esc(org.deskripsi) + '" data-preview-src="' + esc(org.foto) + '" title="Klik untuk memperbesar foto" style="aspect-ratio:16/10;cursor:zoom-in;position:relative">' +
+                  '<img src="' + esc(org.foto) + '" alt="' + esc(org.judul) + '" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">' +
+                '</div>';
+            } else {
+              mediaHtml =
+                '<div class="school-media" style="aspect-ratio:16/6;background:rgba(128,128,128,.08);display:flex;align-items:center;justify-content:center;padding:1rem 1.25rem;text-align:center;border-bottom:1px solid rgba(128,128,128,.14)">' +
+                  '<div style="max-width:340px">' +
+                    '<span style="display:inline-flex;width:24px;height:24px;color:var(--tema-aksen, #b85c38);margin-bottom:.35rem">' + ikon('pin') + '</span>' +
+                    '<p style="margin:0;font-size:.83rem;opacity:.78;line-height:1.45">' + esc(org.catatanFoto || 'Dokumentasi kegiatan organisasi PMR Wira SMKN 5 Malang.') + '</p>' +
+                  '</div>' +
+                '</div>';
+            }
+
+            return '<article class="school-card org-card" data-bagian="panel">' +
+              mediaHtml +
+              '<div class="school-body">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">' +
+                  '<span class="school-level">' + esc(org.urutan) + '</span>' +
+                  '<span style="font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(128,128,128,.12)">' + esc(org.kehadiranFasilitator) + '</span>' +
+                '</div>' +
+                '<h3>' + esc(org.judul) + '</h3>' +
+                '<p class="school-major">' + esc(org.tempat) + ' · <span>' + esc(org.waktu) + '</span></p>' +
+                '<p class="school-desc">' + esc(org.deskripsi) + '</p>' +
+                slideCaptionBox +
+                (org.alamat ? '<div class="school-address" style="margin-top:.8rem">' + ikon('pin') + '<span>' + esc(org.alamat) + '</span></div>' : '') +
+                (org.mapsUrl ? '<a class="btn glass-bubble school-map-btn" href="' + esc(org.mapsUrl) + '" target="_blank" rel="noopener" aria-label="Buka Google Maps ' + esc(org.tempat) + '">' + ikon('pin') + 'Buka di Google Maps' + ikon('panah') + '</a>' : '') +
+              '</div>' +
+            '</article>';
+          }).join('') +
+        '</div>' +
+      '</div></section>' : '') +
+
+      // ---------- PRESTASI & SERTIFIKAT ----------
       (prestasi.length ? '<section class="section tight-top" id="prestasi" aria-labelledby="ach-h"><div class="wrap"><p class="label">/ Prestasi & Sertifikat</p><h2 id="ach-h" class="h2">' + miring(D.judulPrestasi) + '</h2><p class="section-sub">' + esc(D.ketPrestasi) + '</p><div class="school-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">' +
         prestasi.map(function (pr, idx) {
           return '<article class="school-card" data-bagian="panel">' +
@@ -764,6 +873,7 @@
         '<li><a href="index.html#skill">Skill</a></li>' +
         '<li><a href="index.html#karya">Karya</a></li>' +
         '<li><a href="index.html#belajar">Cara Belajar</a></li>' +
+        '<li><a href="index.html#organisasi">Organisasi</a></li>' +
         '<li><a href="index.html#prestasi">Prestasi</a></li>' +
         '<li><a href="index.html#komentar">Komentar</a></li>' +
         sos.filter(function (s) { return /^http/.test(s.url); }).map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.nama) + '</a></li>'; }).join('') +
@@ -812,6 +922,47 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+  }
+
+  // ---------- Slider Foto Organisasi (Sync Badge & Deskripsi Tiap Slide) ----------
+  function pasangSliderOrganisasi() {
+    $$('.org-slider-wrap').forEach(function (wrap) {
+      var track = $('.org-slider-track', wrap);
+      var card = wrap.closest('.org-card');
+      var slides = $$('.org-slide', track);
+      var badge = $('.org-slide-badge', wrap);
+      var capTitle = card ? $('.org-cap-title', card) : null;
+      var capText = card ? $('.org-cap-text', card) : null;
+      if (!track || !slides.length) return;
+
+      function updateInfoSlide() {
+        var w = track.clientWidth || 1;
+        var idx = Math.round(track.scrollLeft / w);
+        idx = Math.max(0, Math.min(slides.length - 1, idx));
+        var active = slides[idx];
+        if (badge) badge.textContent = (idx + 1) + ' / ' + slides.length + ' · Geser Foto';
+        if (capTitle && active) capTitle.textContent = active.getAttribute('data-slide-title') || '';
+        if (capText && active) capText.textContent = active.getAttribute('data-slide-ket') || '';
+      }
+
+      var timer = null;
+      track.addEventListener('scroll', function () {
+        clearTimeout(timer);
+        timer = setTimeout(updateInfoSlide, 60);
+      }, { passive: true });
+    });
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.org-slider-btn') : null;
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var wrap = btn.closest('.org-slider-wrap');
+      var track = wrap ? $('.org-slider-track', wrap) : null;
+      if (!track) return;
+      var arah = btn.classList.contains('next') ? 1 : -1;
+      track.scrollBy({ left: arah * track.clientWidth, behavior: 'smooth' });
+    });
   }
 
   // ---------- Interactive Liquid Glass Bubble ----------
@@ -1144,6 +1295,7 @@
   if (/karya\.html/.test(location.pathname)) detail(); else beranda();
   akhir();
   pasangNavMobile();
+  pasangSliderOrganisasi();
   pasangModalSertifikat();
   document.addEventListener('click', function (e) {
     if (e.target && e.target.closest && e.target.closest('[data-unduh-cv]')) {

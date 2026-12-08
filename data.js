@@ -49,7 +49,7 @@ window.DATA = {
   lencana: { objek: "img/objek/medal.webp", teks: "Gemini Certified Student & 20 Besar Olimpiade PMR VI · Kelas 11 PPLG/RPL" },
   pil: ["Siswi Kelas 11 PPLG / RPL — SMKN 5 Malang", "Gemini Certified Student (K12) & 20 Besar Olimpiade PMR VI"],
   latar: "Menempuh pendidikan kejuruan jurusan {PPLG / RPL} di {SMKN 5 Malang} dengan fokus pengembangan web (localhost & Vercel), aplikasi mobile ({FlutLab.io & GitHub Actions}), basis data phpMyAdmin, dan eksplorasi {Mapil AI}.",
-  lead: "Saya mempelajari pemrograman web, aplikasi mobile Flutter, dan database secara praktik dari kelas 10 hingga kelas 11, aktif berorganisasi di PMR Wira SMKN 5 Malang, meraih sertifikasi Google for Education, dan membangun berbagai proyek digital.",
+  lead: "Saya mempelajari pemrograman web, aplikasi mobile Flutter, dan database secara praktik dari kelas 10 hingga kelas 11, aktif berorganisasi sebagai Sekretaris 1 di PMR Wira SMKN 5 Malang, meraih sertifikasi Google for Education, dan membangun berbagai proyek digital.",
   email: "insaninkamiliaannisaa@gmail.com",
   sosial: [
     { nama: "Email", url: "mailto:insaninkamiliaannisaa@gmail.com", ikon: "email" },
@@ -100,9 +100,134 @@ window.DATA = {
     kanan: [
       { ikon: "bintang", teks: "Gemini Certified Student (K12)" },
       { ikon: "megafon", teks: "Mapil AI (Gemini, Flow, Suno)" },
-      { ikon: "tim", teks: "PMR Wira SMKN 5 Malang · OPON VI" }
+      { ikon: "tim", teks: "Sekretaris 1 PMR Wira SMKN 5 Malang" }
     ]
   },
+
+  // ---------- Pengalaman Berorganisasi (Di atas Prestasi & Sertifikat) ----------
+  judulOrganisasi: "Pengalaman {berorganisasi & kegiatan PMR}",
+  ketOrganisasi: "Peran kepengurusan dan rangkaian kegiatan aktif saya di ekstrakurikuler Palang Merah Remaja (PMR) Wira SMK Negeri 5 Malang, disusun secara berurutan sesuai waktu pelaksanaannya.",
+  jabatanOrganisasi: [
+    {
+      status: "Jabatan Saat Ini",
+      jabatan: "Sekretaris 1 — Ekstrakurikuler PMR Wira",
+      tempat: "SMK Negeri 5 Malang",
+      tugas: "Bertanggung jawab membawa dan mencetak (menge-print) daftar absensi kegiatan ekstrakurikuler PMR secara rutin, serta pernah membantu rekan mengetik proposal pengajuan anggaran dana kegiatan ke pihak sekolah."
+    },
+    {
+      status: "Riwayat Kepengurusan",
+      jabatan: "Ketua PMR",
+      tempat: "Palang Merah Remaja (PMR)",
+      tugas: "Pernah dipercaya menjabat sebagai Ketua PMR yang mengoordinasikan jalannya kegiatan kepalangmerahan, pembagian tugas anggota, serta komunikasi internal organisasi."
+    }
+  ],
+  organisasi: [
+    {
+      urutan: "01 · Pertemuan Rutin #1",
+      waktu: "21 Desember 2025",
+      judul: "Pertemuan Rutin Bulanan ke-1 (Di Luar Sekolah)",
+      tempat: "Ijen Kopitiam",
+      alamat: "Jl. Besar Ijen No.90-92, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ijen+Kopitiam+Jl.+Besar+Ijen+No.90-92+Kota+Malang",
+      kehadiranFasilitator: "Fasilitator Hadir",
+      foto: "img/pertemuan1.jpeg",
+      deskripsi: "Pertemuan rutin pertama di luar sekolah bersama fasilitator. Agenda pertemuan membahas sesi tanya jawab kepada setiap divisi oleh Ketua Umum (Ketum), penjaringan kandidat/kontingen yang akan mengikuti lomba OPON VI, dilanjutkan sesi foto bersama serta berbincang santai sebelum pulang."
+    },
+    {
+      urutan: "02 · Kompetisi Nasional",
+      waktu: "Sabtu, 31 Januari 2026 · Pagi Hari",
+      judul: "Lomba Olimpiade PMR Online VI (OPON VI)",
+      tempat: "Kontingen PMR Wira SMKN 5 Malang",
+      alamat: "SMK Negeri 5 Malang (Kompetisi Online Tingkat Nasional)",
+      mapsUrl: "",
+      kehadiranFasilitator: "3 Anggota Kontingen",
+      foto: "img/opon6.jpeg",
+      deskripsi: "Mengikuti perlombaan Olimpiade PMR Online VI (OPON VI) se-Indonesia pada Sabtu pagi. Kontingen dari PMR SMKN 5 Malang terdiri dari 3 siswi: Almira Zahra Ayudinata, Insanin Kamilia An Nisaa, dan Naffa Verlita Nagita Zelfa."
+    },
+    {
+      urutan: "03 · Pertemuan Rutin #2",
+      waktu: "Sabtu, 31 Januari 2026 · Sore Hari",
+      judul: "Pertemuan Rutin Bulanan ke-2 (Di Luar Sekolah)",
+      tempat: "The Weekend Cafe & Workspace (Tegalgondo)",
+      alamat: "Jl. Raya Tegalgondo No.221A, Wunutsari, Tegalgondo, Kec. Karang Ploso, Kabupaten Malang, Jawa Timur 65152",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Weekend+Cafe+%26+Workspace+Jl.+Raya+Tegalgondo+No.221A+Malang",
+      kehadiranFasilitator: "Fasilitator Tidak Hadir",
+      foto: "",
+      catatanFoto: "Dokumentasi foto bersama pada pertemuan ke-2 ini tidak tersimpan di arsip pribadi.",
+      deskripsi: "Dilaksanakan pada sore hari setelah mengikuti lomba OPON VI di pagi harinya. Pertemuan berlangsung santai sembari ngopi bersama dan membahas hal-hal ringan seputar kegiatan anggota."
+    },
+    {
+      urutan: "04 · Rapat Persiapan",
+      waktu: "Beberapa Minggu Sebelum MPLS (Sepulang Sekolah)",
+      judul: "Pertemuan Pembahasan Demo Ekstrakurikuler PMR",
+      tempat: "Kantin Sekolah — SMK Negeri 5 Malang",
+      alamat: "3JCM+7QG, Jl. Terusan Ikan Piranha Atas No.50, Tunjungsekar, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=3JCM%2B7QG+SMK+Negeri+5+Malang+Jl.+Terusan+Ikan+Piranha+Atas+No.50",
+      kehadiranFasilitator: "Rapat Internal Tim Demo",
+      foto: "",
+      catatanFoto: "Rapat koordinasi sepulang sekolah di area kantin SMKN 5 Malang.",
+      deskripsi: "Pertemuan koordinasi sepulang sekolah beberapa minggu sebelum pelaksanaan MPLS. Agenda utama membahas penentuan pemeran demo ekstrakurikuler PMR, penyusunan alur pertunjukan demo, serta pembagian peran masing-masing anggota."
+    },
+    {
+      urutan: "05 · Tugas Jaga MPLS",
+      waktu: "16 Juli 2026",
+      judul: "Jaga Medis & Pengawasan Kegiatan PBB MPLS",
+      tempat: "Lapangan Tunjungsekar",
+      alamat: "Jl. Ikan Tombro Sel. II, Tunjungsekar, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Lapangan+Tunjungsekar+Jl.+Ikan+Tombro+Sel.+II+Kota+Malang",
+      kehadiranFasilitator: "Tim Jaga (6 Anggota PMR)",
+      galeri: [
+        {
+          src: "img/jaga mpls1.jpeg",
+          judulSlide: "Tim Jaga Medis PMR di Lapangan",
+          ketSlide: "Bersama rekan tim PMR yang bertugas siaga medis selama kegiatan PBB MPLS berlangsung."
+        },
+        {
+          src: "img/jaga mpls.jpeg",
+          judulSlide: "Suasana Barisan Peserta PBB MPLS",
+          ketSlide: "Peserta PBB terdiri dari murid baru serta siswa/siswi kelas 11 yang memiliki poin pelanggaran tinggi maupun yang jarang/tidak pernah mengikuti ekstrakurikuler wajib Pramuka saat kelas 10."
+        }
+      ],
+      deskripsi: "Pada tanggal 16 Juli 2026, saya bersama 5 teman anggota PMR bertugas jaga medis di Lapangan Tunjungsekar pada kegiatan PBB MPLS. Peserta PBB tidak hanya diikuti oleh murid baru, tetapi juga siswa/siswi kelas 11 yang memiliki poin pelanggaran tinggi serta yang jarang atau tidak pernah mengikuti ekstrakurikuler wajib Pramuka di kelas 10."
+    },
+    {
+      urutan: "06 · Demo Ekstrakurikuler",
+      waktu: "17 Juli 2026",
+      judul: "Demo Ekstrakurikuler PMR Wira (MPLS)",
+      tempat: "SMK Negeri 5 Malang",
+      alamat: "Jl. Terusan Ikan Piranha Atas No.50, Tunjungsekar, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=SMK+Negeri+5+Malang+Jl.+Terusan+Ikan+Piranha+Atas+No.50+Kota+Malang",
+      kehadiranFasilitator: "10–11 Pemeran Tim Demo",
+      galeri: [
+        {
+          src: "img/demos.jpeg",
+          judulSlide: "Slide 1 · Penanganan Patah Tulang Tangan Kanan",
+          ketSlide: "Saya berperan sebagai salah satu tim medis yang memberikan pertolongan pertama pembidaian pada korban patah tulang di tangan sebelah kanan."
+        },
+        {
+          src: "img/demos1.jpg",
+          judulSlide: "Slide 2 · Arahan & Nasihat Guru",
+          ketSlide: "Momen guru memberikan nasihat dan arahan kepada para siswa/siswi di sela kegiatan."
+        },
+        {
+          src: "img/demos2.jpg",
+          judulSlide: "Slide 3 · Penanganan Pendarahan di Kepala",
+          ketSlide: "Simulasi pertolongan pertama oleh tim medis PMR pada korban yang mengalami pendarahan di bagian kepala."
+        },
+        {
+          src: "img/demos3.jpg",
+          judulSlide: "Slide 4 · Aksi Full Team Demo PMR",
+          ketSlide: "Penampilan seluruh pemeran demo ekstrakurikuler PMR (sekitar 10–11 anggota) di hadapan peserta MPLS."
+        },
+        {
+          src: "img/demos4.jpg",
+          judulSlide: "Slide 5 · Penutup Full Team",
+          ketSlide: "Seluruh anggota tim demo PMR Wira memberikan salam penghormatan sebagai penutup pertunjukan."
+        }
+      ],
+      deskripsi: "Kegiatan demo ekstrakurikuler PMR Wira dilaksanakan pada tanggal 17 Juli 2026 dengan jumlah pemeran sekitar 10–11 anggota. Dalam penampilan ini saya berperan sebagai salah satu tim medis yang menangani korban patah tulang di tangan sebelah kanan."
+    }
+  ],
 
   // ---------- Prestasi & Sertifikat ----------
   judulPrestasi: "Prestasi & {sertifikat resmi}",
@@ -160,7 +285,7 @@ window.DATA = {
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=SMK+Negeri+5+Malang+Jl.+Terusan+Ikan+Piranha+Atas+No.50+Kota+Malang",
       logo: "img/sekolah/logo-smk.jpg",
       foto: "img/sekolah/foto-smk.jpg",
-      catatan: "Mempelajari HTML, CSS, JS, FlutLab.io (Flutter), GitHub Actions, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, PHP, memilih Mapil AI, serta aktif di organisasi PMR Wira SMKN 5 Malang."
+      catatan: "Mempelajari HTML, CSS, JS, FlutLab.io (Flutter), GitHub Actions, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, PHP, memilih Mapil AI, serta menjabat sebagai Sekretaris 1 di organisasi PMR Wira SMKN 5 Malang."
     },
     {
       jenjang: "Madrasah Tsanawiyah (MTs)",
@@ -524,11 +649,12 @@ window.DATA = {
   // ---------- Tentang ----------
   judulTentang: "Siswi SMKN 5 Malang {yang suka coding & AI}",
   tentang: [
-    "Nama lengkap saya Insanin Kamilia An Nisaa. Saat ini saya duduk di bangku kelas 11 SMK Negeri 5 Malang mengambil jurusan PPLG/RPL (Pengembangan Perangkat Lunak dan Gim), serta aktif berorganisasi di ekstrakurikuler Palang Merah Remaja (PMR) Wira SMKN 5 Malang.",
+    "Nama lengkap saya Insanin Kamilia An Nisaa. Saat ini saya duduk di bangku kelas 11 SMK Negeri 5 Malang mengambil jurusan PPLG/RPL (Pengembangan Perangkat Lunak dan Gim), serta menjabat sebagai Sekretaris 1 di ekstrakurikuler Palang Merah Remaja (PMR) Wira SMKN 5 Malang.",
     "Perjalanan pendidikan saya dimulai dari SDN Langlang Singosari Malang, berlanjut ke MTs Almaarif 02 Singosari, hingga sekarang di SMKN 5 Malang. Di sekolah, saya terbiasa berlatih di localhost menggunakan HTML, CSS, JavaScript, PHP, CRUD, phpMyAdmin (MySQL), membangun aplikasi mobile lewat FlutLab.io dan GitHub Actions, men-deploy website ke Vercel, serta berkarya di Mapil AI."
   ],
   pengalaman: [
-    { peran: "Anggota Aktif Ekstrakurikuler PMR Wira (Organisasi Sekolah)", tempat: "Palang Merah Remaja (PMR) Wira SMKN 5 Malang", mulai: "Kelas 10", selesai: "Sekarang (Kelas 11)" },
+    { peran: "Sekretaris 1 Ekstrakurikuler PMR Wira (Saat Ini)", tempat: "Palang Merah Remaja (PMR) Wira SMKN 5 Malang", mulai: "Kelas 11", selesai: "Sekarang" },
+    { peran: "Ketua PMR (Riwayat Kepengurusan)", tempat: "Palang Merah Remaja (PMR)", mulai: "Periode", selesai: "Sebelumnya" },
     { peran: "Gemini Certified Student (K12)", tempat: "Google for Education (Google AI in Education)", mulai: "Sertifikat", selesai: "2026" },
     { peran: "20 Besar Tingkat Kota Malang — Olimpiade PMR VI (OPON VI)", tempat: "TAPRESNESIA & PMI Provinsi Jawa Timur", mulai: "Feb", selesai: "2026" },
     { peran: "Sertifikat Kegiatan & Kepalangmerahan PMR Wira", tempat: "Palang Merah Remaja (PMR) SMKN 5 Malang", mulai: "Sertifikat", selesai: "2026" },
