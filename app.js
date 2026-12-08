@@ -354,60 +354,207 @@
     win.document.close();
   }
 
-  // ---------- Modal Preview Sertifikat & Foto Organisasi ----------
+  // ---------- Modal Preview Sertifikat & Pop-Up Lengkap Pengalaman Organisasi ----------
   function pasangModalSertifikat() {
-    if ($('#modalSertifikat')) return;
-    var modal = document.createElement('div');
-    modal.id = 'modalSertifikat';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-labelledby', 'modalSertJudul');
-    modal.style.cssText = 'position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:1.25rem;background:rgba(15,17,21,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .25s ease';
-    modal.innerHTML =
-      '<div style="position:relative;width:100%;max-width:860px;max-height:92vh;overflow:auto;border-radius:22px;background:var(--tema-panel, #ffffff);color:var(--tema-teks, #141712);padding:1.35rem;box-shadow:0 24px 60px rgba(0,0,0,.38);border:1px solid rgba(128,128,128,.2)">' +
-        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem">' +
-          '<div>' +
-            '<span id="modalSertBadge" style="display:inline-block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tema-aksen, #b85c38);margin-bottom:.2rem"></span>' +
-            '<h3 id="modalSertJudul" style="margin:0;font-size:1.25rem;line-height:1.3"></h3>' +
-            '<p id="modalSertSub" style="margin:.25rem 0 0;font-size:.86rem;opacity:.75"></p>' +
+    if (!$('#modalSertifikat')) {
+      var modal = document.createElement('div');
+      modal.id = 'modalSertifikat';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'modalSertJudul');
+      modal.style.cssText = 'position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:1.25rem;background:rgba(15,17,21,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .25s ease';
+      modal.innerHTML =
+        '<div style="position:relative;width:100%;max-width:860px;max-height:92vh;overflow:auto;border-radius:22px;background:var(--tema-panel, #ffffff);color:var(--tema-teks, #141712);padding:1.35rem;box-shadow:0 24px 60px rgba(0,0,0,.38);border:1px solid rgba(128,128,128,.2)">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem">' +
+            '<div>' +
+              '<span id="modalSertBadge" style="display:inline-block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tema-aksen, #b85c38);margin-bottom:.2rem"></span>' +
+              '<h3 id="modalSertJudul" style="margin:0;font-size:1.25rem;line-height:1.3"></h3>' +
+              '<p id="modalSertSub" style="margin:.25rem 0 0;font-size:.86rem;opacity:.75"></p>' +
+            '</div>' +
+            '<button type="button" id="tutupModalSert" aria-label="Tutup preview" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">' + ikon('tutup') + '</button>' +
           '</div>' +
-          '<button type="button" id="tutupModalSert" aria-label="Tutup preview" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">' + ikon('tutup') + '</button>' +
-        '</div>' +
-        '<div style="border-radius:14px;overflow:hidden;background:#f4f1ea;border:1px solid rgba(128,128,128,.16);display:flex;align-items:center;justify-content:center">' +
-          '<img id="modalSertImg" src="" alt="Preview Foto" style="width:100%;max-height:60vh;object-fit:contain;display:block">' +
-        '</div>' +
-        '<p id="modalSertKet" style="margin:1rem 0 0;font-size:.93rem;line-height:1.6;opacity:.9"></p>' +
-        '<div style="margin-top:1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap">' +
-          '<a id="modalSertFullTab" href="#" target="_blank" rel="noopener" class="btn ghost glass-bubble btn-sm">' + ikon('globe') + 'Buka Ukuran Asli di Tab Baru</a>' +
-          '<button type="button" id="tutupModalSertBawah" class="btn glass-bubble btn-sm" style="cursor:pointer">Tutup Preview</button>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(modal);
+          '<div style="border-radius:14px;overflow:hidden;background:#f4f1ea;border:1px solid rgba(128,128,128,.16);display:flex;align-items:center;justify-content:center">' +
+            '<img id="modalSertImg" src="" alt="Preview Sertifikat" style="width:100%;max-height:60vh;object-fit:contain;display:block">' +
+          '</div>' +
+          '<p id="modalSertKet" style="margin:1rem 0 0;font-size:.93rem;line-height:1.6;opacity:.9"></p>' +
+          '<div style="margin-top:1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap">' +
+            '<a id="modalSertFullTab" href="#" target="_blank" rel="noopener" class="btn ghost glass-bubble btn-sm">' + ikon('globe') + 'Buka Ukuran Asli di Tab Baru</a>' +
+            '<button type="button" id="tutupModalSertBawah" class="btn glass-bubble btn-sm" style="cursor:pointer">Tutup Preview</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
 
-    function tutup() {
-      modal.style.opacity = '0';
-      setTimeout(function () {
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
-      }, 220);
+      function tutupSert() {
+        modal.style.opacity = '0';
+        setTimeout(function () {
+          modal.style.display = 'none';
+          document.body.style.overflow = '';
+        }, 220);
+      }
+
+      $('#tutupModalSert').addEventListener('click', tutupSert);
+      $('#tutupModalSertBawah').addEventListener('click', tutupSert);
+      modal.addEventListener('click', function (e) { if (e.target === modal) tutupSert(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.style.display === 'flex') tutupSert(); });
     }
 
-    $('#tutupModalSert').addEventListener('click', tutup);
-    $('#tutupModalSertBawah').addEventListener('click', tutup);
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) tutup();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.style.display === 'flex') tutup();
-    });
+    if (!$('#modalOrganisasi')) {
+      var modalOrg = document.createElement('div');
+      modalOrg.id = 'modalOrganisasi';
+      modalOrg.setAttribute('role', 'dialog');
+      modalOrg.setAttribute('aria-modal', 'true');
+      modalOrg.setAttribute('aria-labelledby', 'modalOrgJudul');
+      modalOrg.style.cssText = 'position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:1.15rem;background:rgba(15,17,21,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .25s ease';
+      modalOrg.innerHTML =
+        '<div style="position:relative;width:100%;max-width:860px;max-height:92vh;overflow:auto;border-radius:22px;background:var(--tema-panel, #ffffff);color:var(--tema-teks, #141712);padding:1.4rem;box-shadow:0 24px 60px rgba(0,0,0,.4);border:1px solid rgba(128,128,128,.22)">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem">' +
+            '<div>' +
+              '<div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.25rem">' +
+                '<span id="modalOrgUrutan" style="font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tema-aksen, #b85c38)"></span>' +
+                '<span id="modalOrgStatus" style="font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(128,128,128,.14)"></span>' +
+              '</div>' +
+              '<h3 id="modalOrgJudul" style="margin:0;font-size:1.3rem;line-height:1.32"></h3>' +
+              '<p id="modalOrgSub" style="margin:.3rem 0 0;font-size:.88rem;font-weight:600;opacity:.78"></p>' +
+            '</div>' +
+            '<button type="button" id="tutupModalOrg" aria-label="Tutup pop-up" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">' + ikon('tutup') + '</button>' +
+          '</div>' +
+
+          '<div id="modalOrgMediaBox" style="margin-bottom:1rem"></div>' +
+
+          '<p id="modalOrgDesk" style="margin:0;font-size:.95rem;line-height:1.65;opacity:.92"></p>' +
+
+          '<div id="modalOrgAlamatBox" style="margin-top:1rem;padding:.85rem 1rem;border-radius:14px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.16);display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;line-height:1.5">' +
+            '<span style="width:18px;height:18px;color:var(--tema-aksen, #b85c38);flex-shrink:0;margin-top:2px">' + ikon('pin') + '</span>' +
+            '<span id="modalOrgAlamat"></span>' +
+          '</div>' +
+
+          '<div style="margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap">' +
+            '<div id="modalOrgLinks" style="display:flex;gap:.6rem;flex-wrap:wrap"></div>' +
+            '<button type="button" id="tutupModalOrgBawah" class="btn ghost glass-bubble btn-sm" style="cursor:pointer">Tutup Pop-up</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modalOrg);
+
+      function tutupOrg() {
+        modalOrg.style.opacity = '0';
+        setTimeout(function () {
+          modalOrg.style.display = 'none';
+          document.body.style.overflow = '';
+        }, 220);
+      }
+
+      $('#tutupModalOrg').addEventListener('click', tutupOrg);
+      $('#tutupModalOrgBawah').addEventListener('click', tutupOrg);
+      modalOrg.addEventListener('click', function (e) { if (e.target === modalOrg) tutupOrg(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalOrg.style.display === 'flex') tutupOrg(); });
+    }
+
+    function bukaModalOrganisasi(idx) {
+      var org = (D.organisasi || [])[idx];
+      var modalOrg = $('#modalOrganisasi');
+      if (!org || !modalOrg) return;
+
+      $('#modalOrgUrutan').textContent = org.urutan || 'Pengalaman Organisasi';
+      $('#modalOrgStatus').textContent = org.kehadiranFasilitator || '';
+      $('#modalOrgJudul').textContent = org.judul || '';
+      $('#modalOrgSub').textContent = (org.tempat || '') + (org.waktu ? ' · ' + org.waktu : '');
+      $('#modalOrgDesk').textContent = org.deskripsi || '';
+
+      var alamatBox = $('#modalOrgAlamatBox');
+      if (org.alamat) {
+        alamatBox.style.display = 'flex';
+        $('#modalOrgAlamat').textContent = org.alamat;
+      } else {
+        alamatBox.style.display = 'none';
+      }
+
+      var mediaBox = $('#modalOrgMediaBox');
+      if (Array.isArray(org.galeri) && org.galeri.length > 0) {
+        var slidesHtml = org.galeri.map(function (sl) {
+          var fitStyle = sl.contain ? 'object-fit:contain;background:#f4f1ea;padding:.5rem' : 'object-fit:cover';
+          return '<div class="modal-org-slide" data-title="' + esc(sl.judulSlide || '') + '" data-ket="' + esc(sl.ketSlide || '') + '" style="flex:0 0 100%;width:100%;scroll-snap-align:start">' +
+            '<img src="' + esc(sl.src) + '" alt="' + esc(sl.judulSlide || org.judul) + '" style="width:100%;max-height:52vh;display:block;' + fitStyle + '">' +
+          '</div>';
+        }).join('');
+
+        var first = org.galeri[0];
+        mediaBox.innerHTML =
+          '<div style="position:relative;border-radius:16px;overflow:hidden;background:#191b17;border:1px solid rgba(128,128,128,.2)">' +
+            '<div id="modalOrgTrack" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch">' +
+              slidesHtml +
+            '</div>' +
+            '<span id="modalOrgCounter" style="position:absolute;top:10px;left:10px;background:rgba(20,23,18,.8);color:#fff;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)">1 / ' + org.galeri.length + ' · Geser Foto</span>' +
+            (org.galeri.length > 1 ?
+              '<button type="button" id="modalOrgPrev" aria-label="Slide sebelumnya" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,23,18,.75);color:#fff;cursor:pointer;display:grid;place-items:center;font-weight:700;font-size:18px">‹</button>' +
+              '<button type="button" id="modalOrgNext" aria-label="Slide berikutnya" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,23,18,.75);color:#fff;cursor:pointer;display:grid;place-items:center;font-weight:700;font-size:18px">›</button>'
+            : '') +
+          '</div>' +
+          '<div style="margin-top:.75rem;padding:.85rem 1rem;border-radius:14px;background:rgba(128,128,128,.09);border:1px solid rgba(128,128,128,.16)">' +
+            '<strong id="modalOrgSlideTitle" style="display:block;font-size:.86rem;color:var(--tema-aksen, #b85c38);margin-bottom:.25rem">' + esc(first.judulSlide || '') + '</strong>' +
+            '<p id="modalOrgSlideKet" style="margin:0;font-size:.88rem;line-height:1.55;opacity:.9">' + esc(first.ketSlide || '') + '</p>' +
+          '</div>';
+
+        var mTrack = $('#modalOrgTrack');
+        var mSlides = $$('.modal-org-slide', mTrack);
+        function syncModalSlide() {
+          var w = mTrack.clientWidth || 1;
+          var activeIdx = Math.max(0, Math.min(mSlides.length - 1, Math.round(mTrack.scrollLeft / w)));
+          var s = mSlides[activeIdx];
+          $('#modalOrgCounter').textContent = (activeIdx + 1) + ' / ' + mSlides.length + ' · Geser Foto';
+          if (s) {
+            $('#modalOrgSlideTitle').textContent = s.getAttribute('data-title') || '';
+            $('#modalOrgSlideKet').textContent = s.getAttribute('data-ket') || '';
+          }
+        }
+        var mTimer = null;
+        mTrack.addEventListener('scroll', function () {
+          clearTimeout(mTimer);
+          mTimer = setTimeout(syncModalSlide, 50);
+        }, { passive: true });
+        if ($('#modalOrgPrev')) {
+          $('#modalOrgPrev').addEventListener('click', function () { mTrack.scrollBy({ left: -mTrack.clientWidth, behavior: 'smooth' }); });
+        }
+        if ($('#modalOrgNext')) {
+          $('#modalOrgNext').addEventListener('click', function () { mTrack.scrollBy({ left: mTrack.clientWidth, behavior: 'smooth' }); });
+        }
+      } else if (org.foto) {
+        mediaBox.innerHTML =
+          '<div style="border-radius:16px;overflow:hidden;background:#191b17;border:1px solid rgba(128,128,128,.2)">' +
+            '<img src="' + esc(org.foto) + '" alt="' + esc(org.judul) + '" style="width:100%;max-height:56vh;object-fit:contain;display:block">' +
+          '</div>';
+      } else {
+        mediaBox.innerHTML =
+          '<div style="padding:1rem 1.15rem;border-radius:14px;background:rgba(128,128,128,.08);border:1px dashed rgba(128,128,128,.28);display:flex;align-items:center;gap:.75rem">' +
+            '<span style="width:22px;height:22px;color:var(--tema-aksen, #b85c38);flex-shrink:0">' + ikon('pin') + '</span>' +
+            '<p style="margin:0;font-size:.88rem;opacity:.82;line-height:1.5">' + esc(org.catatanFoto || 'Kegiatan organisasi PMR Wira SMKN 5 Malang.') + '</p>' +
+          '</div>';
+      }
+
+      var linksHtml = '';
+      if (org.mapsUrl) {
+        linksHtml += '<a href="' + esc(org.mapsUrl) + '" target="_blank" rel="noopener" class="btn glass-bubble btn-sm">' + ikon('pin') + 'Buka Lokasi di Google Maps' + ikon('panah') + '</a>';
+      }
+      if (org.verifikasiUrl) {
+        linksHtml += '<a href="' + esc(org.verifikasiUrl) + '" target="_blank" rel="noopener" class="btn glass-bubble btn-sm">' + ikon('medal') + esc(org.verifikasiLabel || 'Data Resmi SerDig.id') + ikon('panah') + '</a>';
+      }
+      if (org.foto) {
+        linksHtml += '<a href="' + esc(org.foto) + '" target="_blank" rel="noopener" class="btn ghost glass-bubble btn-sm">' + ikon('globe') + 'Buka Foto Ukuran Asli</a>';
+      }
+      $('#modalOrgLinks').innerHTML = linksHtml;
+
+      modalOrg.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function () { modalOrg.style.opacity = '1'; });
+    }
 
     document.addEventListener('click', function (e) {
-      var trg = e.target && e.target.closest ? e.target.closest('[data-preview-sert]') : null;
-      if (trg) {
+      var trgSert = e.target && e.target.closest ? e.target.closest('[data-preview-sert]') : null;
+      if (trgSert) {
         e.preventDefault();
-        var idx = Number(trg.getAttribute('data-preview-sert'));
+        var idx = Number(trgSert.getAttribute('data-preview-sert'));
         var pr = (D.prestasi || [])[idx];
-        if (!pr) return;
+        var modal = $('#modalSertifikat');
+        if (!pr || !modal) return;
         $('#modalSertBadge').textContent = pr.peringkat || '';
         $('#modalSertJudul').textContent = pr.judul || '';
         $('#modalSertSub').textContent = (pr.penyelenggara || '') + (pr.tanggal ? ' · ' + pr.tanggal : '');
@@ -421,21 +568,14 @@
         return;
       }
 
-      var trgOrg = e.target && e.target.closest ? e.target.closest('[data-preview-org]') : null;
-      if (trgOrg) {
+      if (e.target && e.target.closest && (e.target.closest('.org-slider-btn') || e.target.closest('a[href]'))) {
+        return;
+      }
+
+      var orgCard = e.target && e.target.closest ? e.target.closest('[data-org-card-idx]') : null;
+      if (orgCard) {
         e.preventDefault();
-        var src = trgOrg.getAttribute('data-preview-src') || '';
-        if (!src) return;
-        $('#modalSertBadge').textContent = trgOrg.getAttribute('data-preview-badge') || 'Dokumentasi Organisasi';
-        $('#modalSertJudul').textContent = trgOrg.getAttribute('data-preview-title') || '';
-        $('#modalSertSub').textContent = trgOrg.getAttribute('data-preview-sub') || '';
-        $('#modalSertImg').src = src;
-        $('#modalSertImg').alt = trgOrg.getAttribute('data-preview-title') || 'Dokumentasi';
-        $('#modalSertKet').textContent = trgOrg.getAttribute('data-preview-ket') || '';
-        $('#modalSertFullTab').href = src;
-        modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-        requestAnimationFrame(function () { modal.style.opacity = '1'; });
+        bukaModalOrganisasi(Number(orgCard.getAttribute('data-org-card-idx')));
       }
     });
   }
@@ -605,7 +745,7 @@
         langkah.map(function (s, i) { return '<article class="step" data-bagian="panel"><div class="step-top"><p class="n">0' + (i + 1) + '</p>' + obj(s.objek, 'float', '120px') + '</div><div><h3>' + esc(s.judul) + '</h3><p>' + esc(s.ket) + '</p></div></article>'; }).join('') +
         '</div></div></section>' : '') +
 
-      // ---------- PENGALAMAN BERORGANISASI (Di atas Prestasi & Sertifikat) ----------
+      // ---------- PENGALAMAN BERORGANISASI (Di atas Prestasi & Sertifikat, Klik -> Pop-up) ----------
       ((jabatanOrg.length || organisasi.length) ? '<section class="section tight-top" id="organisasi" aria-labelledby="org-h"><div class="wrap"><p class="label">/ Pengalaman Berorganisasi</p><h2 id="org-h" class="h2">' + miring(D.judulOrganisasi) + '</h2><p class="section-sub">' + esc(D.ketOrganisasi) + '</p>' +
         (jabatanOrg.length ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.1rem;margin-bottom:2rem">' +
           jabatanOrg.map(function (jb) {
@@ -628,8 +768,9 @@
 
             if (Array.isArray(org.galeri) && org.galeri.length > 0) {
               var slidesHtml = org.galeri.map(function (sl, sIdx) {
-                return '<div class="org-slide" data-slide-idx="' + sIdx + '" data-slide-title="' + esc(sl.judulSlide || '') + '" data-slide-ket="' + esc(sl.ketSlide || '') + '" data-slide-src="' + esc(sl.src) + '" style="flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative;cursor:zoom-in" data-preview-org="1" data-preview-badge="' + esc(org.waktu) + '" data-preview-title="' + esc(sl.judulSlide || org.judul) + '" data-preview-sub="' + esc(org.tempat) + '" data-preview-ket="' + esc(sl.ketSlide || org.deskripsi) + '" data-preview-src="' + esc(sl.src) + '">' +
-                  '<img src="' + esc(sl.src) + '" alt="' + esc(sl.judulSlide || org.judul) + '" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">' +
+                var fitStyle = sl.contain ? 'object-fit:contain;background:#f4f1ea;padding:.45rem' : 'object-fit:cover';
+                return '<div class="org-slide" data-slide-idx="' + sIdx + '" data-slide-title="' + esc(sl.judulSlide || '') + '" data-slide-ket="' + esc(sl.ketSlide || '') + '" style="flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative">' +
+                  '<img src="' + esc(sl.src) + '" alt="' + esc(sl.judulSlide || org.judul) + '" style="width:100%;height:100%;display:block;' + fitStyle + '" loading="lazy">' +
                 '</div>';
               }).join('');
 
@@ -651,7 +792,7 @@
                 '</div>';
             } else if (org.foto) {
               mediaHtml =
-                '<div class="school-media" data-preview-org="1" data-preview-badge="' + esc(org.waktu) + '" data-preview-title="' + esc(org.judul) + '" data-preview-sub="' + esc(org.tempat) + '" data-preview-ket="' + esc(org.deskripsi) + '" data-preview-src="' + esc(org.foto) + '" title="Klik untuk memperbesar foto" style="aspect-ratio:16/10;cursor:zoom-in;position:relative">' +
+                '<div class="school-media" style="aspect-ratio:16/10;position:relative">' +
                   '<img src="' + esc(org.foto) + '" alt="' + esc(org.judul) + '" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">' +
                 '</div>';
             } else {
@@ -664,7 +805,7 @@
                 '</div>';
             }
 
-            return '<article class="school-card org-card" data-bagian="panel">' +
+            return '<article class="school-card org-card" data-org-card-idx="' + idx + '" data-bagian="panel" role="button" tabindex="0" aria-label="Lihat detail pop-up ' + esc(org.judul) + '" style="cursor:pointer">' +
               mediaHtml +
               '<div class="school-body">' +
                 '<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">' +
@@ -676,7 +817,11 @@
                 '<p class="school-desc">' + esc(org.deskripsi) + '</p>' +
                 slideCaptionBox +
                 (org.alamat ? '<div class="school-address" style="margin-top:.8rem">' + ikon('pin') + '<span>' + esc(org.alamat) + '</span></div>' : '') +
-                (org.mapsUrl ? '<a class="btn glass-bubble school-map-btn" href="' + esc(org.mapsUrl) + '" target="_blank" rel="noopener" aria-label="Buka Google Maps ' + esc(org.tempat) + '">' + ikon('pin') + 'Buka di Google Maps' + ikon('panah') + '</a>' : '') +
+                '<div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.85rem">' +
+                  '<button type="button" class="btn glass-bubble school-map-btn" style="cursor:pointer;margin-top:0">' + ikon('mata') + 'Lihat Detail Pop-up</button>' +
+                  (org.mapsUrl ? '<a class="btn ghost glass-bubble school-map-btn" href="' + esc(org.mapsUrl) + '" target="_blank" rel="noopener" style="margin-top:0" aria-label="Buka Google Maps ' + esc(org.tempat) + '">' + ikon('pin') + 'Google Maps' + ikon('panah') + '</a>' : '') +
+                  (org.verifikasiUrl ? '<a class="btn ghost glass-bubble school-map-btn" href="' + esc(org.verifikasiUrl) + '" target="_blank" rel="noopener" style="margin-top:0" aria-label="Buka SerDig.id ' + esc(org.judul) + '">' + ikon('medal') + esc(org.verifikasiLabel || 'SerDig.id') + ikon('panah') + '</a>' : '') +
+                '</div>' +
               '</div>' +
             '</article>';
           }).join('') +
@@ -962,6 +1107,15 @@
       if (!track) return;
       var arah = btn.classList.contains('next') ? 1 : -1;
       track.scrollBy({ left: arah * track.clientWidth, behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var orgCard = e.target && e.target.closest ? e.target.closest('[data-org-card-idx]') : null;
+      if (orgCard && document.activeElement === orgCard) {
+        e.preventDefault();
+        orgCard.click();
+      }
     });
   }
 

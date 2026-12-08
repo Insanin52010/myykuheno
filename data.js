@@ -106,7 +106,7 @@ window.DATA = {
 
   // ---------- Pengalaman Berorganisasi (Di atas Prestasi & Sertifikat) ----------
   judulOrganisasi: "Pengalaman {berorganisasi & kegiatan PMR}",
-  ketOrganisasi: "Peran kepengurusan dan rangkaian kegiatan aktif saya di ekstrakurikuler Palang Merah Remaja (PMR) Wira SMK Negeri 5 Malang, disusun secara berurutan sesuai waktu pelaksanaannya.",
+  ketOrganisasi: "Klik pada setiap kartu pengalaman organisasi untuk melihat pop-up detail lengkap, dokumentasi, sertifikat, maupun lokasi Google Maps.",
   jabatanOrganisasi: [
     {
       status: "Jabatan Saat Ini",
@@ -134,15 +134,29 @@ window.DATA = {
       deskripsi: "Pertemuan rutin pertama di luar sekolah bersama fasilitator. Agenda pertemuan membahas sesi tanya jawab kepada setiap divisi oleh Ketua Umum (Ketum), penjaringan kandidat/kontingen yang akan mengikuti lomba OPON VI, dilanjutkan sesi foto bersama serta berbincang santai sebelum pulang."
     },
     {
-      urutan: "02 · Kompetisi Nasional",
+      urutan: "02 · Kompetisi Nasional & Sertifikat",
       waktu: "Sabtu, 31 Januari 2026 · Pagi Hari",
-      judul: "Lomba Olimpiade PMR Online VI (OPON VI)",
+      judul: "Lomba Olimpiade PMR Online VI (OPON VI) — 20 Besar Kota Malang",
       tempat: "Kontingen PMR Wira SMKN 5 Malang",
-      alamat: "SMK Negeri 5 Malang (Kompetisi Online Tingkat Nasional)",
+      alamat: "SMK Negeri 5 Malang · No. Sertifikat: 2330/TAPRESNESIA.OPON6/11/2026",
       mapsUrl: "",
-      kehadiranFasilitator: "3 Anggota Kontingen",
-      foto: "img/opon6.jpeg",
-      deskripsi: "Mengikuti perlombaan Olimpiade PMR Online VI (OPON VI) se-Indonesia pada Sabtu pagi. Kontingen dari PMR SMKN 5 Malang terdiri dari 3 siswi: Almira Zahra Ayudinata, Insanin Kamilia An Nisaa, dan Naffa Verlita Nagita Zelfa."
+      verifikasiUrl: "https://serdig.id/opon6/?filter_13=SMKN+5+MALANG&gv_search=&mode=any#gv-view-5993-1",
+      verifikasiLabel: "Cek Data Resmi SerDig.id",
+      kehadiranFasilitator: "3 Anggota Kontingen · 20 Besar",
+      galeri: [
+        {
+          src: "img/opon6.jpeg",
+          judulSlide: "Dokumentasi Lomba OPON VI (Sabtu Pagi)",
+          ketSlide: "Pelaksanaan lomba Olimpiade PMR Online VI se-Indonesia pada Sabtu pagi bersama kontingen PMR SMKN 5 Malang (Almira Zahra Ayudinata, Insanin Kamilia An Nisaa, dan Naffa Verlita Nagita Zelfa)."
+        },
+        {
+          src: "img/sertifikat-opon.jpeg",
+          contain: true,
+          judulSlide: "Sertifikat Resmi 20 Besar Tingkat Kota Malang",
+          ketSlide: "Sertifikat penghargaan peringkat 20 Besar Tingkat Kota Malang jenjang PMR Wira (No. 2330/TAPRESNESIA.OPON6/11/2026) oleh PT Talenta Prestasi Indonesia & PMI Provinsi Jawa Timur."
+        }
+      ],
+      deskripsi: "Mengikuti perlombaan Olimpiade PMR Online VI (OPON VI) se-Indonesia pada Sabtu pagi, 31 Januari 2026. Kontingen dari PMR SMKN 5 Malang terdiri dari 3 siswi: Almira Zahra Ayudinata, Insanin Kamilia An Nisaa, dan Naffa Verlita Nagita Zelfa, serta berhasil meraih peringkat 20 Besar Tingkat Kota Malang."
     },
     {
       urutan: "03 · Pertemuan Rutin #2",
@@ -179,12 +193,12 @@ window.DATA = {
       galeri: [
         {
           src: "img/jaga mpls1.jpeg",
-          judulSlide: "Tim Jaga Medis PMR di Lapangan",
+          judulSlide: "Slide 1 · Tim Jaga Medis PMR di Lapangan",
           ketSlide: "Bersama rekan tim PMR yang bertugas siaga medis selama kegiatan PBB MPLS berlangsung."
         },
         {
           src: "img/jaga mpls.jpeg",
-          judulSlide: "Suasana Barisan Peserta PBB MPLS",
+          judulSlide: "Slide 2 · Suasana Barisan Peserta PBB MPLS",
           ketSlide: "Peserta PBB terdiri dari murid baru serta siswa/siswi kelas 11 yang memiliki poin pelanggaran tinggi maupun yang jarang/tidak pernah mengikuti ekstrakurikuler wajib Pramuka saat kelas 10."
         }
       ],
