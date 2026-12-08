@@ -116,7 +116,7 @@ window.DATA = {
       tanggal: "2026",
       nomor: "Kualifikasi K12 · Google AI",
       foto: "img/sertifikat-gemini.jpeg",
-      objek: "img/objek/bintang.webp",
+      objek: "img/objek/medal.webp",
       bisaPreview: true,
       catatan: "Sertifikat kualifikasi resmi dari Google for Education yang membuktikan pemahaman pengetahuan, keterampilan, dan kompetensi dasar dalam memanfaatkan Google AI di bidang pendidikan secara bertanggung jawab dan efektif."
     },
@@ -196,6 +196,7 @@ window.DATA = {
     { nama: "phpMyAdmin (MySQL)", kategori: "Database", persen: 86, level: "Mahir", foto: "img/skill/mysql.svg", ket: "Merancang tabel, relasi, dan mengelola basis data secara terstruktur." },
     { nama: "Python & Node.js", kategori: "Pemrograman", persen: 40, level: "Dasar / Eksplorasi", foto: "img/skill/python-node.svg", ket: "Mempelajari logika pemrograman dasar serta lingkungan runtime modern." },
     { nama: "GitHub, Localhost & Vercel", kategori: "Workflow & Deploy", persen: 86, level: "Mahir", foto: "img/skill/github-vercel.svg", ket: "Pengembangan di server localhost, pengelolaan kode di GitHub, dan hosting online via Vercel." }
+  
   ],
 
   // ---------- Karya ----------

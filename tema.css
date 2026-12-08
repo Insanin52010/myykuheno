@@ -1,12 +1,49 @@
-/* kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). */
-/* TEMA — diubah otomatis oleh customizer Maliki Studio */
 :root {
-  --tema-utama: #c8553d;    /* warna brand utama (tombol, tautan, sorotan) — terakota */
-  --tema-aksen: #6b7b4b;    /* warna aksen kedua (badge, grafik, highlight) — hijau zaitun */
-  --tema-radius: 28px;      /* sudut kartu/tombol */
-  --tema-font: "Inter Tight", system-ui, sans-serif;
-  --tema-latar: #f6efe6;   /* latar halaman */
-  --tema-panel: #fffaf4;   /* kartu/panel/form */
-  --tema-nav: #f6efe6;     /* sidebar/header/nav bawah */
-  --tema-teks: #2a211c;    /* teks utama */
+  /* Variabel Utama Template */
+  --tema-latar: #F9FBF9;        /* Minty White */
+  --tema-panel: #FFFFFF;        /* Putih bersih untuk Card */
+  --tema-nav: #F9FBF9;          /* Minty White untuk Navbar */
+  --tema-utama: #B5EAD7;        /* Soft Mint (Warna Utama) */
+  --tema-aksen: #D291BC;        /* Orchid Pink (Warna Aksen) */
+  --tema-teks: #252A34;         /* Charcoal Navy (Teks Utama) */
+  --tema-utama-teks: #252A34;
+  --tema-utama-lawan: #F9FBF9;
+  --tema-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --tema-radius: 24px;
+
+  /* Variabel Tambahan Palet Portofolio */
+  --bg-main: #F9FBF9;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F3EFF7;
+  --bg-section-soft: rgba(224, 187, 228, 0.28); /* Soft Lavender 28% */
+  --color-primary: #B5EAD7;     /* Soft Mint */
+  --color-secondary: #E0BBE4;   /* Soft Lavender */
+  --color-accent: #D291BC;      /* Orchid Pink */
+  --color-accent-hover: #c07aa8;
+  --text-main: #252A34;
+  --gradient-skill: linear-gradient(90deg, #B5EAD7 0%, #E0BBE4 100%);
+}
+
+html[data-mode="gelap"] {
+  /* Variabel Utama Template (Dark Mode) */
+  --tema-latar: #181C1B;        /* Deep Slate Mint */
+  --tema-panel: #232827;        /* Dark Sage Gray */
+  --tema-nav: #181C1B;
+  --tema-utama: #8CD3BA;        /* Muted Mint */
+  --tema-aksen: #E09EC9;        /* Bright Orchid */
+  --tema-teks: #F4F7F6;         /* Off-White Mint */
+  --tema-utama-teks: #181C1B;
+  --tema-utama-lawan: #181C1B;
+
+  /* Variabel Tambahan Palet Portofolio (Dark Mode) */
+  --bg-main: #181C1B;
+  --bg-card: #232827;
+  --bg-card-alt: #2B3130;
+  --bg-section-soft: rgba(184, 146, 189, 0.25); /* Dusky Lavender 25% */
+  --color-primary: #8CD3BA;     /* Muted Mint */
+  --color-secondary: #B892BD;   /* Dusky Lavender */
+  --color-accent: #E09EC9;      /* Bright Orchid */
+  --color-accent-hover: #ebb4d8;
+  --text-main: #F4F7F6;
+  --gradient-skill: linear-gradient(90deg, #8CD3BA 0%, #B892BD 100%);
 }

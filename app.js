@@ -39,7 +39,33 @@
   };
   function ikon(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IK[n] || IK.bintang) + '</svg>'; }
   function obj(src, cls, uk) { return src ? '<span class="obj ' + (cls || '') + '" aria-hidden="true"><img src="' + esc(src) + '" alt="" sizes="' + (uk || '200px') + '" loading="lazy" decoding="async"></span>' : ''; }
-  function sampul(k) { return '<div class="cover gambar"><img src="' + esc(k.sampul) + '" alt="Sampul karya: ' + esc(polos(k.judul)) + '" width="900" height="600" loading="lazy"></div>'; }
+
+  function sampul(k) {
+    if (Array.isArray(k.galeri) && k.galeri.length > 1) {
+      var slides = k.galeri.map(function (item, idx) {
+        if (item.tipe === 'video') {
+          return '<div class="karya-slide" style="flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative">' +
+            '<video src="' + esc(item.src) + '" poster="' + esc(item.poster || k.sampul) + '" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></video>' +
+            '<span style="position:absolute;top:10px;left:10px;background:rgba(20,23,18,.78);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px)">▶ Slide 1: Video</span>' +
+          '</div>';
+        }
+        return '<div class="karya-slide" style="flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative">' +
+          '<img src="' + esc(item.src) + '" alt="' + esc(item.alt || polos(k.judul)) + '" width="900" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' +
+          '<span style="position:absolute;top:10px;left:10px;background:rgba(20,23,18,.78);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px)">🖼 Slide ' + (idx + 1) + ': Foto Form</span>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="cover gambar karya-slider-wrap" style="position:relative">' +
+        '<div class="karya-slider-track" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:inherit">' +
+          slides +
+        '</div>' +
+        '<button type="button" class="slider-nav prev" aria-label="Slide sebelumnya" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(28,22,19,.72);color:#fff;cursor:pointer;display:grid;place-items:center;font-weight:700">‹</button>' +
+        '<button type="button" class="slider-nav next" aria-label="Slide berikutnya" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(28,22,19,.72);color:#fff;cursor:pointer;display:grid;place-items:center;font-weight:700">›</button>' +
+      '</div>';
+    }
+    return '<div class="cover gambar"><img src="' + esc(k.sampul) + '" alt="Sampul karya: ' + esc(polos(k.judul)) + '" width="900" height="600" loading="lazy"></div>';
+  }
+
   function urlKarya(k) { return 'karya.html?id=' + encodeURIComponent(k.id); }
   var karya = D.karya || [];
   var unggulan = karya.filter(function (k) { return k.unggulan; });
@@ -284,7 +310,6 @@
         '<h2 id="focus-h" class="big" data-words data-bagian="teks">' + esc(p.teks) + '</h2>' +
         '<ul class="chips r">' + (p.kanan || []).map(chip).join('') + '</ul></div></div></section>' +
 
-      // 1. TENTANG SAYA + DETAIL DATA PRIBADI + HOBI + TOMBOL UNDUH CV
       '<section class="section tight-top" id="tentang" aria-labelledby="who-h"><div class="wrap about-grid"><div><figure class="about-photo"><img src="' + esc(D.foto) + '" alt="Foto ' + esc(D.nama) + '" width="512" height="640" loading="lazy"></figure>' +
         '<div class="about-foot"><div class="socials">' + sos.map(function (s) { return '<a class="glass-bubble" href="' + esc(s.url) + '" aria-label="' + esc(s.nama) + '"' + (/^http/.test(s.url) ? ' target="_blank" rel="me noopener"' : '') + '>' + ikon(s.ikon) + '</a>'; }).join('') + '</div><p class="who">' + esc(D.nama) + '<span>' + esc(D.kota) + '</span></p></div>' +
         '<div style="margin-top:1rem"><button type="button" class="btn glass-bubble" data-unduh-cv style="width:100%;justify-content:center;cursor:pointer" data-bagian="utama">' + ikon('unduh') + 'Unduh CV (PDF / Cetak)</button></div>' +
@@ -292,7 +317,6 @@
         '<div><p class="label left">/ Tentang saya</p><h2 id="who-h" class="h2 left">' + miring(D.judulTentang) + '</h2>' +
         (D.tentang || []).map(function (t, i) { return '<p class="about-text"' + (i ? '' : ' style="margin-top:1.5rem"') + '>' + esc(t) + '</p>'; }).join('') +
 
-        // Detail Data Pribadi
         (dataPribadi.length ? '<div style="margin-top:1.5rem;padding:1.15rem 1.25rem;border-radius:18px;background:var(--tema-panel, rgba(255,255,255,.55));border:1px solid rgba(128,128,128,.18)" data-bagian="panel">' +
           '<p class="label left" style="margin-bottom:.75rem">/ Detail Data Pribadi</p>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem 1.25rem">' +
@@ -302,7 +326,6 @@
           '</div>' +
         '</div>' : '') +
 
-        // Hobi & Minat Pribadi
         (hobi.length ? '<div style="margin-top:1.25rem">' +
           '<p class="label left" style="margin-bottom:.65rem">/ Hobi & Minat</p>' +
           '<div style="display:flex;flex-wrap:wrap;gap:.5rem">' +
@@ -314,7 +337,6 @@
 
         '<ul class="xp">' + (D.pengalaman || []).map(function (x) { return '<li><span class="role">' + esc(x.peran) + '</span><span class="org">' + esc(x.tempat) + '</span><span class="yrs">' + bulan(x) + '</span></li>'; }).join('') + '</ul></div></div></section>' +
 
-      // 2. LATAR BELAKANG PENDIDIKAN
       (sekolah.length ? '<section class="section" id="pendidikan" aria-labelledby="edu-h"><div class="wrap"><p class="label">/ Latar Belakang Pendidikan</p><h2 id="edu-h" class="h2">' + miring(D.judulSekolah) + '</h2><p class="section-sub">' + esc(D.ketSekolah) + '</p><div class="school-grid">' +
         sekolah.map(function (s) {
           return '<article class="school-card" data-bagian="panel">' +
@@ -332,7 +354,6 @@
           '</article>';
         }).join('') + '</div></div></section>' : '') +
 
-      // 3. BAHASA PEMROGRAMAN & KEMAMPUAN BAHASA
       (skill.length ? '<section class="section tight-top" id="skill" aria-labelledby="skill-h"><div class="wrap"><p class="label">/ Bahasa Pemrograman</p><h2 id="skill-h" class="h2">' + miring(D.judulSkill) + '</h2><p class="section-sub">' + esc(D.ketSkill) + '</p><div class="skill-grid">' +
         skill.map(function (sk) {
           var nilaiPersen = typeof sk.persen === 'number' ? Math.max(0, Math.min(100, sk.persen)) : 0;
@@ -357,7 +378,6 @@
           '</article>';
         }).join('') + '</div></div></section>' : '') +
 
-      // Kemampuan Bahasa (Indonesia, Inggris, Filipina)
       (bahasa.length ? '<section class="section tight-top" id="bahasa" aria-labelledby="lang-h"><div class="wrap"><p class="label">/ Kemampuan Bahasa</p><h2 id="lang-h" class="h2">' + miring(D.judulBahasa) + '</h2><p class="section-sub">' + esc(D.ketBahasa) + '</p>' +
         '<div style="max-width:760px;margin:1.75rem auto 0;padding:1.5rem;border-radius:22px;background:var(--tema-panel, rgba(255,255,255,.55));border:1px solid rgba(128,128,128,.18);display:flex;flex-direction:column;gap:1.1rem" data-bagian="panel">' +
           bahasa.map(function (bh) {
@@ -375,7 +395,6 @@
         '</div>' +
       '</div></section>' : '') +
 
-      // 4. KARYA & PROYEK + PRESTASI & SERTIFIKAT
       '<section class="section" id="karya" aria-labelledby="work-h"><div class="wrap"><p class="label">/ Karya & Proyek</p><h2 id="work-h" class="h2">' + miring((D.judulKarya || '').replace('{n}', unggulan.length)) + '</h2><div class="works">' +
         unggulan.map(function (k) {
           var tombolAksi = '';
@@ -421,7 +440,6 @@
         karya.map(function (k) { return '<li style="display:contents"><a class="thing" href="' + urlKarya(k) + '" aria-label="' + esc(k.label + ': ' + polos(k.judul)) + '">' + obj(k.objek, '', '152px').replace('class="obj "', 'class="obj"') + '<span class="thing-label" aria-hidden="true">' + esc(k.label) + '</span></a></li>'; }).join('') +
         '</ul></div></div></section>' +
 
-      // 5. CARA SAYA BELAJAR & RINGKASAN
       (angka.length ? '<section class="section" aria-labelledby="num-h"><div class="wrap numbers"><div class="numbers-head"><h2 id="num-h" class="h2 left">' + miring(D.judulAngka) + '</h2><p>' + esc(D.ketAngka) + '</p></div><div class="numbers-list">' +
         angka.map(function (a) { return '<figure class="num"><p class="val">' + esc(a.nilai) + ' <span class="serif">' + esc(a.satuan) + '</span></p><p>' + esc(a.ket) + '</p><figcaption class="src"><i data-bagian="aksen">' + ikon('dokumen') + '</i><span><b>' + esc(a.sumber) + '</b><span>' + esc(a.sumberKet) + '</span></span></figcaption></figure>'; }).join('') +
         '</div></div></section>' : '') +
@@ -581,7 +599,6 @@
           '</div>' +
         '</div>' +
 
-        // Bagian Kontak di bawah Komentar Pengunjung
         (kartuKontakBawah ? '<div style="max-width:720px;margin:2.25rem auto 0" data-bagian="panel">' +
           '<p class="label" style="margin-bottom:.95rem">/ Kontak Saya</p>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem">' +
@@ -643,7 +660,7 @@
     }
   }
 
-  // ---------- Interactive Liquid Glass Bubble (Hover + Tekan-Tahan-Geser di Menu) ----------
+  // ---------- Interactive Liquid Glass Bubble ----------
   function pasangGlassBubble() {
     var selector = '.btn, .nav a, .mode-btn, .pill, .chip, .socials a, .back, .next-case, .case-nav a, .tag';
     function updateBubble(el, clientX, clientY) {
@@ -970,6 +987,17 @@
     if (e.target && e.target.closest && e.target.closest('[data-unduh-cv]')) {
       e.preventDefault();
       unduhCV();
+    }
+    var btnNav = e.target && e.target.closest ? e.target.closest('.slider-nav') : null;
+    if (btnNav) {
+      e.preventDefault();
+      e.stopPropagation();
+      var wrap = btnNav.closest('.karya-slider-wrap');
+      var track = wrap ? wrap.querySelector('.karya-slider-track') : null;
+      if (track) {
+        var arah = btnNav.classList.contains('next') ? 1 : -1;
+        track.scrollBy({ left: arah * track.clientWidth, behavior: 'smooth' });
+      }
     }
   });
   isiNama(); hitungTeksBagian(); pasangMode(); pasangGlassBubble(); gerak();

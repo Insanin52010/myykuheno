@@ -630,14 +630,12 @@ html[data-mode="gelap"] .mode-btn .bulan,html:not([data-mode="gelap"]) .mode-btn
 .kredit a{font-weight:650}
 .kosong{text-align:center;padding:6rem 1rem}
 @media (max-width:40rem){.nav a{padding:.5rem .7rem}.brand-nama{display:none}}
-/* customizer: sorot bagian & mode pilih (tap-untuk-pilih) */
 [data-sorot]{outline:2px dashed #f43f5e!important;outline-offset:-2px;animation:sorotDenyut 1.1s ease-in-out infinite}
 @keyframes sorotDenyut{50%{outline-color:color-mix(in srgb,#f43f5e 35%,transparent)}}
 .label-sorot{position:fixed;z-index:9999;pointer-events:none;background:#f43f5e;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:4px 7px;border-radius:6px;white-space:nowrap}
 html.mode-pilih,html.mode-pilih *{cursor:crosshair!important}
 html.mode-pilih [data-pilih-hover]{outline:2px solid #f43f5e!important;outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}[data-sorot]{animation:none}}
-/* teks di atas warna utama: dihitung JS (--tema-utama-teks & --tema-utama-lawan) supaya kontras tetap AA */
 .di-utama,.portion[data-p=own],.next-case:hover,.thing-label{--ink:var(--tema-utama-teks);--bg:var(--tema-utama-lawan,#f6efe6);--ink-2:color-mix(in srgb,var(--ink) 78%,var(--lime));color:var(--ink)}
 .thing-label{--ink:#2a211c;color:#2a211c}
 .thing:hover .thing-label{--ink:#2a211c;background:#2a211c;color:var(--lime)}
@@ -703,46 +701,92 @@ html.mo .hero h1 .rise.in .kt{opacity:1;translate:0;rotate:0deg;filter:none;tran
   font-size: 1.02rem;
 }
 
-/* Liquid Glass Bubble Buttons & Interactive Elements */
+.top {
+  z-index: 1000;
+}
+
 .nav {
   position: relative;
-  background: color-mix(in srgb, var(--tema-nav) 60%, rgba(255, 255, 255, 0.35));
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 12px 32px -12px rgba(42, 33, 28, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    0 8px 30px rgba(60, 48, 35, 0.10),
+    0 2px 8px rgba(60, 48, 35, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2) !important;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 html[data-mode="gelap"] .nav {
-  background: color-mix(in srgb, var(--tema-nav) 68%, rgba(30, 24, 20, 0.5));
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  background: rgba(25, 25, 30, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+.nav a,
+.nav button {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tema-teks, #29251f);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.35s cubic-bezier(.2, .8, .2, 1), background 0.3s ease;
+}
+
+html[data-mode="gelap"] .nav a,
+html[data-mode="gelap"] .nav button {
+  color: #f5f5f5;
 }
 
 .nav-sliding-bubble {
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: 999px;
+  z-index: 1;
   pointer-events: none;
-  opacity: 0;
-  z-index: 0;
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.72), color-mix(in srgb, var(--tema-utama) 22%, rgba(255, 255, 255, 0.25)));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--tema-utama) 35%, transparent), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.35));
+  border: 1px solid rgba(255,255,255,.85);
+  backdrop-filter: blur(18px) saturate(200%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
+  box-shadow:
+    0 5px 18px rgba(30,25,20,.12),
+    inset 0 1px 2px rgba(255,255,255,.95),
+    inset 0 -1px 2px rgba(255,255,255,.35);
+  will-change: transform, width, height;
 }
 
 html[data-mode="gelap"] .nav-sliding-bubble {
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22), color-mix(in srgb, var(--tema-utama) 32%, rgba(255, 255, 255, 0.08)));
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.nav > a, .nav > button {
-  position: relative;
-  z-index: 1;
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .btn, .glass-bubble {
@@ -755,27 +799,32 @@ html[data-mode="gelap"] .nav-sliding-bubble {
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-.btn {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--tema-utama) 88%, #ffffff 12%), color-mix(in srgb, var(--tema-utama) 92%, #000000 8%));
+.btn:not(.ghost) {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tema-utama, #c8553d) 92%, #ffffff 8%),
+    color-mix(in srgb, var(--tema-utama, #c8553d) 88%, #000000 12%)
+  ) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--tema-utama) 55%, transparent), inset 0 1.5px 2px rgba(255, 255, 255, 0.55), inset 0 -2px 6px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow:
+    0 10px 24px -8px color-mix(in srgb, var(--tema-utama, #c8553d) 55%, transparent),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55) !important;
 }
 
 .btn.ghost {
-  background: color-mix(in srgb, var(--tema-panel) 65%, rgba(255, 255, 255, 0.45));
-  color: var(--ink) !important;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: color-mix(in srgb, var(--tema-panel, #ffffff) 82%, rgba(255, 255, 255, 0.55)) !important;
+  color: var(--ink, #2a211c) !important;
+  border: 1px solid color-mix(in srgb, var(--ink, #2a211c) 18%, transparent) !important;
   box-shadow: 0 10px 24px -12px rgba(42, 33, 28, 0.22), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
 }
 
 html[data-mode="gelap"] .btn.ghost {
-  background: color-mix(in srgb, var(--tema-panel) 72%, rgba(255, 255, 255, 0.08));
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  background: rgba(38, 30, 26, 0.78) !important;
+  color: #f3e9dd !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
 }
 
-/* Moving liquid bubble highlight inside buttons & interactive pills */
 .btn::after, .glass-bubble::after, .pill::after, .chip::after, .socials a::after {
   content: "";
   position: absolute;
@@ -793,11 +842,6 @@ html[data-mode="gelap"] .btn.ghost {
 
 .btn:hover {
   transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 3px)) scale(1.02);
-  box-shadow: 0 16px 34px -10px color-mix(in srgb, var(--tema-utama) 65%, transparent), inset 0 1.5px 3px rgba(255, 255, 255, 0.75);
-}
-
-.btn.ghost:hover {
-  box-shadow: 0 16px 32px -12px rgba(42, 33, 28, 0.28), inset 0 1.5px 3px rgba(255, 255, 255, 0.85);
 }
 
 .btn:active {
@@ -827,27 +871,79 @@ html[data-mode="gelap"] .pill, html[data-mode="gelap"] .chip {
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Karya live action buttons */
-.work-card-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.work-live-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.15rem;
-}
-
 .btn-sm {
   margin-top: 0 !important;
   padding: 0.65rem 1.15rem !important;
   font-size: 0.875rem !important;
 }
 
-/* Pendidikan / Sekolah Cards */
+/* Kembalikan Background Senja Terakota & Tampilan Kartu Karya */
+body {
+  background-color: var(--bg, #f6efe6) !important;
+  background-image:
+    var(--grain),
+    radial-gradient(ellipse at 12% 8%, rgba(242, 160, 123, 0.22), transparent 42%),
+    radial-gradient(ellipse at 88% 18%, rgba(233, 138, 143, 0.16), transparent 45%) !important;
+  background-size: 160px 160px, 100% 100%, 100% 100% !important;
+  background-attachment: scroll, fixed, fixed !important;
+}
+
+html[data-mode="gelap"] body {
+  background-color: var(--tema-latar, #1b1512) !important;
+  background-image:
+    var(--grain),
+    radial-gradient(ellipse at 12% 8%, rgba(168, 80, 58, 0.25), transparent 45%),
+    radial-gradient(ellipse at 88% 18%, rgba(138, 63, 76, 0.20), transparent 48%) !important;
+}
+
+.works .work-item {
+  background: var(--putih, #fffaf4) var(--grain) !important;
+  background-size: 160px !important;
+  border: 1px solid var(--tepi, rgba(42, 33, 28, 0.12)) !important;
+  border-radius: var(--r-lg, 24px) !important;
+  padding: 1rem 1rem 1.25rem !important;
+  box-shadow: var(--kertas) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+html[data-mode="gelap"] .works .work-item {
+  background: var(--tema-panel, #261e1a) var(--grain) !important;
+}
+
+.works .work-item:hover {
+  transform: translateY(-4px);
+}
+
+.works .work-item:nth-child(2n) .work-media .cover {
+  rotate: 1.5deg;
+}
+
+.works .work-item .work:hover {
+  transform: none;
+}
+
+.works .work-item:hover .work-media {
+  background-color: color-mix(in srgb, var(--lime) 28%, var(--bg)) !important;
+}
+
+.works .work-item:hover .work-media .cover {
+  transform: translateY(-4px);
+}
+
+.works .work-item .work-live-row {
+  margin-top: 1rem !important;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line, rgba(42, 33, 28, 0.1));
+}
+
+.karya-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pendidikan / Sekolah & Sertifikat Cards */
 .school-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -905,11 +1001,23 @@ html[data-mode="gelap"] .pill, html[data-mode="gelap"] .chip {
   overflow: hidden;
 }
 
-.school-logo-badge img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.school-logo-badge img,
+.school-logo-badge .obj img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
   border-radius: 50%;
+  transform: none !important;
+  animation: none !important;
+}
+
+.school-logo-badge .obj {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .school-body {
@@ -976,7 +1084,6 @@ html[data-mode="gelap"] .school-level {
 }
 
 .school-map-btn {
-  margin-top: auto !important;
   padding: 0.75rem 1.15rem !important;
   font-size: 0.88rem !important;
   justify-content: center;
@@ -1017,6 +1124,31 @@ html[data-mode="gelap"] .school-level {
   transform: translateY(-3px);
 }
 
+.skill-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.skill-photo {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -4px rgba(42, 33, 28, 0.14);
+  border: 1px solid color-mix(in srgb, var(--tema-teks, #2a211c) 10%, transparent);
+}
+
+.skill-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .skill-cat {
   display: inline-block;
   font-size: 0.75rem;
@@ -1041,15 +1173,13 @@ html[data-mode="gelap"] .school-level {
   line-height: 1.5;
 }
 
-/* Smooth reveal for new cards */
-html.mo .works .work-card-wrap,
+/* Smooth reveal */
 html.mo .school-card,
 html.mo .skill-card {
   opacity: 0;
   translate: 0 28px;
 }
 
-html.mo .works .work-card-wrap.in,
 html.mo .school-card.in,
 html.mo .skill-card.in {
   opacity: 1;
@@ -1058,7 +1188,7 @@ html.mo .skill-card.in {
   transition-delay: var(--rv-d, 0s);
 }
 
-/* Kartu Contact Me / Kirim Pesan (Tema Coklat / Senja Terakota) */
+/* Kartu Komentar Pengunjung */
 .contact-box {
   max-width: 640px;
   margin: 3rem auto 0;
@@ -1167,501 +1297,14 @@ html[data-mode="gelap"] .contact-box {
   text-align: left;
 }
 
-/* Foto / Ikon Bahasa Pemrograman di Kartu Skill */
-.skill-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.35rem;
-}
-
-.skill-photo {
-  width: 3.4rem;
-  height: 3.4rem;
-  border-radius: 14px;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: 0 6px 14px -4px rgba(42, 33, 28, 0.14);
-  border: 1px solid color-mix(in srgb, var(--tema-teks, #2a211c) 10%, transparent);
-}
-
-.skill-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* ==========================================================================
-   LIQUID GLASS NAVIGATION BAR (AURALYS / iOS 26 STYLE INTERACTIVE LENS)
-   ========================================================================== */
-.nav {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  padding: 0.35rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.36) !important;
-  backdrop-filter: blur(22px) saturate(190%) contrast(105%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%) contrast(105%);
-  border: 1px solid rgba(255, 255, 255, 0.65) !important;
-  box-shadow:
-    0 12px 32px -6px rgba(35, 22, 12, 0.14),
-    0 2px 6px rgba(35, 22, 12, 0.06),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
-    inset 0 -1.5px 2px rgba(184, 92, 56, 0.12) !important;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  overflow: visible;
-}
-
-[data-mode="gelap"] .nav {
-  background: rgba(28, 25, 23, 0.48) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow:
-    0 14px 36px -6px rgba(0, 0, 0, 0.45),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
-    inset 0 -1.5px 2px rgba(0, 0, 0, 0.35) !important;
-}
-
-.nav a,
-.nav .mode-btn {
-  position: relative;
-  z-index: 2;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
-}
-
-.nav a.lg-active-item,
-.nav .mode-btn.lg-active-item {
-  transform: scale(1.04);
-}
-
-/* Gelembung Kaca Cair (Liquid Glass Lens) yang mengikuti saat ditekan, ditahan & digeser */
-.nav-liquid-lens {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  border-radius: 999px;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform, width, height, border-radius;
-  background: radial-gradient(
-    circle at var(--lx, 50%) var(--ly, 30%),
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.42) 48%,
-    rgba(255, 248, 242, 0.22) 100%
-  );
-  backdrop-filter: blur(10px) brightness(1.12) saturate(210%);
-  -webkit-backdrop-filter: blur(10px) brightness(1.12) saturate(210%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow:
-    0 8px 20px -4px rgba(184, 92, 56, 0.22),
-    0 2px 6px rgba(0, 0, 0, 0.08),
-    inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 4px rgba(184, 92, 56, 0.18),
-    inset 3px 0 6px rgba(255, 220, 200, 0.45),
-    inset -3px 0 6px rgba(200, 235, 255, 0.45);
-  transition:
-    opacity 0.22s ease,
-    box-shadow 0.25s ease,
-    background 0.2s ease;
-}
-
-[data-mode="gelap"] .nav-liquid-lens {
-  background: radial-gradient(
-    circle at var(--lx, 50%) var(--ly, 30%),
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.1) 55%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  box-shadow:
-    0 8px 22px -4px rgba(0, 0, 0, 0.5),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-    inset 2px 0 6px rgba(255, 180, 140, 0.22),
-    inset -2px 0 6px rgba(140, 200, 255, 0.22);
-}
-
-/* Efek membesar & lentur saat ditekan + ditahan + digeser */
-.nav-liquid-lens.is-pressed {
-  box-shadow:
-    0 14px 28px -4px rgba(184, 92, 56, 0.32),
-    0 4px 10px rgba(0, 0, 0, 0.1),
-    inset 0 2.5px 4px rgba(255, 255, 255, 1),
-    inset 0 -2.5px 5px rgba(184, 92, 56, 0.24),
-    inset 4px 0 8px rgba(255, 205, 180, 0.6),
-    inset -4px 0 8px rgba(185, 230, 255, 0.6);
-}
-
-.nav .nav-cta {
-  position: relative;
-  z-index: 2;
-  box-shadow:
-    0 4px 14px rgba(28, 22, 19, 0.22),
-    inset 0 1px 1px rgba(255, 255, 255, 0.28);
-}
-
-
-/* ==========================================
-   PREMIUM LIQUID GLASS UI
-   Portfolio Insanin
-   ========================================== */
-
-:root {
-  --glass-bg: rgba(255, 255, 255, 0.18);
-  --glass-border: rgba(255, 255, 255, 0.48);
-  --glass-shadow:
-    0 8px 32px rgba(31, 28, 24, 0.10),
-    inset 0 1px 1px rgba(255, 255, 255, 0.75),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
-
-  --glass-blur: 24px;
-  --glass-radius: 999px;
-}
-
-/* BACKGROUND AURORA */
-
-body {
-  background:
-    radial-gradient(
-      ellipse at 10% 10%,
-      rgba(255, 224, 193, 0.35),
-      transparent 40%
-    ),
-    radial-gradient(
-      ellipse at 90% 20%,
-      rgba(206, 219, 255, 0.28),
-      transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 50% 90%,
-      rgba(255, 211, 225, 0.22),
-      transparent 45%
-    ),
-    var(--tema-latar, #f6f2eb);
-
-  background-attachment: fixed;
-}
-
-/* NAVBAR POSITION */
-
-.top {
-  z-index: 1000;
-}
-
-.nav {
-  position: relative;
-  isolation: isolate;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-
-  width: max-content;
-  max-width: calc(100vw - 32px);
-
-  padding: 6px;
-
-  border-radius: 999px;
-
-  background: rgba(255, 255, 255, 0.25);
-
-  border: 1px solid rgba(255, 255, 255, 0.65);
-
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-
-  box-shadow:
-    0 8px 30px rgba(60, 48, 35, 0.10),
-    0 2px 8px rgba(60, 48, 35, 0.05),
-    inset 0 1px 1px rgba(255, 255, 255, 0.85),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.2);
-
-  overflow: hidden;
-}
-
-/* LIGHT REFLECTION */
-
-.nav::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  border-radius: inherit;
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.48),
-      transparent 35%,
-      rgba(255, 255, 255, 0.08) 70%,
-      rgba(255, 255, 255, 0.28)
-    );
-
-  opacity: 0.8;
-}
-
-/* NAVIGATION LINKS */
-
-.nav a,
-.nav button {
-  position: relative;
-  z-index: 2;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 42px;
-  padding: 0 16px;
-
-  border: 0;
-  border-radius: 999px;
-
-  background: transparent;
-
-  color: var(--tema-teks, #29251f);
-
-  font: inherit;
-  font-size: 13px;
-  font-weight: 550;
-
-  text-decoration: none;
-  white-space: nowrap;
-
-  cursor: pointer;
-
-  transition:
-    color 0.3s ease,
-    transform 0.35s cubic-bezier(.2, .8, .2, 1),
-    background 0.3s ease;
-}
-
-/* HOVER EFFECT */
-
-.nav a:hover,
-.nav button:hover {
-  color: #17130f;
-  transform: scale(1.04);
-}
-
-/* ACTIVE GLASS BUBBLE */
-
-.nav-sliding-bubble {
-  position: absolute;
-  z-index: 1;
-
-  top: 0;
-  left: 0;
-
-  border-radius: 999px;
-
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.94),
-      rgba(255, 255, 255, 0.48)
-    );
-
-  border: 1px solid rgba(255, 255, 255, 0.9);
-
-  backdrop-filter: blur(16px) saturate(200%);
-  -webkit-backdrop-filter: blur(16px) saturate(200%);
-
-  box-shadow:
-    0 4px 14px rgba(35, 30, 25, 0.12),
-    inset 0 1px 2px rgba(255, 255, 255, 1),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.5);
-
-  transition:
-    transform 0.35s cubic-bezier(.22, 1, .36, 1),
-    width 0.35s cubic-bezier(.22, 1, .36, 1),
-    height 0.35s cubic-bezier(.22, 1, .36, 1),
-    opacity 0.25s ease;
-}
-
-/* BUTTON GLASS */
-
-.glass-bubble,
-.btn {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-
-  border: 1px solid rgba(255, 255, 255, 0.48);
-
-  background: rgba(255, 255, 255, 0.20);
-
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-
-  box-shadow:
-    0 5px 18px rgba(30, 25, 20, 0.07),
-    inset 0 1px 1px rgba(255, 255, 255, 0.7);
-
-  transition:
-    transform 0.35s cubic-bezier(.2, .8, .2, 1),
-    box-shadow 0.3s ease,
-    background 0.3s ease;
-}
-
-/* POINTER LIGHT REFLECTION */
-
-.glass-bubble::before,
-.btn::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  border-radius: inherit;
-
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      circle at var(--bx, 50%) var(--by, 50%),
-      rgba(255, 255, 255, 0.65),
-      rgba(255, 255, 255, 0.12) 35%,
-      transparent 70%
-    );
-
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.glass-bubble.bubble-active::before,
-.btn.bubble-active::before {
-  opacity: 1;
-}
-
-.glass-bubble.bubble-active,
-.btn.bubble-active {
-  transform:
-    translate(var(--tx, 0px), var(--ty, 0px))
-    scale(1.035);
-
-  box-shadow:
-    0 10px 28px rgba(30, 25, 20, 0.12),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
-}
-
-/* GLASS CARDS */
-
-.school-card,
-.skill-card,
-.contact-box,
-.step,
-.stat,
-.work-item {
-  position: relative;
-  isolation: isolate;
-
-  background: rgba(255, 255, 255, 0.22);
-
-  border: 1px solid rgba(255, 255, 255, 0.55);
-
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-
-  box-shadow:
-    0 10px 35px rgba(40, 35, 30, 0.06),
-    inset 0 1px 1px rgba(255, 255, 255, 0.7);
-
-  transition:
-    transform 0.4s cubic-bezier(.2, .8, .2, 1),
-    box-shadow 0.4s ease;
-}
-
-.school-card:hover,
-.skill-card:hover,
-.step:hover {
-  transform: translateY(-5px);
-
-  box-shadow:
-    0 18px 40px rgba(40, 35, 30, 0.10),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
-}
-
-/* GLASS INPUT */
-
-.contact-form input,
-.contact-form textarea {
-  background: rgba(255, 255, 255, 0.28);
-
-  border: 1px solid rgba(255, 255, 255, 0.65);
-
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-
-  box-shadow:
-    inset 0 1px 3px rgba(50, 40, 30, 0.04);
-}
-
-/* DARK MODE */
-
-html[data-mode="gelap"] {
-  --glass-bg: rgba(35, 35, 40, 0.42);
-  --glass-border: rgba(255, 255, 255, 0.13);
-}
-
-html[data-mode="gelap"] .nav {
-  background: rgba(25, 25, 30, 0.55);
-
-  border-color: rgba(255, 255, 255, 0.15);
-
-  box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.28),
-    inset 0 1px 1px rgba(255, 255, 255, 0.15);
-}
-
-html[data-mode="gelap"] .nav a,
-html[data-mode="gelap"] .nav button {
-  color: #f5f5f5;
-}
-
-html[data-mode="gelap"] .nav-sliding-bubble {
-  background: rgba(255, 255, 255, 0.17);
-  border-color: rgba(255, 255, 255, 0.25);
-
-  box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.25),
-    inset 0 1px 1px rgba(255, 255, 255, 0.3);
-}
-
-html[data-mode="gelap"] .school-card,
-html[data-mode="gelap"] .skill-card,
-html[data-mode="gelap"] .contact-box,
-html[data-mode="gelap"] .step {
-  background: rgba(35, 35, 40, 0.42);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-/* MOBILE RESPONSIVE */
-
 @media (max-width: 700px) {
   .nav {
     max-width: calc(100vw - 20px);
-
     gap: 2px;
     padding: 5px;
-
     overflow-x: auto;
     overflow-y: hidden;
-
     justify-content: flex-start;
-
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -1681,78 +1324,275 @@ html[data-mode="gelap"] .step {
   .nav-sliding-bubble {
     display: none;
   }
-
-  .school-card:hover,
-  .skill-card:hover,
-  .step:hover {
-    transform: none;
-  }
 }
 
-/* ACCESSIBILITY */
+/* =========================================================
+   OVERRIDE PALET WARNA: MINTY WHITE, LAVENDER & ORCHID
+   ========================================================= */
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+:root {
+  --senja-1: #B5EAD7 !important;
+  --senja-2: #E0BBE4 !important;
+  --senja-3: #F3EFF7 !important;
+  --bayang: #252A34 !important;
 }
 
-/* FALLBACK BROWSER */
-
-@supports not (backdrop-filter: blur(10px)) {
-  .nav {
-    background: rgba(255, 255, 255, 0.92);
-  }
-
-  .glass-bubble,
-  .btn {
-    background: rgba(255, 255, 255, 0.88);
-  }
+html[data-mode="gelap"] {
+  --lime: #8CD3BA !important;
+  --senja-1: #8CD3BA !important;
+  --senja-2: #B892BD !important;
+  --senja-3: #232827 !important;
+  --bayang: #000000 !important;
 }
 
-
-
-.nav {
-  position: relative;
-  isolation: isolate;
+/* Latar Utama Halaman (Menghapus gradasi oranye terakota lama) */
+body,
+html[data-mode="gelap"] body {
+  background-color: var(--bg-main) !important;
+  background-image: none !important;
+  color: var(--text-main) !important;
 }
 
-.nav-sliding-bubble {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  pointer-events: none;
+/* Tautan Aktif & Hover */
+.nav a:hover,
+.nav a[aria-current="page"],
+a:hover {
+  color: var(--color-accent) !important;
+}
 
-  border-radius: 999px;
+/* 1. Navbar & Tentang (Hero) */
+html .top .nav {
+  background: color-mix(in srgb, var(--bg-main) 82%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 55%, transparent) !important;
+}
 
+html[data-mode="gelap"] .top .nav {
+  background: color-mix(in srgb, var(--bg-main) 82%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent) !important;
+}
+
+.nav a.nav-cta {
+  background: var(--color-accent) !important;
+  color: #FFFFFF !important;
+}
+
+.hero,
+#tentang {
+  background-color: var(--bg-main) !important;
+}
+
+.hero:before {
   background:
-    linear-gradient(
-      145deg,
-      rgba(255,255,255,.88),
-      rgba(255,255,255,.35)
-    );
-
-  border: 1px solid rgba(255,255,255,.85);
-
-  backdrop-filter: blur(18px) saturate(200%);
-  -webkit-backdrop-filter: blur(18px) saturate(200%);
-
-  box-shadow:
-    0 5px 18px rgba(30,25,20,.12),
-    inset 0 1px 2px rgba(255,255,255,.95),
-    inset 0 -1px 2px rgba(255,255,255,.35);
-
-  pointer-events: none;
-  will-change: transform, width, height;
+    radial-gradient(45% 50% at 28% 35%, color-mix(in srgb, var(--color-primary) 42%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 72% 45%, color-mix(in srgb, var(--color-secondary) 38%, transparent), transparent 72%) !important;
 }
 
-.nav > a,
-.nav > button {
+/* Dekorasi Bingkai Foto & Bentuk Lembut di Belakang Profil */
+.portrait-wrap {
   position: relative;
-  z-index: 2;
+  z-index: 1;
+}
+
+.portrait-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 36px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  opacity: 0.55;
+  transform: rotate(-4deg);
+  z-index: -1;
+}
+
+.portrait,
+.about-photo {
+  border: 4px solid var(--color-primary) !important;
+  box-shadow: 10px 10px 0px var(--color-secondary) !important;
+  background: var(--bg-card) !important;
+}
+
+.portrait img,
+.about-photo img {
+  filter: none !important;
+}
+
+/* 2. Pendidikan & Skill */
+#pendidikan .school-card,
+#skill .skill-card,
+.school-card,
+.skill-card,
+.skills .skill {
+  background: var(--bg-card) !important;
+  background-image: none !important;
+  color: var(--text-main) !important;
+  border: 1.5px solid var(--color-primary) !important;
+  box-shadow: 0 10px 28px -12px rgba(37, 42, 52, 0.08) !important;
+}
+
+.school-address {
+  background: var(--bg-card-alt) !important;
+}
+
+/* Indikator / Aksen Gradasi Skill (#B5EAD7 ke #E0BBE4) */
+.skill-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: var(--gradient-skill);
+}
+
+.skill-cat {
+  background: var(--gradient-skill) !important;
+  color: #252A34 !important;
+  font-weight: 700 !important;
+}
+
+/* 3. Karya & Belajar */
+#karya,
+#belajar,
+[data-bagian="karya"],
+[data-bagian="belajar"] {
+  background-color: var(--bg-section-soft) !important;
+  border-radius: 28px;
+}
+
+.works .work-item,
+html[data-mode="gelap"] .works .work-item,
+.panel,
+.step {
+  background: var(--bg-card) !important;
+  background-image: none !important;
+  color: var(--text-main) !important;
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 45%, transparent) !important;
+}
+
+.works .work-item:hover .work-media {
+  background-color: color-mix(in srgb, var(--color-secondary) 32%, var(--bg-card)) !important;
+}
+
+/* Badge Kategori Proyek */
+.tag,
+.p-kind {
+  background-color: var(--color-secondary) !important;
+  color: #252A34 !important;
+  font-weight: 650 !important;
+}
+
+/* Tombol "Lihat Detail" & Tombol Utama */
+.btn:not(.ghost),
+.works .btn,
+.school-map-btn {
+  background: var(--color-accent) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--color-accent) 60%, transparent) !important;
+}
+
+.btn:not(.ghost):hover,
+.works .btn:hover,
+.school-map-btn:hover {
+  background: var(--color-accent-hover) !important;
+  color: #FFFFFF !important;
+}
+
+.btn.ghost {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1.5px solid var(--color-primary) !important;
+}
+
+/* 4. Komentar */
+#komentar .contact-box,
+.contact-box,
+html[data-mode="gelap"] .contact-box {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1.5px solid var(--color-primary) !important;
+}
+
+.contact-star {
+  color: var(--color-accent) !important;
+}
+
+/* Input Komentar Latar Putih & Focus Border #D291BC */
+.contact-form .field-group input,
+.contact-form .field-group textarea {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1.5px solid color-mix(in srgb, var(--text-main) 18%, transparent) !important;
+  border-radius: 12px !important;
+  padding: 0.75rem 1rem !important;
+}
+
+.contact-form .field-group input:focus,
+.contact-form .field-group textarea:focus {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent) !important;
+}
+
+/* Tombol Kirim Komentar */
+.btn-kirim-pesan {
+  background: var(--color-accent) !important;
+  color: #FFFFFF !important;
+}
+
+.btn-kirim-pesan:hover {
+  background: var(--color-accent-hover) !important;
+}
+
+/* =========================================================
+   FIX DARK MODE (DEEP SLATE MINT & DUSKY LAVENDER)
+   ========================================================= */
+html[data-mode="gelap"] {
+  --tema-latar: #181C1B !important;
+  --tema-panel: #232827 !important;
+  --tema-nav: #181C1B !important;
+  --tema-teks: #F4F7F6 !important;
+  --tema-utama: #8CD3BA !important;
+  --tema-aksen: #E09EC9 !important;
+  --tema-utama-teks: #181C1B !important;
+  --tema-utama-lawan: #181C1B !important;
+
+  --bg: #181C1B !important;
+  --ink: #F4F7F6 !important;
+  --putih: #232827 !important;
+  --card: #232827 !important;
+  --card-2: #2B3130 !important;
+  --lime: #8CD3BA !important;
+  --lime-2: #8CD3BA !important;
+  --lime-deep: #E09EC9 !important;
+
+  --bg-main: #181C1B !important;
+  --bg-card: #232827 !important;
+  --bg-card-alt: #2B3130 !important;
+  --bg-section-soft: rgba(184, 146, 189, 0.25) !important;
+  --color-primary: #8CD3BA !important;
+  --color-secondary: #B892BD !important;
+  --color-accent: #E09EC9 !important;
+  --color-accent-hover: #ebb4d8 !important;
+  --text-main: #F4F7F6 !important;
+  --gradient-skill: linear-gradient(90deg, #8CD3BA 0%, #B892BD 100%) !important;
+  color-scheme: dark;
+}
+
+/* Pastikan teks badge tetap kontras di mode gelap */
+html[data-mode="gelap"] .skill-cat,
+html[data-mode="gelap"] .tag,
+html[data-mode="gelap"] .p-kind {
+  color: #181C1B !important;
+}
+
+/* Perbaiki warna overlay section di mode gelap */
+html[data-mode="gelap"] .hero:before {
+  background:
+    radial-gradient(45% 50% at 28% 35%, rgba(140, 211, 186, 0.22), transparent 70%),
+    radial-gradient(45% 55% at 72% 45%, rgba(184, 146, 189, 0.22), transparent 72%) !important;
 }

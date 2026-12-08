@@ -17,7 +17,7 @@
       position: relative;
       backdrop-filter: blur(22px) saturate(185%);
       -webkit-backdrop-filter: blur(22px) saturate(185%);
-      background: rgba(255, 252, 247, 0.58) !important;
+      background: rgba(249, 251, 249, 0.72) !important;
       border: 1px solid rgba(255, 255, 255, 0.72) !important;
       box-shadow:
         0 10px 30px -10px rgba(32, 24, 16, 0.16),
@@ -28,7 +28,7 @@
       -webkit-user-select: none;
     }
     [data-mode="gelap"] .nav {
-      background: rgba(28, 26, 24, 0.62) !important;
+      background: rgba(24, 28, 27, 0.72) !important;
       border: 1px solid rgba(255, 255, 255, 0.16) !important;
       box-shadow:
         0 12px 32px -10px rgba(0, 0, 0, 0.5),
@@ -125,5 +125,33 @@
   <script src="tema.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
+
+  <script>
+  (function () {
+    const btn = document.getElementById('gantiMode');
+    if (!btn) return;
+
+    // Mencegah navbar Liquid Glass membajak klik pada tombol tema
+    btn.addEventListener('pointerdown', function (e) {
+      e.stopPropagation();
+    }, true);
+
+    // Toggle langsung antara mode terang dan gelap
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
+      const root = document.documentElement;
+      const modeBaru = root.getAttribute('data-mode') === 'gelap' ? 'terang' : 'gelap';
+      root.setAttribute('data-mode', modeBaru);
+
+      try {
+        localStorage.setItem('portofolio.mode', modeBaru);
+      } catch (err) {}
+    }, true);
+  })();
+</script>
+
 </body>
 </html>
