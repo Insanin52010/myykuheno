@@ -48,8 +48,8 @@ window.DATA = {
   peran: "Siswi PPLG / RPL & {kreator proyek AI}",
   lencana: { objek: "img/objek/medal.webp", teks: "Gemini Certified Student & 20 Besar Olimpiade PMR VI · Kelas 11 PPLG/RPL" },
   pil: ["Siswi Kelas 11 PPLG / RPL — SMKN 5 Malang", "Gemini Certified Student (K12) & 20 Besar Olimpiade PMR VI"],
-  latar: "Menempuh pendidikan kejuruan jurusan {PPLG / RPL} di {SMKN 5 Malang} dengan fokus pengembangan web (localhost & Vercel), basis data phpMyAdmin, dan eksplorasi {Mapil AI}.",
-  lead: "Saya mempelajari pemrograman web dan database secara praktik dari kelas 10 hingga kelas 11, meraih sertifikasi Google for Education serta prestasi PMR, dan membangun berbagai proyek web maupun AI.",
+  latar: "Menempuh pendidikan kejuruan jurusan {PPLG / RPL} di {SMKN 5 Malang} dengan fokus pengembangan web (localhost & Vercel), aplikasi mobile ({FlutLab.io & GitHub Actions}), basis data phpMyAdmin, dan eksplorasi {Mapil AI}.",
+  lead: "Saya mempelajari pemrograman web, aplikasi mobile Flutter, dan database secara praktik dari kelas 10 hingga kelas 11, meraih sertifikasi Google for Education serta prestasi PMR, dan membangun berbagai proyek digital.",
   email: "insaninkamiliaannisaa@gmail.com",
   sosial: [
     { nama: "Email", url: "mailto:insaninkamiliaannisaa@gmail.com", ikon: "email" },
@@ -83,19 +83,19 @@ window.DATA = {
     { nama: "Sertifikat Kegiatan & Kepalangmerahan PMR", logo: "img/sertifikat-pmr.png" },
     { nama: "MTs Almaarif 02 Singosari", logo: "img/sekolah/logo-mts.jpg" },
     { nama: "SDN Langlang Singosari Malang", logo: "img/sekolah/logo-sd.jpg" },
-    { nama: "HTML · CSS · JavaScript · PHP", logo: "img/objek/laptop.webp" },
-    { nama: "Python · Node.js · GitHub", logo: "img/objek/dna.webp" },
+    { nama: "FlutLab.io · Flutter Mobile · GitHub Actions", logo: "img/objek/laptop.webp" },
+    { nama: "HTML · CSS · JavaScript · PHP", logo: "img/objek/dna.webp" },
     { nama: "phpMyAdmin (MySQL) · CRUD · Vercel", logo: "img/objek/cylinder.webp" }
   ],
 
   // ---------- Pernyataan ----------
   pernyataan: {
     sapa: "Kenapa pemrograman & AI?",
-    teks: "Dari praktik coding dasar di localhost, mengelola database MySQL, hingga mendeploy website ke Vercel dan berkarya lewat Mapil AI — semua dimulai dari rasa ingin tahu dan berani mencoba.",
+    teks: "Dari praktik coding dasar di localhost, membangun aplikasi mobile di FlutLab.io dengan GitHub Actions, mengelola database MySQL, hingga mendeploy web ke Vercel dan berkarya lewat Mapil AI — semua dimulai dari rasa ingin tahu dan berani mencoba.",
     kiri: [
-      { ikon: "laptop", teks: "HTML, CSS & JavaScript" },
-      { ikon: "dokumen", teks: "PHP, CRUD & phpMyAdmin" },
-      { ikon: "grafik", teks: "Python, Node.js & GitHub" }
+      { ikon: "laptop", teks: "FlutLab.io, Flutter & GitHub Actions" },
+      { ikon: "dokumen", teks: "HTML, CSS, JS, PHP & CRUD" },
+      { ikon: "grafik", teks: "phpMyAdmin, Python & Node.js" }
     ],
     kanan: [
       { ikon: "bintang", teks: "Gemini Certified Student (K12)" },
@@ -160,7 +160,7 @@ window.DATA = {
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=SMK+Negeri+5+Malang+Jl.+Terusan+Ikan+Piranha+Atas+No.50+Kota+Malang",
       logo: "img/sekolah/logo-smk.jpg",
       foto: "img/sekolah/foto-smk.jpg",
-      catatan: "Mempelajari HTML, CSS, JS, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, PHP, memilih Mapil AI, serta aktif di ekstrakurikuler PMR."
+      catatan: "Mempelajari HTML, CSS, JS, FlutLab.io (Flutter), GitHub Actions, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, PHP, memilih Mapil AI, serta aktif di ekstrakurikuler PMR."
     },
     {
       jenjang: "Madrasah Tsanawiyah (MTs)",
@@ -190,19 +190,138 @@ window.DATA = {
   judulSkill: "Bahasa pemrograman & {perangkat yang dipelajari}",
   ketSkill: "Materi yang sudah saya pelajari dan praktikkan selama bersekolah di SMKN 5 Malang.",
   skill: [
+    { nama: "FlutLab.io & Flutter Mobile", kategori: "Mobile App", persen: 82, level: "Mahir / Praktik", foto: "img/skill/github-vercel.svg", ket: "Membangun antarmuka aplikasi Android menggunakan FlutLab.io, terhubung ke GitHub, dan build otomatis via GitHub Actions." },
     { nama: "HTML & CSS", kategori: "Frontend Web", persen: 80, level: "Mahir / Menengah", foto: "img/skill/html-css.svg", ket: "Menyusun struktur halaman web semantik dan tata letak responsif." },
     { nama: "JavaScript (JS)", kategori: "Interaktivitas", persen: 65, level: "Menengah", foto: "img/skill/javascript.svg", ket: "Membuat logika halaman web, animasi, dan interaksi pengguna." },
     { nama: "PHP & CRUD", kategori: "Backend Web", persen: 84, level: "Mahir", foto: "img/skill/php-crud.svg", ket: "Membangun fitur Create, Read, Update, Delete dinamis berbasis server lokal." },
     { nama: "phpMyAdmin (MySQL)", kategori: "Database", persen: 86, level: "Mahir", foto: "img/skill/mysql.svg", ket: "Merancang tabel, relasi, dan mengelola basis data secara terstruktur." },
-    { nama: "Python & Node.js", kategori: "Pemrograman", persen: 40, level: "Dasar / Eksplorasi", foto: "img/skill/python-node.svg", ket: "Mempelajari logika pemrograman dasar serta lingkungan runtime modern." },
-    { nama: "GitHub, Localhost & Vercel", kategori: "Workflow & Deploy", persen: 86, level: "Mahir", foto: "img/skill/github-vercel.svg", ket: "Pengembangan di server localhost, pengelolaan kode di GitHub, dan hosting online via Vercel." }
+    { nama: "Python, Node.js, GitHub & Vercel", kategori: "Workflow & Deploy", persen: 86, level: "Mahir", foto: "img/skill/python-node.svg", ket: "Pengelolaan kode di GitHub, otomatisasi build CI/CD GitHub Actions, localhost, dan deploy web via Vercel." }
   ],
 
   // ---------- Karya ----------
-  judulKarya: "{n} karya, {web, video YouTube & proyek AI}",
+  judulKarya: "{n} karya, {web, aplikasi mobile & proyek AI}",
   judulRak: "Semua {n} karya & proyek",
-  ketRak: "Kumpulan proyek pemrograman kelas 10, website kelas 11 di Vercel, video tugas YouTube, serta karya Mapil AI.",
+  ketRak: "Kumpulan aplikasi mobile Flutter (FlutLab.io + GitHub Actions), website Vercel, proyek kelas 10, video YouTube, serta karya Mapil AI.",
   karya: [
+    {
+      id: "app-tempat-wisata", unggulan: true,
+      label: "App Tempat Wisata (Flutter)", objek: "img/objek/laptop.webp",
+      judul: "Aplikasi Mobile {Informasi Tempat Wisata}",
+      sampul: "img/karya/sistem-info.svg",
+      klien: "Tugas Pemrograman Mobile · SMKN 5 Malang", peran: "Mobile App Developer", tahun: "Kelas 11",
+      linkLive: "https://drive.google.com/file/d/1cXH64DZF1Y-vzkS5JCfvOB6n9R3mSM0-/view?usp=drive_link",
+      linkLabel: "Unduh Aplikasi",
+      videoUrl: "https://drive.google.com/file/d/1lojF5mOhOhgZ-JX_ZJZSGeGEmcixelup/view?usp=drive_link",
+      videoLabel: "Demo GitHub & Drive",
+      demoHpUrl: "",
+      demoHpLabel: "Demo Penggunaan di HP",
+      tag: ["FlutLab.io", "GitHub Actions", "Aplikasi Mobile"],
+      ringkas: "Aplikasi mobile katalog tempat wisata yang dikembangkan melalui FlutLab.io, dihubungkan ke repositori GitHub, dan di-build menjadi file aplikasi menggunakan GitHub Actions.",
+      angkaSamping: [{ b: "FlutLab.io", t: "pengembangan UI mobile" }, { b: "GitHub", t: "build via GitHub Actions" }],
+      tantangan: "Menyajikan daftar destinasi wisata dalam tampilan aplikasi Android yang rapi sekaligus menerapkan alur build otomatis dari GitHub Actions.",
+      dilakukan: "Saya merancang tampilan daftar tempat wisata di FlutLab.io, menghubungkan proyek ke GitHub untuk menjalankan workflow GitHub Actions, serta mendokumentasikan proses unduh ZIP dari GitHub, ekstrak, rename file, hingga unggah ke Google Drive.",
+      hasil: [
+        "File aplikasi mobile Tempat Wisata berhasil di-build melalui GitHub Actions dan diunggah ke Google Drive.",
+        "Video demonstrasi alur download ZIP dari GitHub, ekstraksi, penggantian nama file, dan upload ke Google Drive berhasil dibuat."
+      ],
+      statistik: [{ b: "FlutLab.io", t: "Flutter IDE" }, { b: "CI/CD", t: "GitHub Actions" }, { b: "Android", t: "aplikasi siap pasang" }],
+      bagian: [{ t: "Pembuatan kode aplikasi di FlutLab.io", p: "sendiri" }, { t: "Integrasi GitHub Actions & dokumentasi Drive", p: "sendiri" }],
+      pelajaran: "Menghubungkan FlutLab.io dengan GitHub Actions mempermudah proses kompilasi aplikasi Android tanpa membebani spesifikasi laptop."
+    },
+    {
+      id: "app-menu-makanan-mobile", unggulan: true,
+      label: "App Menu Makanan (Flutter)", objek: "img/objek/cylinder.webp",
+      judul: "Aplikasi Mobile {Daftar Menu Makanan}",
+      sampul: "img/karya/sistem-info.svg",
+      klien: "Tugas Pemrograman Mobile · SMKN 5 Malang", peran: "Mobile App Developer", tahun: "Kelas 11",
+      linkLive: "https://drive.google.com/file/d/1pEAnaaKHo-BPgn5FyNdSwpQMpEGUDsJD/view?usp=drive_link",
+      linkLabel: "Unduh Aplikasi",
+      videoUrl: "https://drive.google.com/file/d/1cqd_F_PI69vtReTeKWci0D4vYbILnkxm/view?usp=drive_link",
+      videoLabel: "Demo GitHub (Shortcut)",
+      demoHpUrl: "",
+      demoHpLabel: "Demo Penggunaan di HP",
+      tag: ["FlutLab.io", "GitHub Actions", "Menu Makanan"],
+      ringkas: "Aplikasi mobile daftar menu makanan yang dibangun di FlutLab.io dan dikompilasi melalui GitHub Actions, dilengkapi video demo manajemen file yang lebih praktis dan ringkas.",
+      angkaSamping: [{ b: "Mobile App", t: "katalog menu makanan" }, { b: "Shortcut", t: "alur ekspor & upload cepat" }],
+      tantangan: "Menyempurnakan tampilan daftar menu makanan versi mobile dari rancangan menu dasar sebelumnya serta mempercepat alur pengelolaan hasil build.",
+      dilakukan: "Saya mengembangkan tampilan daftar menu makanan lengkap di FlutLab.io, melakukan build lewat GitHub Actions, serta merekam video demo langkah download ZIP, ekstrak, rename, dan upload ke Drive dengan metode shortcut yang lebih ringkas.",
+      hasil: [
+        "Aplikasi mobile Menu Makanan berhasil dipublikasikan di Google Drive dan siap diunduh.",
+        "Video panduan lengkap dengan alur shortcut praktis berhasil didokumentasikan."
+      ],
+      statistik: [{ b: "FlutLab.io", t: "desain menu mobile" }, { b: "GitHub", t: "Actions build" }, { b: "Praktis", t: "alur pengelolaan file" }],
+      bagian: [{ t: "Pengembangan aplikasi di FlutLab.io", p: "sendiri" }, { t: "Build GitHub Actions & video demo shortcut", p: "sendiri" }],
+      pelajaran: "Penguasaan shortcut pengelolaan file (download ZIP, ekstrak, rename, dan upload) sangat menghemat waktu saat mengarsipkan hasil build aplikasi."
+    },
+    {
+      id: "app-rumus-ohm", unggulan: true,
+      label: "App Rumus Hukum Ohm (Flutter)", objek: "img/objek/flask.webp",
+      judul: "Aplikasi Mobile {Kalkulator Rumus Hukum Ohm}",
+      sampul: "img/karya/sistem-info.svg",
+      klien: "Tugas Pemrograman Mobile · SMKN 5 Malang", peran: "Mobile App Developer", tahun: "Kelas 11",
+      linkLive: "https://drive.google.com/file/d/12ELtAevdzAHW49RgK289_be2qjlq4LbU/view?usp=drive_link",
+      linkLabel: "Unduh Aplikasi",
+      demoHpUrl: "",
+      demoHpLabel: "Demo Penggunaan di HP",
+      tag: ["FlutLab.io", "GitHub Actions", "Kalkulator Ohm"],
+      ringkas: "Aplikasi mobile perhitungan rumus Hukum Ohm (tegangan, arus, dan hambatan) yang dibuat menggunakan FlutLab.io dan di-build melalui GitHub Actions.",
+      angkaSamping: [{ b: "V = I × R", t: "perhitungan otomatis" }, { b: "GitHub", t: "build GitHub Actions" }],
+      tantangan: "Menerapkan logika input angka dan rumus kelistrikan Hukum Ohm ke dalam antarmuka aplikasi mobile yang mudah digunakan.",
+      dilakukan: "Saya menulis logika perhitungan rumus Hukum Ohm beserta tampilan input-output di FlutLab.io, lalu menghubungkannya ke GitHub untuk proses build lewat GitHub Actions.",
+      hasil: [
+        "Aplikasi mobile Rumus Ohm berhasil dikompilasi dan tersedia untuk diunduh melalui Google Drive.",
+        "Memahami penerapan operasi aritmatika dan pengolahan input pengguna di lingkungan Flutter."
+      ],
+      statistik: [{ b: "Rumus Ohm", t: "logika perhitungan" }, { b: "FlutLab.io", t: "pengembangan kode" }, { b: "GitHub", t: "Actions build" }],
+      bagian: [{ t: "Perancangan logika rumus & UI di FlutLab.io", p: "sendiri" }, { t: "Kompilasi via GitHub Actions", p: "sendiri" }],
+      pelajaran: "Membangun aplikasi kalkulator rumus melatih ketelitian dalam menangani input pengguna dan menampilkan hasil perhitungan secara akurat."
+    },
+    {
+      id: "app-menu-dasar", unggulan: true,
+      label: "App Menu Dasar (Prototipe Flutter)", objek: "img/objek/swatches.webp",
+      judul: "Aplikasi Mobile {Struktur Tampilan Menu Dasar}",
+      sampul: "img/karya/sistem-info.svg",
+      klien: "Tugas Pemrograman Mobile · SMKN 5 Malang", peran: "Mobile App Developer", tahun: "Kelas 11",
+      linkLive: "https://drive.google.com/file/d/1fHnHY8i-kvc94fcMpojjPNztq7JFXzQx/view?usp=drive_link",
+      linkLabel: "Unduh Aplikasi",
+      demoHpUrl: "",
+      demoHpLabel: "Demo Penggunaan di HP",
+      tag: ["FlutLab.io", "GitHub Actions", "Prototipe Menu"],
+      ringkas: "Aplikasi mobile tahap awal untuk melatih penyusunan struktur layout menu di FlutLab.io sebelum dikembangkan menjadi aplikasi Menu Makanan yang lengkap.",
+      angkaSamping: [{ b: "Tahap Awal", t: "fondasi layout menu" }, { b: "FlutLab.io", t: "eksperimen komponen UI" }],
+      tantangan: "Memahami dasar penataan tata letak item menu, navigasi, dan komposisi widget di FlutLab.io.",
+      dilakukan: "Saya membuat rancangan dasar tampilan menu di FlutLab.io, menguji alur build melalui GitHub Actions, lalu menjadikannya pijakan untuk proyek aplikasi Menu Makanan.",
+      hasil: [
+        "Berhasil menghasilkan build aplikasi mobile versi awal dan menyimpannya di Google Drive.",
+        "Menjadi fondasi struktur kode untuk pengembangan aplikasi Menu Makanan berikutnya."
+      ],
+      statistik: [{ b: "Prototipe", t: "dasar struktur menu" }, { b: "FlutLab.io", t: "latihan widget" }, { b: "GitHub", t: "Actions build" }],
+      bagian: [{ t: "Penyusunan layout dasar di FlutLab.io", p: "sendiri" }, { t: "Build melalui GitHub Actions", p: "sendiri" }],
+      pelajaran: "Memulai dari prototipe sederhana membantu memahami struktur dasar komponen sebelum menambahkan konten yang lebih kompleks."
+    },
+    {
+      id: "app-tabel-mobile", unggulan: true,
+      label: "App Tampilan Tabel (Flutter)", objek: "img/objek/barchart.webp",
+      judul: "Aplikasi Mobile {Penyajian Data Berbentuk Tabel}",
+      sampul: "img/karya/sistem-info.svg",
+      klien: "Tugas Pemrograman Mobile · SMKN 5 Malang", peran: "Mobile App Developer", tahun: "Kelas 11",
+      linkLive: "https://drive.google.com/file/d/1G_1PGmGRIN-sYwFpAANpr4LOF__zFiv3/view?usp=drive_link",
+      linkLabel: "Unduh Aplikasi",
+      demoHpUrl: "",
+      demoHpLabel: "Demo Penggunaan di HP",
+      tag: ["FlutLab.io", "GitHub Actions", "Data Tabel"],
+      ringkas: "Aplikasi mobile yang menampilkan susunan data terstruktur dalam bentuk baris dan kolom tabel menggunakan FlutLab.io dan GitHub Actions.",
+      angkaSamping: [{ b: "Tabel Data", t: "baris & kolom rapi" }, { b: "GitHub", t: "build GitHub Actions" }],
+      tantangan: "Mengatur tampilan tabel agar tetap terbaca jelas dan proporsional pada ukuran layar perangkat mobile.",
+      dilakukan: "Saya menyusun struktur widget tabel di FlutLab.io, menghubungkan repositori ke GitHub, dan menghasilkan file aplikasi melalui GitHub Actions.",
+      hasil: [
+        "Aplikasi mobile Tampilan Tabel berhasil di-build dan tersedia di Google Drive.",
+        "Memahami teknik penyajian informasi terstruktur dalam format tabel di layar smartphone."
+      ],
+      statistik: [{ b: "Tabel", t: "data baris & kolom" }, { b: "FlutLab.io", t: "layout responsif" }, { b: "GitHub", t: "Actions build" }],
+      bagian: [{ t: "Pembuatan struktur tabel di FlutLab.io", p: "sendiri" }, { t: "Build via GitHub Actions", p: "sendiri" }],
+      pelajaran: "Penyajian data dalam bentuk tabel di aplikasi mobile membutuhkan pengaturan lebar kolom dan jarak teks yang pas agar nyaman dibaca."
+    },
     {
       id: "website-ekskul", unggulan: true,
       label: "Website Ekskul (Kelas 11)", objek: "img/objek/laptop.webp",
@@ -329,8 +448,8 @@ window.DATA = {
     },
     {
       id: "menu-makanan", unggulan: true,
-      label: "Menu Makanan (Kelas 10)", objek: "img/objek/cylinder.webp",
-      judul: "Aplikasi Menu Makanan {berbasis localhost & database}",
+      label: "Menu Makanan Web (Kelas 10)", objek: "img/objek/cylinder.webp",
+      judul: "Aplikasi Web Menu Makanan {berbasis localhost & database}",
       sampul: "img/karya/sistem-info.svg",
       klien: "Tugas Praktik Kelas 10 · SMKN 5 Malang", peran: "Siswi PPLG / RPL", tahun: "Kelas 10",
       tag: ["Localhost", "PHP & CRUD", "phpMyAdmin"],
@@ -388,25 +507,25 @@ window.DATA = {
 
   // ---------- Angka ----------
   judulAngka: "Ringkasan {perjalanan belajar saya}",
-  ketAngka: "Fokus pada praktik langsung di SMKN 5 Malang, pengelolaan database, pengembangan web, hingga eksplorasi Mapil AI.",
+  ketAngka: "Fokus pada praktik langsung di SMKN 5 Malang, pengembangan aplikasi mobile FlutLab.io & GitHub Actions, database, web, hingga Mapil AI.",
   angka: [
-    { nilai: "9+", satuan: "teknologi", ket: "HTML, CSS, JS, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, dan PHP yang dipelajari di SMKN 5 Malang.", sumber: "Jurusan PPLG / RPL", sumberKet: "Kelas 10 – Kelas 11" },
-    { nilai: "9+", satuan: "karya", ket: "Website Ekskul di Vercel, Google Form Pendaftaran Orientasi, 4 video YouTube (Gemini AI, Google Flow, Tutorial Drive, Biografi), komik, modul SD, dan Suno AI.", sumber: "Web, Digital & Mapil AI", sumberKet: "SMKN 5 Malang" }
+    { nilai: "11+", satuan: "teknologi", ket: "FlutLab.io (Flutter), GitHub Actions, HTML, CSS, JS, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, dan PHP yang dipelajari di SMKN 5 Malang.", sumber: "Jurusan PPLG / RPL", sumberKet: "Kelas 10 – Kelas 11" },
+    { nilai: "14+", satuan: "karya", ket: "5 Aplikasi Mobile (Tempat Wisata, Menu Makanan, Rumus Ohm, Menu Dasar, Tabel), Website Ekskul di Vercel, Google Form Orientasi, 4 video YouTube, komik, modul SD, dan Suno AI.", sumber: "Mobile, Web & Mapil AI", sumberKet: "SMKN 5 Malang" }
   ],
 
   // ---------- Cara kerja ----------
   judulCara: "Cara saya {belajar & berkarya}",
   cara: [
-    { judul: "Pahami & Praktikkan", ket: "Mengikuti penjelasan guru, mempraktikkan langsung di localhost & phpMyAdmin, lalu memastikan saya bisa menjelaskan alurnya.", objek: "img/objek/flask.webp" },
-    { judul: "Bangun & Eksplorasi", ket: "Mengembangkan website dengan HTML, CSS, JS, PHP maupun bereksperimen membuat video AI, lagu, komik, dan poster.", objek: "img/objek/swatches.webp" },
-    { judul: "Publikasikan", ket: "Mengunggah karya yang sudah siap seperti Website Ekskul ke Vercel serta memublikasikan video tugas ke YouTube.", objek: "img/objek/paperplane.webp" }
+    { judul: "Pahami & Praktikkan", ket: "Mengikuti penjelasan guru, mempraktikkan langsung di localhost, phpMyAdmin, dan FlutLab.io, lalu memastikan saya bisa menjelaskan alurnya.", objek: "img/objek/flask.webp" },
+    { judul: "Bangun & Eksplorasi", ket: "Mengembangkan aplikasi mobile Flutter, website dengan HTML/CSS/JS/PHP, maupun bereksperimen membuat video AI, lagu, komik, dan poster.", objek: "img/objek/swatches.webp" },
+    { judul: "Publikasikan", ket: "Mengompilasi aplikasi lewat GitHub Actions ke Google Drive, mengunggah web ke Vercel, serta memublikasikan video ke YouTube.", objek: "img/objek/paperplane.webp" }
   ],
 
   // ---------- Tentang ----------
   judulTentang: "Siswi SMKN 5 Malang {yang suka coding & AI}",
   tentang: [
     "Nama lengkap saya Insanin Kamilia An Nisaa. Saat ini saya duduk di bangku kelas 11 SMK Negeri 5 Malang mengambil jurusan PPLG/RPL (Pengembangan Perangkat Lunak dan Gim), serta aktif mengikuti ekstrakurikuler PMR.",
-    "Perjalanan pendidikan saya dimulai dari SDN Langlang Singosari Malang, berlanjut ke MTs Almaarif 02 Singosari, hingga sekarang di SMKN 5 Malang. Di sekolah, saya terbiasa berlatih di localhost menggunakan HTML, CSS, JavaScript, PHP, CRUD, phpMyAdmin (MySQL), Python, Node.js, GitHub, hingga men-deploy website ke Vercel dan berkarya di Mapil AI."
+    "Perjalanan pendidikan saya dimulai dari SDN Langlang Singosari Malang, berlanjut ke MTs Almaarif 02 Singosari, hingga sekarang di SMKN 5 Malang. Di sekolah, saya terbiasa berlatih di localhost menggunakan HTML, CSS, JavaScript, PHP, CRUD, phpMyAdmin (MySQL), membangun aplikasi mobile lewat FlutLab.io dan GitHub Actions, men-deploy website ke Vercel, serta berkarya di Mapil AI."
   ],
   pengalaman: [
     { peran: "Gemini Certified Student (K12)", tempat: "Google for Education (Google AI in Education)", mulai: "Sertifikat", selesai: "2026" },
@@ -426,7 +545,7 @@ window.DATA = {
     {
       nama: "Pengunjung Portofolio",
       waktu: "Baru saja",
-      isi: "Keren sekali karya website dan proyek AI-nya, semangat terus belajarnya di SMKN 5 Malang!"
+      isi: "Keren sekali karya website, aplikasi mobile, dan proyek AI-nya, semangat terus belajarnya di SMKN 5 Malang!"
     }
   ]
 };
