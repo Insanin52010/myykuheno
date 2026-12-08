@@ -196,7 +196,6 @@ window.DATA = {
     { nama: "phpMyAdmin (MySQL)", kategori: "Database", persen: 86, level: "Mahir", foto: "img/skill/mysql.svg", ket: "Merancang tabel, relasi, dan mengelola basis data secara terstruktur." },
     { nama: "Python & Node.js", kategori: "Pemrograman", persen: 40, level: "Dasar / Eksplorasi", foto: "img/skill/python-node.svg", ket: "Mempelajari logika pemrograman dasar serta lingkungan runtime modern." },
     { nama: "GitHub, Localhost & Vercel", kategori: "Workflow & Deploy", persen: 86, level: "Mahir", foto: "img/skill/github-vercel.svg", ket: "Pengembangan di server localhost, pengelolaan kode di GitHub, dan hosting online via Vercel." }
-  
   ],
 
   // ---------- Karya ----------
@@ -231,18 +230,20 @@ window.DATA = {
       judul: "Pembuatan Halaman {Google Form Pendaftaran Orientasi}",
       sampul: "img/pendaftaran.png",
       klien: "Tugas Praktik Digital · SMKN 5 Malang", peran: "Perancang Formulir Digital", tahun: "Kelas 11",
-      linkLive: "https://drive.google.com/file/d/1CCJEYwPf5KIZGhSm6odpwzTV9-v7WTFR/view?usp=sharing",
-      linkLabel: "Tonton Video Demo",
+      linkLive: "https://forms.gle/7DexsNSxupSPbnxC7",
+      linkLabel: "Buka Google Form",
+      videoUrl: "https://drive.google.com/file/d/1CCJEYwPf5KIZGhSm6odpwzTV9-v7WTFR/view?usp=sharing",
+      videoLabel: "Video Demo",
       tag: ["Google Form", "Administrasi Digital", "Orientasi"],
       ringkas: "Merancang halaman formulir pendaftaran kegiatan orientasi berbasis Google Form yang terstruktur, mudah diisi peserta, dan siap merekap data otomatis.",
       angkaSamping: [{ b: "G-Form", t: "formulir pendaftaran online" }, { b: "Otomatis", t: "rekap data peserta rapi" }],
       tantangan: "Menyusun alur pengisian data pendaftaran orientasi agar jelas, tidak membingungkan calon peserta, serta meminimalkan kesalahan input data.",
       dilakukan: "Saya membuat halaman Google Form pendaftaran orientasi lengkap dengan pembagian bagian (section), validasi kolom wajib isi, pilihan opsi yang terstruktur, serta mendokumentasikan alur pengisiannya dalam video demo.",
       hasil: [
-        "Halaman Google Form pendaftaran orientasi tersusun rapi dan siap digunakan untuk pendataan peserta.",
+        "Halaman Google Form pendaftaran orientasi tersusun rapi dan siap diakses melalui tautan https://forms.gle/7DexsNSxupSPbnxC7.",
         "Video demonstrasi penggunaan formulir berhasil direkam dan dibagikan melalui Google Drive."
       ],
-      statistik: [{ b: "G-Form", t: "pendaftaran orientasi" }, { b: "Terstruktur", t: "validasi & bagian jelas" }, { b: "Video Demo", t: "dokumentasi alur" }],
+      statistik: [{ b: "G-Form", t: "forms.gle aktif" }, { b: "Terstruktur", t: "validasi & bagian jelas" }, { b: "Video Demo", t: "dokumentasi alur" }],
       bagian: [{ t: "Perancangan struktur pertanyaan & validasi", p: "sendiri" }, { t: "Pengujian & perekaman video demo", p: "sendiri" }],
       pelajaran: "Penataan bagian dan validasi pertanyaan di Google Form sangat membantu menjaga kerapian data pendaftaran peserta."
     },

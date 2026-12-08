@@ -403,10 +403,11 @@
               '<a class="btn glass-bubble btn-sm" href="' + esc(k.youtubeUrl) + '" target="_blank" rel="noopener">' + ikon('youtube') + 'Tonton Sekarang</a>' +
               '<a class="btn ghost glass-bubble btn-sm" href="' + urlKarya(k) + '">Penjelasan' + ikon('panah') + '</a>' +
             '</div>';
-          } else if (k.linkLive) {
+          } else if (k.linkLive || k.videoUrl) {
             tombolAksi = '<div class="work-live-row" style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap">' +
-              '<a class="btn glass-bubble btn-sm" href="' + esc(k.linkLive) + '" target="_blank" rel="noopener">' + ikon('globe') + esc(k.linkLabel || 'Buka Proyek') + '</a>' +
-              '<a class="btn ghost glass-bubble btn-sm" href="' + urlKarya(k) + '">Detail Karya' + ikon('panah') + '</a>' +
+              (k.linkLive ? '<a class="btn glass-bubble btn-sm" href="' + esc(k.linkLive) + '" target="_blank" rel="noopener">' + ikon('globe') + esc(k.linkLabel || 'Buka Proyek') + '</a>' : '') +
+              (k.videoUrl ? '<a class="btn ghost glass-bubble btn-sm" href="' + esc(k.videoUrl) + '" target="_blank" rel="noopener">' + ikon('youtube') + esc(k.videoLabel || 'Video Demo') + '</a>' : '') +
+              '<a class="btn ghost glass-bubble btn-sm" href="' + urlKarya(k) + '">Detail' + ikon('panah') + '</a>' +
             '</div>';
           }
           return '<div class="work-item"><a class="work in" href="' + urlKarya(k) + '"><div class="work-media" data-bagian="panel">' + sampul(k) + obj(k.objek, 'float', '210px') + '</div>' +
@@ -475,8 +476,11 @@
     var tombolDetail = '';
     if (k.youtubeUrl) {
       tombolDetail = '<div class="rise" style="--d:.21s;margin-top:1.2rem"><a class="btn glass-bubble" href="' + esc(k.youtubeUrl) + '" target="_blank" rel="noopener">' + ikon('youtube') + 'Tonton Sekarang</a></div>';
-    } else if (k.linkLive) {
-      tombolDetail = '<div class="rise" style="--d:.21s;margin-top:1.2rem"><a class="btn glass-bubble" href="' + esc(k.linkLive) + '" target="_blank" rel="noopener">' + ikon('globe') + esc(k.linkLabel || 'Kunjungi Website') + '</a></div>';
+    } else if (k.linkLive || k.videoUrl) {
+      tombolDetail = '<div class="rise" style="--d:.21s;margin-top:1.2rem;display:flex;gap:.65rem;flex-wrap:wrap">' +
+        (k.linkLive ? '<a class="btn glass-bubble" href="' + esc(k.linkLive) + '" target="_blank" rel="noopener">' + ikon('globe') + esc(k.linkLabel || 'Kunjungi Proyek') + '</a>' : '') +
+        (k.videoUrl ? '<a class="btn ghost glass-bubble" href="' + esc(k.videoUrl) + '" target="_blank" rel="noopener">' + ikon('youtube') + esc(k.videoLabel || 'Video Demo') + '</a>' : '') +
+      '</div>';
     }
 
     mainEl.innerHTML =
