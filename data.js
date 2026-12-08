@@ -226,6 +226,27 @@ window.DATA = {
       pelajaran: "Mendeploy proyek ke Vercel membuat karya yang tadinya hanya ada di komputer lokal bisa langsung dilihat dan digunakan orang lain."
     },
     {
+      id: "gform-pendaftaran-orientasi", unggulan: true,
+      label: "Form Pendaftaran Orientasi", objek: "img/objek/dokumen.webp",
+      judul: "Pembuatan Halaman {Google Form Pendaftaran Orientasi}",
+      sampul: "img/pendaftaran.png",
+      klien: "Tugas Praktik Digital · SMKN 5 Malang", peran: "Perancang Formulir Digital", tahun: "Kelas 11",
+      linkLive: "https://drive.google.com/file/d/1CCJEYwPf5KIZGhSm6odpwzTV9-v7WTFR/view?usp=sharing",
+      linkLabel: "Tonton Video Demo",
+      tag: ["Google Form", "Administrasi Digital", "Orientasi"],
+      ringkas: "Merancang halaman formulir pendaftaran kegiatan orientasi berbasis Google Form yang terstruktur, mudah diisi peserta, dan siap merekap data otomatis.",
+      angkaSamping: [{ b: "G-Form", t: "formulir pendaftaran online" }, { b: "Otomatis", t: "rekap data peserta rapi" }],
+      tantangan: "Menyusun alur pengisian data pendaftaran orientasi agar jelas, tidak membingungkan calon peserta, serta meminimalkan kesalahan input data.",
+      dilakukan: "Saya membuat halaman Google Form pendaftaran orientasi lengkap dengan pembagian bagian (section), validasi kolom wajib isi, pilihan opsi yang terstruktur, serta mendokumentasikan alur pengisiannya dalam video demo.",
+      hasil: [
+        "Halaman Google Form pendaftaran orientasi tersusun rapi dan siap digunakan untuk pendataan peserta.",
+        "Video demonstrasi penggunaan formulir berhasil direkam dan dibagikan melalui Google Drive."
+      ],
+      statistik: [{ b: "G-Form", t: "pendaftaran orientasi" }, { b: "Terstruktur", t: "validasi & bagian jelas" }, { b: "Video Demo", t: "dokumentasi alur" }],
+      bagian: [{ t: "Perancangan struktur pertanyaan & validasi", p: "sendiri" }, { t: "Pengujian & perekaman video demo", p: "sendiri" }],
+      pelajaran: "Penataan bagian dan validasi pertanyaan di Google Form sangat membantu menjaga kerapian data pendaftaran peserta."
+    },
+    {
       id: "video-ai-gemini-flow-1", unggulan: true,
       label: "Video Mapil AI (Gemini & Google Flow #1)", objek: "img/objek/clapperboard.webp",
       judul: "Kreasi Video AI {dengan Gemini AI & Google Flow}",
@@ -369,7 +390,7 @@ window.DATA = {
   ketAngka: "Fokus pada praktik langsung di SMKN 5 Malang, pengelolaan database, pengembangan web, hingga eksplorasi Mapil AI.",
   angka: [
     { nilai: "9+", satuan: "teknologi", ket: "HTML, CSS, JS, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, dan PHP yang dipelajari di SMKN 5 Malang.", sumber: "Jurusan PPLG / RPL", sumberKet: "Kelas 10 – Kelas 11" },
-    { nilai: "8+", satuan: "karya", ket: "Website Ekskul di Vercel, 4 video YouTube (Gemini AI, Google Flow, Tutorial Drive, Biografi), komik, modul SD, dan Suno AI.", sumber: "Web & Mapil AI", sumberKet: "SMKN 5 Malang" }
+    { nilai: "9+", satuan: "karya", ket: "Website Ekskul di Vercel, Google Form Pendaftaran Orientasi, 4 video YouTube (Gemini AI, Google Flow, Tutorial Drive, Biografi), komik, modul SD, dan Suno AI.", sumber: "Web, Digital & Mapil AI", sumberKet: "SMKN 5 Malang" }
   ],
 
   // ---------- Cara kerja ----------
