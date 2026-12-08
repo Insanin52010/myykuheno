@@ -34,6 +34,7 @@
     medal: '<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/>',
     mata: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
     tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    menu: '<line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/>',
     komentar: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'
   };
@@ -69,6 +70,148 @@
   function urlKarya(k) { return 'karya.html?id=' + encodeURIComponent(k.id); }
   var karya = D.karya || [];
   var unggulan = karya.filter(function (k) { return k.unggulan; });
+
+  // ---------- Fitur Responsif Mobile (Nama Ringkas & Hamburger Menu Garis 3) ----------
+  function pasangNavMobile() {
+    if (!$('#style-nav-mobile')) {
+      var st = document.createElement('style');
+      st.id = 'style-nav-mobile';
+      st.textContent =
+        '.mobile-menu-toggle { display: none; }' +
+        '.mobile-drawer { display: none; }' +
+        '@media (max-width: 860px) {' +
+          '.top { padding-left: 14px !important; padding-right: 14px !important; }' +
+          '.top > .wrap, .top .top-inner, .top-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; width: 100% !important; }' +
+          '.top .nav { display: none !important; }' +
+          '.mobile-menu-toggle {' +
+            'display: inline-flex !important; align-items: center; justify-content: center;' +
+            'width: 42px; height: 42px; border-radius: 999px;' +
+            'border: 1px solid rgba(128,128,128,.24);' +
+            'background: var(--tema-panel, rgba(255,255,255,.85));' +
+            'color: inherit; cursor: pointer; flex-shrink: 0;' +
+            'backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);' +
+            'box-shadow: 0 4px 14px rgba(0,0,0,.06);' +
+            'margin-left: auto;' +
+          '}' +
+          '.mobile-menu-toggle svg { width: 20px; height: 20px; }' +
+          '.mobile-drawer {' +
+            'position: fixed; top: 72px; right: 14px; left: 14px; z-index: 9990;' +
+            'border-radius: 22px; padding: 14px;' +
+            'background: var(--tema-panel, rgba(255,255,255,.96));' +
+            'color: var(--tema-teks, #141712);' +
+            'border: 1px solid rgba(128,128,128,.22);' +
+            'box-shadow: 0 20px 48px rgba(0,0,0,.22);' +
+            'backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);' +
+            'flex-direction: column; gap: 6px;' +
+          '}' +
+          '.mobile-drawer.open { display: flex !important; }' +
+          '.mobile-drawer a, .mobile-drawer button {' +
+            'display: flex; align-items: center; justify-content: space-between;' +
+            'width: 100%; padding: 11px 14px; border-radius: 14px;' +
+            'font-size: .95rem; font-weight: 600; text-decoration: none;' +
+            'color: inherit; background: transparent; border: none; cursor: pointer; text-align: left;' +
+          '}' +
+          '.mobile-drawer a:hover, .mobile-drawer button:hover { background: rgba(128,128,128,.1); }' +
+          '.mobile-drawer .drawer-cta {' +
+            'margin-top: 4px; justify-content: center;' +
+            'background: var(--tema-aksen, #b85c38); color: #fff !important;' +
+            'border-radius: 999px; padding: 12px 16px;' +
+          '}' +
+          '.mobile-drawer .drawer-divider { height: 1px; background: rgba(128,128,128,.16); margin: 4px 0; }' +
+        '}';
+      document.head.appendChild(st);
+    }
+
+    var topBar = $('.top');
+    if (!topBar) return;
+    var container = topBar.querySelector('.wrap') || topBar;
+    var nav = $('.nav', topBar);
+
+    if (!$('#btnHamburgerMobile', topBar)) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'btnHamburgerMobile';
+      btn.className = 'mobile-menu-toggle glass-bubble';
+      btn.setAttribute('aria-label', 'Buka menu navigasi');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = ikon('menu');
+      container.appendChild(btn);
+
+      var drawer = document.createElement('div');
+      drawer.id = 'mobileNavDrawer';
+      drawer.className = 'mobile-drawer';
+      drawer.setAttribute('role', 'dialog');
+      drawer.setAttribute('aria-label', 'Menu Navigasi');
+
+      var linksHtml = '';
+      if (nav) {
+        $$('a', nav).forEach(function (a) {
+          var isCta = a.classList.contains('btn') || a.classList.contains('active') || /komentar/i.test(a.textContent) && a === $$('a', nav).slice(-1)[0];
+          if (!isCta) {
+            linksHtml += '<a href="' + esc(a.getAttribute('href') || '#') + '">' + esc(a.textContent.trim()) + '</a>';
+          }
+        });
+      }
+      if (!linksHtml) {
+        linksHtml =
+          '<a href="index.html#tentang">Tentang</a>' +
+          '<a href="index.html#pendidikan">Pendidikan</a>' +
+          '<a href="index.html#skill">Skill</a>' +
+          '<a href="index.html#karya">Karya</a>' +
+          '<a href="index.html#belajar">Belajar</a>' +
+          '<a href="index.html#prestasi">Prestasi</a>';
+      }
+
+      drawer.innerHTML =
+        linksHtml +
+        '<div class="drawer-divider"></div>' +
+        '<button type="button" id="drawerToggleMode"><span>Ganti Tema (Terang / Gelap)</span><span>◐</span></button>' +
+        '<a href="index.html#komentar" class="drawer-cta">Komentar</a>';
+
+      document.body.appendChild(drawer);
+
+      function setDrawer(buka) {
+        drawer.classList.toggle('open', buka);
+        btn.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        btn.innerHTML = buka ? ikon('tutup') : ikon('menu');
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setDrawer(!drawer.classList.contains('open'));
+      });
+
+      $('#drawerToggleMode', drawer).addEventListener('click', function () {
+        var tombolModeUtama = $('#gantiMode');
+        if (tombolModeUtama) {
+          tombolModeUtama.click();
+        } else {
+          var m = html.getAttribute('data-mode') === 'gelap' ? 'terang' : 'gelap';
+          html.setAttribute('data-mode', m);
+          try { localStorage.setItem('portofolio.mode', m); } catch (err) {}
+        }
+        setDrawer(false);
+      });
+
+      $$('a', drawer).forEach(function (link) {
+        link.addEventListener('click', function () {
+          setDrawer(false);
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) {
+          setDrawer(false);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 860 && drawer.classList.contains('open')) {
+          setDrawer(false);
+        }
+      });
+    }
+  }
 
   // ---------- Fitur Unduh CV (Semua Data Portofolio kecuali Komentar) ----------
   function unduhCV() {
@@ -628,9 +771,11 @@
         '<div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">' +
           '<button type="button" class="btn ghost glass-bubble btn-sm" data-unduh-cv style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer" aria-label="Unduh CV">' + ikon('unduh') + '<span>Unduh CV</span></button>' +
           '<button type="button" id="btnBackToTop" class="btn ghost glass-bubble btn-sm" style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer" aria-label="Kembali ke atas">' + ikon('panahAtas') + '<span>Kembali ke Atas</span></button>' +
-          '<small>© ' + new Date().getFullYear() + ' <span data-tema-nama>' + esc(NAMA) + '</span></small>' +
         '</div></div>' +
-        '<p class="kredit">Template oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener">@malikisaputra</a> · Maliki Saputra</p></div>' +
+        '<div style="margin-top:1.1rem;padding-top:.9rem;border-top:1px solid rgba(128,128,128,.16);display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap">' +
+          '<p class="kredit" style="margin:0">Template oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener">@malikisaputra</a> · Maliki Saputra</p>' +
+          '<small style="font-weight:600;opacity:.88">© Portofolio <span data-tema-nama-footer>' + esc(NAMA) + '</span> ' + new Date().getFullYear() + '</small>' +
+        '</div></div>' +
         '<p class="giant" aria-hidden="true">' + esc(D.namaRaksasa || 'Portofolio') + '</p></footer>';
 
     renderDaftarKomentar();
@@ -922,7 +1067,14 @@
     if (t.nama) { NAMA = t.nama; isiNama(); }
     setTimeout(hitungTeksBagian, 0);
   }
-  function isiNama() { $$('[data-tema-nama]').forEach(function (e) { e.textContent = NAMA; }); if (!/karya\.html/.test(location.pathname)) document.title = NAMA + ' — ' + polos(D.peran); }
+  function isiNama() {
+    var isMobile = window.innerWidth <= 860;
+    var namaHeader = isMobile ? (D.namaPanggilan || 'Insanin') : NAMA;
+    $$('[data-tema-nama]').forEach(function (e) { e.textContent = namaHeader; });
+    $$('[data-tema-nama-footer]').forEach(function (e) { e.textContent = NAMA; });
+    if (!/karya\.html/.test(location.pathname)) document.title = NAMA + ' — ' + polos(D.peran);
+  }
+  window.addEventListener('resize', isiNama);
   window.addEventListener('message', function (e) { if (e.data && e.data.tipe === 'tema') terapkanTema(e.data); });
 
   var NAMA_BAGIAN = { nav: 'Navigasi', latar: 'Latar', panel: 'Panel', utama: 'Warna utama', aksen: 'Aksen', teks: 'Teks' };
@@ -991,6 +1143,7 @@
   if (D.og) { var og = document.createElement('meta'); og.setAttribute('property', 'og:image'); og.content = D.og; document.head.appendChild(og); }
   if (/karya\.html/.test(location.pathname)) detail(); else beranda();
   akhir();
+  pasangNavMobile();
   pasangModalSertifikat();
   document.addEventListener('click', function (e) {
     if (e.target && e.target.closest && e.target.closest('[data-unduh-cv]')) {

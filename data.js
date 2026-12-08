@@ -18,7 +18,7 @@ window.DATA = {
   dataPribadi: [
     { label: "Tempat / Tanggal Lahir", nilai: "Malang, 20 Mei 2010" },
     { label: "Jenis Kelamin", nilai: "Perempuan" },
-    { label: "Status", nilai: "Belum menikah" },
+    { label: "Status", nilai: "Pelajar" },
     { label: "Kewarganegaraan", nilai: "Indonesia" }
   ],
 
@@ -49,7 +49,7 @@ window.DATA = {
   lencana: { objek: "img/objek/medal.webp", teks: "Gemini Certified Student & 20 Besar Olimpiade PMR VI · Kelas 11 PPLG/RPL" },
   pil: ["Siswi Kelas 11 PPLG / RPL — SMKN 5 Malang", "Gemini Certified Student (K12) & 20 Besar Olimpiade PMR VI"],
   latar: "Menempuh pendidikan kejuruan jurusan {PPLG / RPL} di {SMKN 5 Malang} dengan fokus pengembangan web (localhost & Vercel), aplikasi mobile ({FlutLab.io & GitHub Actions}), basis data phpMyAdmin, dan eksplorasi {Mapil AI}.",
-  lead: "Saya mempelajari pemrograman web, aplikasi mobile Flutter, dan database secara praktik dari kelas 10 hingga kelas 11, meraih sertifikasi Google for Education serta prestasi PMR, dan membangun berbagai proyek digital.",
+  lead: "Saya mempelajari pemrograman web, aplikasi mobile Flutter, dan database secara praktik dari kelas 10 hingga kelas 11, aktif berorganisasi di PMR Wira SMKN 5 Malang, meraih sertifikasi Google for Education, dan membangun berbagai proyek digital.",
   email: "insaninkamiliaannisaa@gmail.com",
   sosial: [
     { nama: "Email", url: "mailto:insaninkamiliaannisaa@gmail.com", ikon: "email" },
@@ -80,7 +80,7 @@ window.DATA = {
     { nama: "SMKN 5 Malang (PPLG / RPL)", logo: "img/sekolah/logo-smk.jpg" },
     { nama: "Google for Education · Gemini Certified", logo: "img/sertifikat-gemini.jpeg" },
     { nama: "20 Besar Kota Malang · Olimpiade PMR VI", logo: "img/sertifikat-opon.jpeg" },
-    { nama: "Sertifikat Kegiatan & Kepalangmerahan PMR", logo: "img/sertifikat-pmr.png" },
+    { nama: "Organisasi & Kepalangmerahan PMR Wira", logo: "img/sertifikat-pmr.png" },
     { nama: "MTs Almaarif 02 Singosari", logo: "img/sekolah/logo-mts.jpg" },
     { nama: "SDN Langlang Singosari Malang", logo: "img/sekolah/logo-sd.jpg" },
     { nama: "FlutLab.io · Flutter Mobile · GitHub Actions", logo: "img/objek/laptop.webp" },
@@ -100,7 +100,7 @@ window.DATA = {
     kanan: [
       { ikon: "bintang", teks: "Gemini Certified Student (K12)" },
       { ikon: "megafon", teks: "Mapil AI (Gemini, Flow, Suno)" },
-      { ikon: "tim", teks: "20 Besar Olimpiade PMR VI" }
+      { ikon: "tim", teks: "PMR Wira SMKN 5 Malang · OPON VI" }
     ]
   },
 
@@ -160,7 +160,7 @@ window.DATA = {
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=SMK+Negeri+5+Malang+Jl.+Terusan+Ikan+Piranha+Atas+No.50+Kota+Malang",
       logo: "img/sekolah/logo-smk.jpg",
       foto: "img/sekolah/foto-smk.jpg",
-      catatan: "Mempelajari HTML, CSS, JS, FlutLab.io (Flutter), GitHub Actions, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, PHP, memilih Mapil AI, serta aktif di ekstrakurikuler PMR."
+      catatan: "Mempelajari HTML, CSS, JS, FlutLab.io (Flutter), GitHub Actions, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, PHP, memilih Mapil AI, serta aktif di organisasi PMR Wira SMKN 5 Malang."
     },
     {
       jenjang: "Madrasah Tsanawiyah (MTs)",
@@ -345,7 +345,7 @@ window.DATA = {
     },
     {
       id: "gform-pendaftaran-orientasi", unggulan: true,
-      label: "Form Pendaftaran Orientasi", objek: "img/objek/dokumen.webp",
+      label: "Form Pendaftaran Orientasi", objek: "img/objek/report.webp",
       judul: "Pembuatan Halaman {Google Form Pendaftaran Orientasi}",
       sampul: "img/pendaftaran.png",
       klien: "Tugas Praktik Digital · SMKN 5 Malang", peran: "Perancang Formulir Digital", tahun: "Kelas 11",
@@ -524,10 +524,11 @@ window.DATA = {
   // ---------- Tentang ----------
   judulTentang: "Siswi SMKN 5 Malang {yang suka coding & AI}",
   tentang: [
-    "Nama lengkap saya Insanin Kamilia An Nisaa. Saat ini saya duduk di bangku kelas 11 SMK Negeri 5 Malang mengambil jurusan PPLG/RPL (Pengembangan Perangkat Lunak dan Gim), serta aktif mengikuti ekstrakurikuler PMR.",
+    "Nama lengkap saya Insanin Kamilia An Nisaa. Saat ini saya duduk di bangku kelas 11 SMK Negeri 5 Malang mengambil jurusan PPLG/RPL (Pengembangan Perangkat Lunak dan Gim), serta aktif berorganisasi di ekstrakurikuler Palang Merah Remaja (PMR) Wira SMKN 5 Malang.",
     "Perjalanan pendidikan saya dimulai dari SDN Langlang Singosari Malang, berlanjut ke MTs Almaarif 02 Singosari, hingga sekarang di SMKN 5 Malang. Di sekolah, saya terbiasa berlatih di localhost menggunakan HTML, CSS, JavaScript, PHP, CRUD, phpMyAdmin (MySQL), membangun aplikasi mobile lewat FlutLab.io dan GitHub Actions, men-deploy website ke Vercel, serta berkarya di Mapil AI."
   ],
   pengalaman: [
+    { peran: "Anggota Aktif Ekstrakurikuler PMR Wira (Organisasi Sekolah)", tempat: "Palang Merah Remaja (PMR) Wira SMKN 5 Malang", mulai: "Kelas 10", selesai: "Sekarang (Kelas 11)" },
     { peran: "Gemini Certified Student (K12)", tempat: "Google for Education (Google AI in Education)", mulai: "Sertifikat", selesai: "2026" },
     { peran: "20 Besar Tingkat Kota Malang — Olimpiade PMR VI (OPON VI)", tempat: "TAPRESNESIA & PMI Provinsi Jawa Timur", mulai: "Feb", selesai: "2026" },
     { peran: "Sertifikat Kegiatan & Kepalangmerahan PMR Wira", tempat: "Palang Merah Remaja (PMR) SMKN 5 Malang", mulai: "Sertifikat", selesai: "2026" },
