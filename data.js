@@ -340,8 +340,29 @@ window.DATA = {
   // ---------- Karya ----------
   judulKarya: "{n} karya, {web, aplikasi mobile & proyek AI}",
   judulRak: "Semua {n} karya & proyek",
-  ketRak: "Kumpulan aplikasi mobile Flutter (FlutLab.io + GitHub Actions), website Vercel, proyek kelas 10, video YouTube, serta karya Mapil AI.",
+  ketRak: "Kumpulan aplikasi mobile Flutter (FlutLab.io + GitHub Actions), skrip Python, website Vercel, proyek kelas 10, video YouTube, serta karya Mapil AI.",
   karya: [
+    {
+      id: "python-shape-of-my-heart", unggulan: true,
+      label: "Lagu Shape of My Heart (.py)", objek: "img/objek/dna.webp",
+      judul: "Program Python {Lagu Shape of My Heart (.py)}",
+      sampul: "img/karya/sistem-info.svg",
+      klien: "Tugas Pemrograman Python · SMKN 5 Malang", peran: "Python Developer", tahun: "Kelas 11",
+      linkLive: "https://drive.google.com/file/d/1qLNLhx1b0540xi8JL0uIk1iP4xHxg2Ta/view?usp=drive_link",
+      linkLabel: "Unduh / Lihat File (.py)",
+      tag: ["Python", "File .py", "Lirik & Timing"],
+      ringkas: "Program skrip Python (shape of my heart.py) yang menampilkan lirik lagu Shape of My Heart secara berurutan dengan pengaturan jeda waktu ketikan di terminal.",
+      angkaSamping: [{ b: "Python (.py)", t: "eksekusi skrip di terminal" }, { b: "Timing", t: "sinkronisasi lirik lagu" }],
+      tantangan: "Mengatur ritme kemunculan setiap baris dan huruf lirik lagu Shape of My Heart di konsol Python agar selaras dengan tempo musiknya.",
+      dilakukan: "Saya menulis kode program Python menggunakan modul pengaturan jeda waktu (time.sleep) dan perulangan karakter, lalu mengunggah file skrip .py ke Google Drive.",
+      hasil: [
+        "Skrip Python shape of my heart.py berjalan lancar di terminal dengan animasi ketikan lirik yang rapi.",
+        "File aplikasi/skrip tersedia dan dapat diunduh langsung melalui tautan Google Drive."
+      ],
+      statistik: [{ b: "Python", t: "file .py aktif" }, { b: "Terminal", t: "tampilan lirik" }, { b: "G-Drive", t: "siap diunduh" }],
+      bagian: [{ t: "Penulisan kode & pengaturan jeda waktu lirik", p: "sendiri" }, { t: "Pengujian & publikasi file ke Google Drive", p: "sendiri" }],
+      pelajaran: "Membuat program lirik lagu melatih pemahaman kontrol alur perulangan (looping) dan pengaturan jeda waktu (delay) pada bahasa pemrograman Python."
+    },
     {
       id: "app-tempat-wisata", unggulan: true,
       label: "App Tempat Wisata (Flutter)", objek: "img/objek/laptop.webp",
@@ -646,17 +667,17 @@ window.DATA = {
 
   // ---------- Angka ----------
   judulAngka: "Ringkasan {perjalanan belajar saya}",
-  ketAngka: "Fokus pada praktik langsung di SMKN 5 Malang, pengembangan aplikasi mobile FlutLab.io & GitHub Actions, database, web, hingga Mapil AI.",
+  ketAngka: "Fokus pada praktik langsung di SMKN 5 Malang, pengembangan aplikasi mobile FlutLab.io & GitHub Actions, pemrograman Python, database, web, hingga Mapil AI.",
   angka: [
     { nilai: "11+", satuan: "teknologi", ket: "FlutLab.io (Flutter), GitHub Actions, HTML, CSS, JS, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, dan PHP yang dipelajari di SMKN 5 Malang.", sumber: "Jurusan PPLG / RPL", sumberKet: "Kelas 10 – Kelas 11" },
-    { nilai: "14+", satuan: "karya", ket: "5 Aplikasi Mobile (Tempat Wisata, Menu Makanan, Rumus Ohm, Menu Dasar, Tabel), Website Ekskul di Vercel, Google Form Orientasi, 4 video YouTube, komik, modul SD, dan Suno AI.", sumber: "Mobile, Web & Mapil AI", sumberKet: "SMKN 5 Malang" }
+    { nilai: "15+", satuan: "karya", ket: "Program Python Shape of My Heart (.py), 5 Aplikasi Mobile Flutter, Website Ekskul di Vercel, Google Form Orientasi, 4 video YouTube, komik, modul SD, dan Suno AI.", sumber: "Python, Mobile, Web & AI", sumberKet: "SMKN 5 Malang" }
   ],
 
   // ---------- Cara kerja ----------
   judulCara: "Cara saya {belajar & berkarya}",
   cara: [
-    { judul: "Pahami & Praktikkan", ket: "Mengikuti penjelasan guru, mempraktikkan langsung di localhost, phpMyAdmin, dan FlutLab.io, lalu memastikan saya bisa menjelaskan alurnya.", objek: "img/objek/flask.webp" },
-    { judul: "Bangun & Eksplorasi", ket: "Mengembangkan aplikasi mobile Flutter, website dengan HTML/CSS/JS/PHP, maupun bereksperimen membuat video AI, lagu, komik, dan poster.", objek: "img/objek/swatches.webp" },
+    { judul: "Pahami & Praktikkan", ket: "Mengikuti penjelasan guru, mempraktikkan langsung di localhost, phpMyAdmin, Python, dan FlutLab.io, lalu memastikan saya bisa menjelaskan alurnya.", objek: "img/objek/flask.webp" },
+    { judul: "Bangun & Eksplorasi", ket: "Mengembangkan aplikasi mobile Flutter, skrip Python, website dengan HTML/CSS/JS/PHP, maupun bereksperimen membuat video AI, lagu, komik, dan poster.", objek: "img/objek/swatches.webp" },
     { judul: "Publikasikan", ket: "Mengompilasi aplikasi lewat GitHub Actions ke Google Drive, mengunggah web ke Vercel, serta memublikasikan video ke YouTube.", objek: "img/objek/paperplane.webp" }
   ],
 
@@ -664,7 +685,7 @@ window.DATA = {
   judulTentang: "Siswi SMKN 5 Malang {yang suka coding & AI}",
   tentang: [
     "Nama lengkap saya Insanin Kamilia An Nisaa. Saat ini saya duduk di bangku kelas 11 SMK Negeri 5 Malang mengambil jurusan PPLG/RPL (Pengembangan Perangkat Lunak dan Gim), serta menjabat sebagai Sekretaris 1 di ekstrakurikuler Palang Merah Remaja (PMR) Wira SMKN 5 Malang.",
-    "Perjalanan pendidikan saya dimulai dari SDN Langlang Singosari Malang, berlanjut ke MTs Almaarif 02 Singosari, hingga sekarang di SMKN 5 Malang. Di sekolah, saya terbiasa berlatih di localhost menggunakan HTML, CSS, JavaScript, PHP, CRUD, phpMyAdmin (MySQL), membangun aplikasi mobile lewat FlutLab.io dan GitHub Actions, men-deploy website ke Vercel, serta berkarya di Mapil AI."
+    "Perjalanan pendidikan saya dimulai dari SDN Langlang Singosari Malang, berlanjut ke MTs Almaarif 02 Singosari, hingga sekarang di SMKN 5 Malang. Di sekolah, saya terbiasa berlatih di localhost menggunakan HTML, CSS, JavaScript, PHP, CRUD, phpMyAdmin (MySQL), pemrograman Python, membangun aplikasi mobile lewat FlutLab.io dan GitHub Actions, men-deploy website ke Vercel, serta berkarya di Mapil AI."
   ],
   pengalaman: [
     { peran: "Sekretaris 1 Ekstrakurikuler PMR Wira (Saat Ini)", tempat: "Palang Merah Remaja (PMR) Wira SMKN 5 Malang", mulai: "Kelas 11", selesai: "Sekarang" },
