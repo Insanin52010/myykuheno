@@ -10,7 +10,7 @@ window.DATA = {
   namaRaksasa: "Portofolio",
   kota: "Singosari — Malang, Jawa Timur",
   logo: "img/sekolah/logo-smk.jpg",
-  foto: "img/foto-profil.jpg",
+  foto: "img/foto-profill.jpg",
   fotoAlt: "Potret Insanin Kamilia An Nisaa",
   og: "img/foto-profil.jpg",
 
