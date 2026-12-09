@@ -12,7 +12,7 @@ window.DATA = {
   logo: "img/sekolah/logo-smk.jpg",
   foto: "img/foto-profill.jpg",
   fotoAlt: "Potret Insanin Kamilia An Nisaa",
-  og: "img/foto-profil.jpg",
+  og: "img/foto-profill.jpg",
 
   // ---------- Detail Data Pribadi ----------
   dataPribadi: [
@@ -219,22 +219,22 @@ window.DATA = {
           ketSlide: "Saya berperan sebagai salah satu tim medis yang memberikan pertolongan pertama pembidaian pada korban patah tulang di tangan sebelah kanan."
         },
         {
-          src: "img/demos1.jpg",
+          src: "img/demos1.JPG",
           judulSlide: "Slide 2 · Arahan & Nasihat Guru",
           ketSlide: "Momen guru memberikan nasihat dan arahan kepada para siswa/siswi di sela kegiatan."
         },
         {
-          src: "img/demos2.jpg",
+          src: "img/demos2.JPG",
           judulSlide: "Slide 3 · Penanganan Pendarahan di Kepala",
           ketSlide: "Simulasi pertolongan pertama oleh tim medis PMR pada korban yang mengalami pendarahan di bagian kepala."
         },
         {
-          src: "img/demos3.jpg",
+          src: "img/demos3.JPG",
           judulSlide: "Slide 4 · Aksi Full Team Demo PMR",
           ketSlide: "Penampilan seluruh pemeran demo ekstrakurikuler PMR (sekitar 10–11 anggota) di hadapan peserta MPLS."
         },
         {
-          src: "img/demos4.jpg",
+          src: "img/demos4.JPG",
           judulSlide: "Slide 5 · Penutup Full Team",
           ketSlide: "Seluruh anggota tim demo PMR Wira memberikan salam penghormatan sebagai penutup pertunjukan."
         }
