@@ -240,7 +240,49 @@ window.DATA = {
         }
       ],
       deskripsi: "Kegiatan demo ekstrakurikuler PMR Wira dilaksanakan pada tanggal 17 Juli 2026 dengan jumlah pemeran sekitar 10–11 anggota. Dalam penampilan ini saya berperan sebagai salah satu tim medis yang menangani korban patah tulang di tangan sebelah kanan."
-    }
+    },
+    {
+      urutan: "07 · Orientasi PMR WIRA VOHI5MA",
+      waktu: "19-20 September 2026",
+      judul: "Orientsi PMR WIRA SMKN 5 Malang",
+      tempat: "SMKN 5 Malang",
+      alamat: "Jl. Terusan Ikan Piranha Atas No.50, Tunjungsekar, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142",
+      mapsUrl: "https://maps.app.goo.gl/1voABYoy6xBqn4iX8",
+      kehadiranFasilitator: "Orientasi PMR WIRA",
+      galeri: [
+        {
+          src: "img/orientasi.jpg",
+          judulSlide: "Slide 1 · Hari ke-1 Orientasi PMR WIRA",
+          ketSlide: "Setelah apel pagi, panitia melakukan sesi foto bersama."
+        },
+        {
+          src: "img/orientasi1.jpg",
+          judulSlide: "Slide 2 · Sesi foto panitia orientasi",
+          ketSlide: "Setelah apel pagi, panitia melakukan sesi foto bersama."
+                },
+        {
+          src: "img/orientasi3.jpg",
+          judulSlide: "Slide 3 · Hari ke-2 Orientasi PMR WIRA",
+          ketSlide: "Pada Hari ke-2 pengurus PMR WIRA angkatan 24-25 datang ke sekolah untuk mengikuti kegiatan orientasi. Panitia dan Pengurus angkatan 24-25 melalkukan sesi potret bersama."
+                },
+        {
+          src: "img/orientasi4.jpg",
+          judulSlide: "Slide 4 · Setelah kegiatan pengukuhan/pelantikan",
+          ketSlide: "Setelah kegiatan pengukuhankita melakukan sesi potret bersama (peserta, panitia, pengurus angkatan 24-25)."
+                },
+        {
+          src: "img/orientasi5.jpg",
+          judulSlide: "Slide 5 · Apel penutupan kegiatan orientasi",
+          ketSlide: "Setelah kegiatan pengukuhan, peserta dan panitia ganti baju. setelah ganti baju kita melaksanakan apel penutupan, sebagai penghujung acara ini. Serta penyematan syal kepada anggota baru PMR WIRA SMKN 5 Malang."
+                  },
+        {
+          src: "img/orientasi6.jpg",
+          judulSlide: "Slide 6 · Sesi foto bersama setelah apel penutupan",
+          ketSlide: "Setelah apel penutupan, seluruh peserta, panitia, pengurus 24 - 25, pemateri, dan fasilitator melakukan sesi foto bersama."
+                },
+      ],
+      deskripsi: "Pada tanggal 19-20 September 2026, PMR WIRA SMK Negeri 5 Malang mengadakan kegiatan orientasi.Kegiatan ini dilaksanakan di SMK Negeri 5 Malang, peserta orientasi adalah kelas 10 dan 11. panitia kegiatan ini adalah pengurus PMR WIRA SMK Negeri 5 Malang."
+    },
   ],
 
   // ---------- Prestasi & Sertifikat ----------

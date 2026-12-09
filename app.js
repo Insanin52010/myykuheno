@@ -217,7 +217,7 @@
   // ---------- Fitur Unduh CV (Semua Data Portofolio kecuali Komentar) ----------
   function unduhCV() {
     var fotoAbs = '';
-    try { fotoAbs = new URL(D.foto || 'img/foto-profil.jpg', location.href).href; } catch (e) { fotoAbs = D.foto || ''; }
+    try { fotoAbs = new URL(D.foto || 'img/foto-profill.jpg', location.href).href; } catch (e) { fotoAbs = D.foto || ''; }
 
     var dataPribadiHtml = (D.dataPribadi || []).map(function (item) {
       return '<tr><td style="padding:3px 12px 3px 0;color:#555;width:175px">' + esc(item.label) + '</td><td style="padding:3px 0;font-weight:600">: ' + esc(item.nilai) + '</td></tr>';
