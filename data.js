@@ -251,27 +251,27 @@ window.DATA = {
       kehadiranFasilitator: "Orientasi PMR WIRA",
       galeri: [
         {
-          src: "img/orientasi.jpg",
+          src: "img/orientasi.JPG",
           judulSlide: "Slide 1 · Hari ke-1 Orientasi PMR WIRA",
           ketSlide: "Setelah apel pagi, panitia melakukan sesi foto bersama."
         },
         {
-          src: "img/orientasi1.jpg",
+          src: "img/orientasi1.JPG",
           judulSlide: "Slide 2 · Sesi foto panitia orientasi",
           ketSlide: "Setelah apel pagi, panitia melakukan sesi foto bersama."
                 },
         {
-          src: "img/orientasi3.jpg",
+          src: "img/orientasi3.JPG",
           judulSlide: "Slide 3 · Hari ke-2 Orientasi PMR WIRA",
           ketSlide: "Pada Hari ke-2 pengurus PMR WIRA angkatan 24-25 datang ke sekolah untuk mengikuti kegiatan orientasi. Panitia dan Pengurus angkatan 24-25 melalkukan sesi potret bersama."
                 },
         {
-          src: "img/orientasi4.jpg",
+          src: "img/orientasi4.JPG",
           judulSlide: "Slide 4 · Setelah kegiatan pengukuhan/pelantikan",
           ketSlide: "Setelah kegiatan pengukuhankita melakukan sesi potret bersama (peserta, panitia, pengurus angkatan 24-25)."
                 },
         {
-          src: "img/orientasi5.jpg",
+          src: "img/orientasi5.JPG",
           judulSlide: "Slide 5 · Apel penutupan kegiatan orientasi",
           ketSlide: "Setelah kegiatan pengukuhan, peserta dan panitia ganti baju. setelah ganti baju kita melaksanakan apel penutupan, sebagai penghujung acara ini. Serta penyematan syal kepada anggota baru PMR WIRA SMKN 5 Malang."
                   },
