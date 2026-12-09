@@ -343,6 +343,27 @@ window.DATA = {
   ketRak: "Kumpulan aplikasi mobile Flutter (FlutLab.io + GitHub Actions), skrip Python, website Vercel, proyek kelas 10, video YouTube, serta karya Mapil AI.",
   karya: [
     {
+      id: "website-titik-temu", unggulan: true,
+      label: "Website Titik Temu (Kolaborasi)", objek: "img/objek/laptop.webp",
+      judul: "Website Titik Temu {Pengelolaan Nilai Ekstrakurikuler}",
+      sampul: "img/karya/sistem-info.svg",
+      klien: "Projek Kolaborasi · SMKN 5 Malang", peran: "Tim Pengembang Web", tahun: "Kelas 11",
+      linkLive: "https://drive.google.com/drive/folders/1qP_7p25lV-3pEuKCztFScbF3Q2msiNB7?usp=sharing",
+      linkLabel: "Buka Folder Projek (G-Drive)",
+      tag: ["Projek Kolaborasi", "Web Development", "Nilai Ekskul"],
+      ringkas: "Website Titik Temu adalah projek kolaborasi yang digunakan oleh admin dan pihak sekolah untuk mengelola data serta nilai ekstrakurikuler siswa-siswi secara terstruktur.",
+      angkaSamping: [{ b: "Kolaborasi", t: "pengembangan web berbasis tim" }, { b: "Nilai Ekskul", t: "kelola data siswa & admin" }],
+      tantangan: "Menyediakan sistem pengelolaan nilai ekstrakurikuler siswa-siswi yang rapi bagi admin sekaligus menyelaraskan pembagian tugas dalam pengerjaan tim kolaborasi.",
+      dilakukan: "Saya bersama tim berkolaborasi merancang dan membangun website Titik Temu dengan fitur pengelolaan nilai ekstrakurikuler untuk admin dan siswa, lalu menyimpan berkas projeknya di Google Drive.",
+      hasil: [
+        "Website Titik Temu berhasil dikembangkan secara kolaboratif untuk mempermudah pencatatan dan pengelolaan nilai ekstrakurikuler siswa-siswi.",
+        "Seluruh berkas projek tersimpan rapi dan dapat diakses melalui tautan Google Drive."
+      ],
+      statistik: [{ b: "Titik Temu", t: "website kolaborasi" }, { b: "Admin & Siswa", t: "sistem nilai ekskul" }, { b: "G-Drive", t: "folder projek" }],
+      bagian: [{ t: "Perancangan & pengembangan fitur website bersama tim", p: "kolaborasi" }, { t: "Pengujian pengelolaan nilai & dokumentasi Drive", p: "kolaborasi" }],
+      pelajaran: "Mengerjakan projek kolaborasi melatih koordinasi tim, pembagian peran yang jelas, serta ketelitian dalam menyusun alur pengelolaan data admin dan siswa."
+    },
+    {
       id: "python-shape-of-my-heart", unggulan: true,
       label: "Lagu Shape of My Heart (.py)", objek: "img/objek/dna.webp",
       judul: "Program Python {Lagu Shape of My Heart (.py)}",
@@ -670,7 +691,7 @@ window.DATA = {
   ketAngka: "Fokus pada praktik langsung di SMKN 5 Malang, pengembangan aplikasi mobile FlutLab.io & GitHub Actions, pemrograman Python, database, web, hingga Mapil AI.",
   angka: [
     { nilai: "11+", satuan: "teknologi", ket: "FlutLab.io (Flutter), GitHub Actions, HTML, CSS, JS, Python, Node.js, GitHub, phpMyAdmin (MySQL), CRUD, dan PHP yang dipelajari di SMKN 5 Malang.", sumber: "Jurusan PPLG / RPL", sumberKet: "Kelas 10 – Kelas 11" },
-    { nilai: "15+", satuan: "karya", ket: "Program Python Shape of My Heart (.py), 5 Aplikasi Mobile Flutter, Website Ekskul di Vercel, Google Form Orientasi, 4 video YouTube, komik, modul SD, dan Suno AI.", sumber: "Python, Mobile, Web & AI", sumberKet: "SMKN 5 Malang" }
+    { nilai: "16+", satuan: "karya", ket: "Program Python Shape of My Heart (.py), 5 Aplikasi Mobile Flutter, Website Ekskul di Vercel, Google Form Orientasi, 4 video YouTube, komik, modul SD, dan Suno AI.", sumber: "Python, Mobile, Web & AI", sumberKet: "SMKN 5 Malang" }
   ],
 
   // ---------- Cara kerja ----------
