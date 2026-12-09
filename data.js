@@ -346,7 +346,24 @@ window.DATA = {
       id: "website-titik-temu", unggulan: true,
       label: "Website Titik Temu (Kolaborasi)", objek: "img/objek/laptop.webp",
       judul: "Website Titik Temu {Pengelolaan Nilai Ekstrakurikuler}",
-      sampul: "img/karya/sistem-info.svg",
+      sampul: "img/karya/titem.jpeg",
+      galeri: [
+        {
+          src: "img/karya/titem.jpeg",
+          judulSlide: "Slide 1 · Desain UI/UX (Figma)",
+          ketSlide: "Rancangan desain antarmuka (UI/UX) Website Titik Temu yang dibuat di Figma sebelum tahap pengkodean."
+        },
+        {
+          src: "img/karya/titem1.jpeg",
+          judulSlide: "Slide 2 · Tampilan Website Titik Temu",
+          ketSlide: "Implementasi antarmuka utama Website Titik Temu untuk akses admin dan pengguna."
+        },
+        {
+          src: "img/karya/titem2.jpeg",
+          judulSlide: "Slide 3 · Fitur Pengelolaan Nilai Ekstrakurikuler",
+          ketSlide: "Halaman pencatatan dan pengelolaan data nilai ekstrakurikuler siswa-siswi."
+        }
+      ],
       klien: "Projek Kolaborasi · SMKN 5 Malang", peran: "Tim Pengembang Web", tahun: "Kelas 11",
       linkLive: "https://drive.google.com/drive/folders/1qP_7p25lV-3pEuKCztFScbF3Q2msiNB7?usp=sharing",
       linkLabel: "Buka Folder Projek (G-Drive)",
